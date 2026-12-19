@@ -1,0 +1,86 @@
+/**
+ * Data contracts. src/data/projects.json and src/data/profile.json are the
+ * only sources of content; github-cache.json is generated at build time.
+ */
+
+export interface Metric {
+  /** Headline number, e.g. "+18%" or "$1.2M" */
+  value: string;
+  /** What the number measures, e.g. "conversion lift" */
+  label: string;
+}
+
+export interface ProjectLinks {
+  /** GitHub repo as "owner/repo". Stats are fetched into github-cache.json. */
+  github?: string;
+  /** Live demo / dashboard URL (Tableau Public, Streamlit, Looker Studio…) */
+  demo?: string;
+  /** Write-up, slide deck or PDF report */
+  report?: string;
+}
+
+export interface Project {
+  /** URL id: /projects/:slug. Lowercase, hyphenated, unique. */
+  slug: string;
+  title: string;
+  /** One sentence shown on the card. */
+  summary: string;
+  /** Filterable tags, e.g. "A/B Testing", "SQL", "Marketing Mix". */
+  tags: string[];
+  /** e.g. "2025" or "Jan–Apr 2025" */
+  period: string;
+  /** e.g. "Solo project", "Data Analyst Intern @ Company" */
+  role: string;
+  /** Key results, shown as stat tiles. 2–4 recommended. */
+  metrics: Metric[];
+  /** Business question / context. */
+  problem: string;
+  /** Steps you took, one bullet each. */
+  approach: string[];
+  /** Outcomes and recommendations, one bullet each. */
+  impact: string[];
+  /** Tools & languages, e.g. "Python", "BigQuery", "Tableau". */
+  tools: string[];
+  links: ProjectLinks;
+  /** Optional cover image path under /public, e.g. "/covers/churn.png" */
+  cover?: string;
+  /** Featured projects are sorted first. */
+  featured?: boolean;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
+export interface Profile {
+  name: string;
+  /** e.g. "Data & Marketing Analyst" */
+  title: string;
+  /** One or two sentences in the hero. */
+  tagline: string;
+  location: string;
+  email: string;
+  /** Short paragraphs for the About section. */
+  about: string[];
+  links: {
+    github?: string;
+    linkedin?: string;
+    resume?: string;
+  };
+  skills: SkillGroup[];
+}
+
+/** Shape written by scripts/fetch-github.mjs, keyed by "owner/repo". */
+export interface GithubRepoInfo {
+  url: string;
+  description: string | null;
+  stars: number;
+  forks: number;
+  language: string | null;
+  topics: string[];
+  pushedAt: string;
+  fetchedAt: string;
+}
+
+export type GithubCache = Record<string, GithubRepoInfo>;

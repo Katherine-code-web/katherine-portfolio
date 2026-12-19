@@ -1,0 +1,206 @@
+[
+  {
+    "slug": "towerguard",
+    "title": "TowerGuard: The Cost of Doing Nothing",
+    "summary": "Decision-support simulator projecting the US air-traffic-controller workforce across five policy scenarios (FY2025–FY2036) and quantifying the cost and safety risk of delay.",
+    "tags": [
+      "Data Modeling",
+      "Public Data",
+      "Dashboard",
+      "AI"
+    ],
+    "period": "2026",
+    "role": "Data integration & dashboard · Team project, USAII Global AI Hackathon 2026 (1st Runners-Up, Graduate)",
+    "metrics": [
+      {
+        "value": "5",
+        "label": "policy scenarios modeled"
+      },
+      {
+        "value": "$365.4B",
+        "label": "projected total cost of doing nothing"
+      },
+      {
+        "value": "12 yrs",
+        "label": "projection horizon (FY2025–36)"
+      },
+      {
+        "value": "304",
+        "label": "automated tests"
+      }
+    ],
+    "problem": "The US is short of certified air-traffic controllers, and policymakers need to see what delaying action costs in dollars and safety risk before they commit budget.",
+    "approach": [
+      "Built a system-dynamics model of the certified-controller pipeline, calibrated to GAO-26-107320 and the FAA Controller Workforce Plan.",
+      "Compared five scenarios (status quo, do nothing, FAA current plan, accelerated, shutdown shock) with P10–P90 confidence bands so projections are never read as point estimates.",
+      "Added a sensitivity (tornado) analysis, an assumption ledger with sources and confidence ratings, causal-loop diagrams, and validation checks.",
+      "Ranked community exposure by airport facility and wrote a policy brief for appropriators and budget staff.",
+      "Prototyped a live pipeline (OpenSky data, FastAPI, SSE) where Claude phrases advisories but never makes decisions."
+    ],
+    "impact": [
+      "On the do-nothing path, certified controllers fall from about 11,000 (FY2025) to about 2,412 by FY2036, far below the FAA target of 12,563.",
+      "Under the current plan the model estimates a cumulative cost of delay of $154.8B, and about $69.9B locked in by a one-year delay.",
+      "Built-in model monitoring flags drift against a 5% threshold, so stakeholders know when the model needs recalibrating."
+    ],
+    "tools": [
+      "Python",
+      "System dynamics",
+      "FastAPI",
+      "React",
+      "Tailwind",
+      "Leaflet",
+      "Claude API",
+      "Lovable"
+    ],
+    "links": {
+      "demo": "https://navistowerguard.lovable.app"
+    },
+    "cover": "/covers/towerguard.png",
+    "featured": true
+  },
+  {
+    "slug": "dearuni",
+    "title": "DearUni: AI University Matcher",
+    "summary": "AI-powered matcher that recommends a student's top 5 best-fit universities from their grades, budget and priorities, using U.S. Department of Education data.",
+    "tags": [
+      "Data Modeling",
+      "Public Data",
+      "AI",
+      "Education"
+    ],
+    "period": "2026",
+    "role": "Designer & builder",
+    "metrics": [
+      {
+        "value": "Top 5",
+        "label": "best-fit schools per student"
+      },
+      {
+        "value": "4",
+        "label": "weighted scoring factors"
+      }
+    ],
+    "problem": "College rankings tell students which schools are prestigious, not which ones fit their budget, grades and goals, and international students have even less guidance.",
+    "approach": [
+      "Built on the U.S. Department of Education College Scorecard: tuition and net price, graduation rate, median 10-year earnings, admission rate, and school size.",
+      "Designed a transparent 0–10 \"Vibe Check Score\": a weighted average of cost/value, earnings, prestige and admit fit, with weights set by the student's own sliders.",
+      "Let students balance safety, target and reach schools (e.g. a 1-2-2 strategy) and chat with an AI advisor about the results.",
+      "Published a data page that explains every source and formula."
+    ],
+    "impact": [
+      "Turns a large public dataset into a personal shortlist a student can understand and defend.",
+      "Makes the scoring logic explicit instead of a black box: \"It's not a ranking; it's how well this school fits you.\""
+    ],
+    "tools": [
+      "College Scorecard API",
+      "Weighted scoring",
+      "LLM chat",
+      "React",
+      "Lovable"
+    ],
+    "links": {
+      "demo": "https://dearcampus.lovable.app",
+      "github": "Katherine-code-web/dearcampus"
+    },
+    "cover": "/covers/dearuni.png",
+    "featured": true
+  },
+  {
+    "slug": "waymate",
+    "title": "Waymate: Study-Abroad Journey",
+    "summary": "Gamified onboarding guide that walks international students through visa, insurance, housing, arrival and campus, one island at a time.",
+    "tags": [
+      "Product",
+      "AI",
+      "Education"
+    ],
+    "period": "2026",
+    "role": "Designer & builder",
+    "metrics": [
+      {
+        "value": "6",
+        "label": "onboarding stages"
+      },
+      {
+        "value": "11",
+        "label": "school-specific guides"
+      },
+      {
+        "value": "3",
+        "label": "cities (Boston, NYC, LA)"
+      },
+      {
+        "value": "3",
+        "label": "languages (EN, 繁中, 简中)"
+      }
+    ],
+    "problem": "International students arriving in the U.S. face a scattered checklist (visa, insurance, housing, arrival and campus setup) spread across dozens of school and government sites.",
+    "approach": [
+      "Mapped the pre-arrival process into six sequential stages and turned them into an island-by-island journey with progress tracking.",
+      "Personalized every step by city and school so students only see links that apply to them.",
+      "Added AI helpers: \"Ask Bo\" for questions and a housing search that filters listings by budget, commute and place type.",
+      "Shipped neighborhood guides, passwordless email sign-in, and English / Traditional / Simplified Chinese support."
+    ],
+    "impact": [
+      "Brings a multi-month, multi-site process into one guided flow.",
+      "Built around the user journey, so stages can later be measured for completion and drop-off."
+    ],
+    "tools": [
+      "React",
+      "Vercel",
+      "LLM chat",
+      "i18n"
+    ],
+    "links": {
+      "demo": "https://waymate-1btw.vercel.app/journey"
+    },
+    "cover": "/covers/waymate.png"
+  },
+  {
+    "slug": "timori-photo",
+    "title": "Timori Photo: Partner Program",
+    "summary": "B2B go-to-market page for a newspaper-souvenir photo booth, with market sizing and three partnership pricing models for theme parks, museums and attractions.",
+    "tags": [
+      "Market Research",
+      "Product"
+    ],
+    "period": "2026",
+    "role": "Designer & builder",
+    "metrics": [
+      {
+        "value": "$1.2B",
+        "label": "US photo booth market sized (+12%/yr)"
+      },
+      {
+        "value": "3",
+        "label": "partnership models priced"
+      },
+      {
+        "value": "22%",
+        "label": "YoY growth, Korean-style booths in N. America"
+      }
+    ],
+    "problem": "A new self-service booth that prints a vintage newspaper with the guest's face needed a clear B2B pitch and deal structure for venue operators at the IAAPA Expo 2026 trade show.",
+    "approach": [
+      "Sized the market and benchmarked demand: US photo booth market, growth of Korean-style booths, and weekly traffic at a comparable Boston booth shop.",
+      "Designed three partnership tiers with different risk profiles: Own (one-time purchase, 90% revenue kept), Partner (70/30 split before payback, then 50/50), and Host ($0 upfront, 50/50).",
+      "Built a comparison with traditional photo booths and a quick-match section that points each venue type to the right tier.",
+      "Added a time-limited show offer to drive commitment from expo visitors."
+    ],
+    "impact": [
+      "Gave the sales team one page to qualify leads and compare deal terms on the trade-show floor.",
+      "Turned market research into a pricing structure that venues of different sizes can say yes to."
+    ],
+    "tools": [
+      "Market sizing",
+      "Pricing strategy",
+      "Competitive analysis",
+      "React",
+      "Lovable"
+    ],
+    "links": {
+      "demo": "https://timoriphoto.lovable.app"
+    },
+    "cover": "/covers/timori.png"
+  }
+]

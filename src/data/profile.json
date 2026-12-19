@@ -1,0 +1,21 @@
+{
+  "name": "Katherine (Yun-Ting) Su",
+  "title": "Data Analyst · Marketing Analyst · Business Analyst",
+  "tagline": "I build data pipelines, KPI dashboards, and AI-powered tools that turn raw data into decisions for marketing and business teams.",
+  "location": "Boston, MA",
+  "email": "kt0704@bu.edu",
+  "about": [
+    "MS in Business Analytics candidate at Boston University Questrom (graduating December 2026), focused on marketing and data analytics. I build data pipelines, dashboards, and AI-powered tools, from a Looker Studio KPI dashboard for an F&B company to multi-agent hackathon projects.",
+    "1st place at the Questrom GenAI Hackathon; 1st Runners-Up (graduate level) at the USAII Global AI Hackathon 2026.",
+    "BA in Political Science, National Cheng Kung University. Originally from Taiwan."
+  ],
+  "links": {
+    "github": "https://github.com/Katherine-code-web",
+    "linkedin": "https://www.linkedin.com/in/yun-ting-su-867b70364"
+  },
+  "skills": [
+    { "category": "Analytics & BI", "items": ["Tableau", "Looker Studio", "Power BI", "Excel (Advanced)", "Google Analytics"] },
+    { "category": "Data & Engineering", "items": ["SQL", "Python (pandas, NumPy)", "BigQuery", "dbt", "ETL pipeline design", "Data modeling"] },
+    { "category": "Business Methods", "items": ["KPI framework design", "Stakeholder reporting", "A/B testing", "Regression", "Competitive intelligence"] }
+  ]
+}

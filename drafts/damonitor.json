@@ -1,0 +1,41 @@
+{
+  "slug": "damonitor",
+  "title": "Damonitor: Supply Chain Risk Console",
+  "summary": "Procurement risk console that combines news, inventory and supplier signals into a component risk score and recommended actions.",
+  "tags": [
+    "Data Modeling",
+    "Dashboard",
+    "AI"
+  ],
+  "period": "2026",
+  "role": "Designer & builder",
+  "metrics": [
+    {
+      "value": "4",
+      "label": "agents in the analysis pipeline"
+    },
+    {
+      "value": "24 h",
+      "label": "automatic news re-rating cycle"
+    }
+  ],
+  "problem": "Infrastructure procurement teams need early warning when a critical component, such as HBM3E memory, is at risk of shortage, and a clear next step when it is.",
+  "approach": [
+    "Designed a multi-agent pipeline: a news agent, an inventory agent and a supplier agent feed a risk-scoring agent.",
+    "Pulled news signals from the GDELT feed, with adjustable lookback window and article cap.",
+    "Turned the risk score into three action cards (buffer order, qualify a secondary source, monitor) with Approve / Modify / Dismiss controls."
+  ],
+  "impact": [
+    "One screen shows component risk, inventory trajectory, supplier alternatives, forecast risk and risk history.",
+    "Frames analytics output as decisions a procurement manager can act on, not just charts."
+  ],
+  "tools": [
+    "GDELT",
+    "Multi-agent pipeline",
+    "React",
+    "Lovable"
+  ],
+  "links": {
+    "demo": "https://beaver-damonitor.lovable.app"
+  }
+}
