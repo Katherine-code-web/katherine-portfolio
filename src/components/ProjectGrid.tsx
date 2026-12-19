@@ -1,13 +1,13 @@
 import { useSearchParams } from "react-router";
 import type { Project } from "../types";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectRow } from "./ProjectRow";
 
 interface Props {
   projects: Project[];
   tags: string[];
 }
 
-/** Grid with single-select tag filter. Selected tag lives in ?tag= so it's shareable. */
+/** Project ledger with a single-select tag filter. Selected tag lives in ?tag= so it's shareable. */
 export function ProjectGrid({ projects, tags }: Props) {
   const [params, setParams] = useSearchParams();
   const active = params.get("tag");
@@ -21,16 +21,14 @@ export function ProjectGrid({ projects, tags }: Props) {
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
-  const chip = (label: string, isActive: boolean, onClick: () => void) => (
+  const filter = (label: string, isActive: boolean, onClick: () => void) => (
     <button
       key={label}
       type="button"
       onClick={onClick}
       aria-pressed={isActive}
-      className={`rounded-full border px-3 py-1 text-sm transition ${
-        isActive
-          ? "border-slate-900 bg-slate-900 text-white"
-          : "border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900"
+      className={`text-sm ${
+        isActive ? "font-medium text-ink underline decoration-2 underline-offset-4" : "text-cobalt hover:underline hover:underline-offset-4"
       }`}
     >
       {label}
@@ -39,9 +37,10 @@ export function ProjectGrid({ projects, tags }: Props) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects by tag">
-        {chip("All", !selected, () => select(null))}
-        {tags.map((t) => chip(t, selected === t, () => select(selected === t ? null : t)))}
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b-2 border-ink pb-3" role="group" aria-label="Filter projects by tag">
+        <span className="font-mono text-xs uppercase tracking-wider text-ink-faint">Filter</span>
+        {filter("All", !selected, () => select(null))}
+        {tags.map((t) => filter(t, selected === t, () => select(selected === t ? null : t)))}
       </div>
 
       <p className="sr-only" aria-live="polite">
@@ -49,13 +48,13 @@ export function ProjectGrid({ projects, tags }: Props) {
       </p>
 
       {visible.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ol>
           {visible.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+            <ProjectRow key={p.slug} project={p} index={projects.indexOf(p)} />
           ))}
-        </div>
+        </ol>
       ) : (
-        <p className="text-slate-500">No projects with this tag.</p>
+        <p className="py-6 text-ink-faint">No projects with this tag.</p>
       )}
     </div>
   );

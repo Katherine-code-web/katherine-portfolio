@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router";
+import { DashboardEmbed } from "../components/DashboardEmbed";
 import { Container } from "../components/Layout";
 import { Tag } from "../components/Tag";
 import { formatMonth, getProject, getRepoInfo, githubUrl, profile } from "../lib/data";
@@ -16,21 +17,23 @@ const metricCols: Record<number, string> = {
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-10">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <div className="mt-3 leading-relaxed text-slate-700">{children}</div>
+      <h2 className="font-serif text-xl text-ink">{title}</h2>
+      <div className="mt-3 leading-relaxed text-ink-soft">{children}</div>
     </section>
   );
 }
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc space-y-2 pl-5 marker:text-slate-400">
+    <ul className="list-disc space-y-2 pl-5 marker:text-ink-faint">
       {items.map((x, i) => (
         <li key={i}>{x}</li>
       ))}
     </ul>
   );
 }
+
+const link = "font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-deep";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -43,94 +46,110 @@ export default function ProjectDetail() {
   if (!project) return <NotFound />;
 
   const repo = getRepoInfo(project);
-  const { links } = project;
+  const metrics = project.metrics.filter((m) => m.value && m.label);
+  const approach = project.approach.filter(Boolean);
+  const impact = project.impact.filter(Boolean);
+  const tools = project.tools.filter(Boolean);
+  const meta = [project.period, project.role].filter(Boolean).join(" · ");
+  const showEmbed = project.embed && !!project.demoUrl;
+
   const linkItems = [
-    links.demo && { href: links.demo, label: "Live demo" },
-    links.report && { href: links.report, label: "Report" },
-    links.github && { href: githubUrl(links.github), label: "Code on GitHub" },
+    project.demoUrl && { href: project.demoUrl, label: "Live demo" },
+    project.links.report && { href: project.links.report, label: "Report" },
+    project.links.github && { href: githubUrl(project.links.github), label: "Code on GitHub" },
   ].filter(Boolean) as { href: string; label: string }[];
 
   return (
     <article className="py-12">
       <Container size="narrow">
-        <Link to="/#projects" className="text-sm text-slate-500 hover:text-slate-900">
+        <Link to="/#projects" className="text-sm text-cobalt underline underline-offset-4 hover:text-cobalt-deep">
           ← All projects
         </Link>
 
-        <header className="mt-6">
-          <div className="text-sm text-slate-500">
-            {project.period} · {project.role}
-          </div>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{project.title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-slate-600">{project.summary}</p>
+        <header className="mt-8">
+          {meta && <p className="font-mono text-xs uppercase tracking-wider text-ink-faint leading-relaxed">{meta}</p>}
+          <h1 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">{project.title}</h1>
+          {project.summary && <p className="mt-4 text-lg leading-relaxed text-ink-soft">{project.summary}</p>}
           <div className="mt-5 flex flex-wrap gap-1.5">
             {project.tags.map((t) => (
-              <Link key={t} to={`/?tag=${encodeURIComponent(t)}#projects`} className="hover:opacity-75">
+              <Link key={t} to={`/?tag=${encodeURIComponent(t)}#projects`} className="hover:opacity-70">
                 <Tag>{t}</Tag>
               </Link>
             ))}
           </div>
         </header>
 
-        {project.metrics.length > 0 && (
-          <dl
-            className={`mt-8 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 ${metricCols[project.metrics.length] ?? metricCols[4]}`}
-          >
-            {project.metrics.map((m) => (
-              <div key={m.label} className="flex flex-col-reverse justify-end bg-white p-4">
-                <dt className="mt-1 text-xs text-slate-500">{m.label}</dt>
-                <dd className="text-2xl font-semibold tabular-nums text-accent-700">{m.value}</dd>
+        {metrics.length > 0 && (
+          <dl className={`mt-8 grid border-y-2 border-ink ${metricCols[metrics.length] ?? metricCols[4]}`}>
+            {metrics.map((m) => (
+              <div key={m.label} className="flex flex-col-reverse justify-end border-b border-rule px-1 py-4 last:border-b-0 sm:border-b-0">
+                <dt className="mt-1.5 text-xs leading-snug text-ink-faint">{m.label}</dt>
+                <dd>
+                  <span className="highlight font-mono text-xl font-semibold tabular-nums text-ink">{m.value}</span>
+                </dd>
               </div>
             ))}
           </dl>
         )}
 
-        {project.cover && (
-          <img src={project.cover} alt={project.title} className="mt-8 w-full rounded-xl border border-slate-200" />
+        {showEmbed ? (
+          <DashboardEmbed src={project.demoUrl!} title={project.title} />
+        ) : (
+          project.cover && <img src={project.cover} alt={project.title} className="mt-8 w-full border border-rule" />
         )}
 
-        <Block title="The question">
-          <p>{project.problem}</p>
-        </Block>
-        <Block title="Approach">
-          <Bullets items={project.approach} />
-        </Block>
-        <Block title="Impact">
-          <Bullets items={project.impact} />
-        </Block>
+        {project.problem && (
+          <Block title="The question">
+            <p>{project.problem}</p>
+          </Block>
+        )}
+        {approach.length > 0 && (
+          <Block title="Approach">
+            <Bullets items={approach} />
+          </Block>
+        )}
+        {impact.length > 0 && (
+          <Block title="Impact">
+            <Bullets items={impact} />
+          </Block>
+        )}
 
-        <aside className="mt-12 grid gap-6 rounded-xl border border-slate-200 bg-slate-50 p-6 sm:grid-cols-2">
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-500">Tools</h2>
-            <p className="mt-2 text-sm text-slate-700">{project.tools.join(" · ")}</p>
-          </div>
-          {linkItems.length > 0 && (
-            <div>
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-500">Links</h2>
-              <ul className="mt-2 space-y-1 text-sm">
-                {linkItems.map((l) => (
-                  <li key={l.label}>
-                    <a href={l.href} target="_blank" rel="noreferrer" className="font-medium text-accent-700 hover:underline">
-                      {l.label} ↗
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              {repo && (
-                <p className="mt-3 text-xs text-slate-500 tabular-nums">
-                  {[
-                    repo.stars > 0 && `★ ${repo.stars}`,
-                    repo.forks > 0 && `${repo.forks} forks`,
-                    repo.language,
-                    `updated ${formatMonth(repo.pushedAt)}`,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              )}
-            </div>
-          )}
-        </aside>
+        {(tools.length > 0 || linkItems.length > 0) && (
+          <aside className="mt-12 grid gap-6 border-t-2 border-ink pt-6 sm:grid-cols-2">
+            {tools.length > 0 && (
+              <div>
+                <h2 className="font-mono text-xs uppercase tracking-wider text-ink-faint">Tools</h2>
+                <p className="mt-2 text-sm text-ink">{tools.join(" · ")}</p>
+              </div>
+            )}
+            {linkItems.length > 0 && (
+              <div>
+                <h2 className="font-mono text-xs uppercase tracking-wider text-ink-faint">Links</h2>
+                <ul className="mt-2 space-y-1 text-sm">
+                  {linkItems.map((l) => (
+                    <li key={l.label}>
+                      <a href={l.href} target="_blank" rel="noreferrer" className={link}>
+                        {l.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {repo && (
+                  <p className="mt-3 font-mono text-xs text-ink-faint tabular-nums">
+                    {[
+                      repo.stars > 0 && `★ ${repo.stars}`,
+                      repo.forks > 0 && `${repo.forks} forks`,
+                      repo.language,
+                      `updated ${formatMonth(repo.pushedAt)}`,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
+              </div>
+            )}
+          </aside>
+        )}
       </Container>
     </article>
   );

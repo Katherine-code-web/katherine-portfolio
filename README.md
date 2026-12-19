@@ -6,8 +6,12 @@ Vite + React + TypeScript + Tailwind CSS v4 + React Router.
 
 All content lives in two files (schema: `src/types.ts`):
 
-- `src/data/profile.json`: name, tagline, about, skills, links
-- `src/data/projects.json`: one object per project; `slug` becomes `/projects/:slug`
+- `src/data/profile.json`: name, tagline, facts, about, skills, links
+- `src/data/projects.json`: one object per project; `slug` becomes `/projects/:slug`.
+  `demoUrl` is the live demo or published dashboard; set `embed: true` to show it inline
+  on the detail page (only for sites that allow framing, e.g. Tableau Public, Looker Studio).
+
+Empty strings hide a field. Design rules are in `CLAUDE.md`.
 
 `src/data/github-cache.json` is **generated**. `scripts/fetch-github.mjs` runs on
 `prebuild` and fetches stars/forks/language/last push for every `links.github`

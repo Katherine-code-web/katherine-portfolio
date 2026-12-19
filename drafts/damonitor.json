@@ -35,7 +35,7 @@
     "React",
     "Lovable"
   ],
-  "links": {
-    "demo": "https://beaver-damonitor.lovable.app"
-  }
+  "links": {},
+  "demoUrl": "https://beaver-damonitor.lovable.app",
+  "embed": false
 }

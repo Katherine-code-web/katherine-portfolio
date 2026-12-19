@@ -4,6 +4,24 @@
   "tagline": "I build data pipelines, KPI dashboards, and AI-powered tools that turn raw data into decisions for marketing and business teams.",
   "location": "Boston, MA",
   "email": "kt0704@bu.edu",
+  "facts": [
+    {
+      "label": "Degree",
+      "value": "MS Business Analytics, Boston University Questrom"
+    },
+    {
+      "label": "Graduating",
+      "value": "December 2026"
+    },
+    {
+      "label": "Based in",
+      "value": "Boston, MA"
+    },
+    {
+      "label": "Awards",
+      "value": "1st place, Questrom GenAI Hackathon · 1st Runners-Up (Graduate), USAII Global AI Hackathon 2026"
+    }
+  ],
   "about": [
     "MS in Business Analytics candidate at Boston University Questrom (graduating December 2026), focused on marketing and data analytics. I build data pipelines, dashboards, and AI-powered tools, from a Looker Studio KPI dashboard for an F&B company to multi-agent hackathon projects.",
     "1st place at the Questrom GenAI Hackathon; 1st Runners-Up (graduate level) at the USAII Global AI Hackathon 2026.",
@@ -14,8 +32,36 @@
     "linkedin": "https://www.linkedin.com/in/yun-ting-su-867b70364"
   },
   "skills": [
-    { "category": "Analytics & BI", "items": ["Tableau", "Looker Studio", "Power BI", "Excel (Advanced)", "Google Analytics"] },
-    { "category": "Data & Engineering", "items": ["SQL", "Python (pandas, NumPy)", "BigQuery", "dbt", "ETL pipeline design", "Data modeling"] },
-    { "category": "Business Methods", "items": ["KPI framework design", "Stakeholder reporting", "A/B testing", "Regression", "Competitive intelligence"] }
+    {
+      "category": "Analytics & BI",
+      "items": [
+        "Tableau",
+        "Looker Studio",
+        "Power BI",
+        "Excel (Advanced)",
+        "Google Analytics"
+      ]
+    },
+    {
+      "category": "Data & Engineering",
+      "items": [
+        "SQL",
+        "Python (pandas, NumPy)",
+        "BigQuery",
+        "dbt",
+        "ETL pipeline design",
+        "Data modeling"
+      ]
+    },
+    {
+      "category": "Business Methods",
+      "items": [
+        "KPI framework design",
+        "Stakeholder reporting",
+        "A/B testing",
+        "Regression",
+        "Competitive intelligence"
+      ]
+    }
   ]
 }

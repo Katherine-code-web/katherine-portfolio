@@ -13,8 +13,6 @@ export interface Metric {
 export interface ProjectLinks {
   /** GitHub repo as "owner/repo". Stats are fetched into github-cache.json. */
   github?: string;
-  /** Live demo / dashboard URL (Tableau Public, Streamlit, Looker Studio…) */
-  demo?: string;
   /** Write-up, slide deck or PDF report */
   report?: string;
 }
@@ -42,6 +40,10 @@ export interface Project {
   /** Tools & languages, e.g. "Python", "BigQuery", "Tableau". */
   tools: string[];
   links: ProjectLinks;
+  /** Live demo or published dashboard URL (Tableau Public, Looker Studio, a deployed app…). Empty hides it. */
+  demoUrl?: string;
+  /** true: show demoUrl inline on the detail page in an iframe (only for sites that allow framing). */
+  embed?: boolean;
   /** Optional cover image path under /public, e.g. "/covers/churn.png" */
   cover?: string;
   /** Featured projects are sorted first. */
@@ -53,6 +55,11 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Fact {
+  label: string;
+  value: string;
+}
+
 export interface Profile {
   name: string;
   /** e.g. "Data & Marketing Analyst" */
@@ -61,6 +68,8 @@ export interface Profile {
   tagline: string;
   location: string;
   email: string;
+  /** Quick facts shown under the hero, e.g. { label: "Graduating", value: "December 2026" }. */
+  facts: Fact[];
   /** Short paragraphs for the About section. */
   about: string[];
   links: {

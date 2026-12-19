@@ -52,9 +52,9 @@
       "Claude API",
       "Lovable"
     ],
-    "links": {
-      "demo": "https://navistowerguard.lovable.app"
-    },
+    "links": {},
+    "demoUrl": "https://navistowerguard.lovable.app",
+    "embed": false,
     "cover": "/covers/towerguard.png",
     "featured": true
   },
@@ -99,9 +99,10 @@
       "Lovable"
     ],
     "links": {
-      "demo": "https://dearcampus.lovable.app",
       "github": "Katherine-code-web/dearcampus"
     },
+    "demoUrl": "https://dearcampus.lovable.app",
+    "embed": false,
     "cover": "/covers/dearuni.png",
     "featured": true
   },
@@ -151,9 +152,9 @@
       "LLM chat",
       "i18n"
     ],
-    "links": {
-      "demo": "https://waymate-1btw.vercel.app/journey"
-    },
+    "links": {},
+    "demoUrl": "https://waymate-1btw.vercel.app/journey",
+    "embed": false,
     "cover": "/covers/waymate.png"
   },
   {
@@ -198,9 +199,9 @@
       "React",
       "Lovable"
     ],
-    "links": {
-      "demo": "https://timoriphoto.lovable.app"
-    },
+    "links": {},
+    "demoUrl": "https://timoriphoto.lovable.app",
+    "embed": false,
     "cover": "/covers/timori.png"
   }
 ]

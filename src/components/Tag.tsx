@@ -1,6 +1,6 @@
 export function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+    <span className="inline-flex items-center rounded-sm border border-rule px-1.5 py-px text-xs text-ink-soft">
       {children}
     </span>
   );
