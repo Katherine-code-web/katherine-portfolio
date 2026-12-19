@@ -13,12 +13,12 @@
     "role": "Data integration & dashboard · Team project, USAII Global AI Hackathon 2026 (1st Runners-Up, Graduate)",
     "metrics": [
       {
-        "value": "5",
-        "label": "policy scenarios modeled"
-      },
-      {
         "value": "$365.4B",
         "label": "projected total cost of doing nothing"
+      },
+      {
+        "value": "5",
+        "label": "policy scenarios modeled"
       },
       {
         "value": "12 yrs",
