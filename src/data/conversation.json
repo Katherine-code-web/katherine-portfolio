@@ -1,35 +1,46 @@
 {
-  "intro": "Hi, I'm Katherine!\n\nI connect data, marketing and technology to solve real business problems: purchase funnels, market sizing, dashboards, and tools people can actually use.\n\nWhat would you like to explore today?",
+  "messages": [
+    "Hey there! I'm Katherine. 👋",
+    "Thanks for stopping by! I work at the intersection of marketing, data, and technology.",
+    "Instead of giving you a long introduction, I'd love to show you what interests you most.",
+    "What brings you here today?"
+  ],
   "choices": [
     {
       "id": "marketing",
-      "label": "Marketing & market research",
+      "label": "Marketing & Market Research",
+      "description": "Understanding markets and consumer behavior.",
+      "icon": "target",
       "category": "Marketing Analytics",
       "reply": "Great choice. Here's how I read customer behaviour and size a market: a purchase funnel built from GA4 data, and a go-to-market plan for a photo-booth business."
     },
     {
       "id": "data",
       "label": "Data & BI",
+      "description": "Turning complex data into clear insights.",
+      "icon": "chart",
       "category": "Data & BI",
       "reply": "Here the data does the heavy lifting: SQL in BigQuery, a 12-year workforce projection and a weighted matching model, all built on public data."
     },
     {
       "id": "ai",
-      "label": "AI & digital products",
+      "label": "AI & Digital Products",
+      "description": "Building thoughtful digital experiences.",
+      "icon": "spark",
       "category": "AI Products",
       "reply": "These are tools I designed and built with AI at the core. Each one is live, so you can try it right now."
     },
     {
       "id": "background",
-      "label": "Résumé & background",
+      "label": "Résumé & Background",
+      "description": "Get to know my professional journey.",
+      "icon": "doc",
       "target": "about",
       "reply": "Short version: MS Business Analytics at Boston University Questrom (December 2026), BA Political Science at National Cheng Kung University, and two hackathon awards."
-    },
-    {
-      "id": "all",
-      "label": "Show me everything",
-      "category": "",
-      "reply": "Here's everything I've built so far."
     }
-  ]
+  ],
+  "browseAll": {
+    "label": "Browse all projects",
+    "reply": "Here's everything I've built so far."
+  }
 }

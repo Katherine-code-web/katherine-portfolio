@@ -70,7 +70,7 @@ export function PortfolioGuide({ watch, categories }: { watch: React.RefObject<H
   return (
     <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       {open && (
-        <div ref={panel} id="portfolio-guide" role="dialog" aria-label="Portfolio guide" className="rise w-72 border border-rule bg-white shadow-[0_12px_32px_-12px_rgba(48,43,39,0.35)]">
+        <div ref={panel} id="portfolio-guide" role="dialog" aria-label="Portfolio guide" className="msg-in w-72 overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_12px_32px_-12px_rgba(48,43,39,0.3)]">
           <p className="border-b border-rule px-4 py-3 font-serif text-lg text-ink">Where to next?</p>
           <p className="px-4 pt-3 text-[11px] uppercase tracking-[0.1em] text-ink-faint">Explore an area</p>
           {categories.map((c) => (
@@ -107,7 +107,7 @@ export function PortfolioGuide({ watch, categories }: { watch: React.RefObject<H
         aria-expanded={open}
         aria-controls="portfolio-guide"
         onClick={() => setOpen((o) => !o)}
-        className="rise flex items-center gap-2.5 border border-rule bg-white py-1.5 pr-4 pl-1.5 text-sm text-ink shadow-[0_8px_24px_-12px_rgba(48,43,39,0.4)] hover:border-brown"
+        className="avatar-in flex items-center gap-2.5 rounded-full border border-rule bg-white py-1.5 pr-4 pl-1.5 text-sm text-ink shadow-[0_8px_24px_-12px_rgba(48,43,39,0.35)] transition-colors hover:border-brown"
       >
         <span className="w-9">
           <Avatar shape="circle" />

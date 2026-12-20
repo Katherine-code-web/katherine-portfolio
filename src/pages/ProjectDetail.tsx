@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { DashboardEmbed } from "../components/DashboardEmbed";
 import { Dashboard } from "../components/dashboards";
 import { Container } from "../components/Layout";
+import { Highlight } from "../components/Highlight";
 import { Tag } from "../components/Tag";
 import { formatMonth, getProject, getRepoInfo, githubUrl, profile, projects } from "../lib/data";
 import NotFound from "./NotFound";
@@ -18,7 +19,7 @@ const metricCols: Record<number, string> = {
 function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="mt-12 scroll-mt-6">
-      <h2 className="font-serif text-2xl text-ink">{title}</h2>
+      <h2 className="font-serif text-[1.75rem] text-ink">{title}</h2>
       <div className="mt-3 text-[17px] leading-relaxed text-ink-soft">{children}</div>
     </section>
   );
@@ -81,12 +82,12 @@ export default function ProjectDetail() {
         </Link>
 
         <header className="mt-8">
-          {meta && <p className="text-xs uppercase tracking-[0.14em] text-sage-deep leading-relaxed">{meta}</p>}
-          <h1 className="mt-3 font-serif text-4xl leading-tight text-balance text-ink sm:text-5xl">{project.title}</h1>
+          {meta && <p className="text-eyebrow uppercase tracking-[0.18em] text-sage-deep leading-relaxed">{meta}</p>}
+          <h1 className="mt-4 font-serif text-section leading-tight text-balance text-ink sm:text-[3.25rem]">{project.title}</h1>
           {project.summary && <p className="mt-4 text-xl leading-relaxed text-ink-soft">{project.summary}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             {project.demoUrl && (
-              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center bg-ink px-4 text-paper hover:bg-accent-deep">
+              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-paper transition-colors hover:bg-accent-deep">
                 Try the live demo ↗
               </a>
             )}
@@ -99,11 +100,13 @@ export default function ProjectDetail() {
         </header>
 
         {metrics.length > 0 && (
-          <dl className={`mt-10 grid bg-ink text-paper ${metricCols[metrics.length] ?? metricCols[4]}`}>
+          <dl className={`mt-10 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule ${metricCols[metrics.length] ?? metricCols[4]}`}>
             {metrics.map((m) => (
-              <div key={m.label} className="flex flex-col-reverse justify-end px-5 py-5">
-                <dt className="mt-1.5 text-xs leading-snug text-oat">{m.label}</dt>
-                <dd className="font-serif text-3xl tabular-nums">{m.value}</dd>
+              <div key={m.label} className="flex flex-col-reverse justify-end bg-white px-5 py-5">
+                <dt className="mt-1.5 text-xs leading-snug text-ink-faint">{m.label}</dt>
+                <dd>
+                  <Highlight className="font-serif text-3xl tabular-nums text-ink">{m.value}</Highlight>
+                </dd>
               </div>
             ))}
           </dl>
@@ -114,7 +117,7 @@ export default function ProjectDetail() {
         ) : showEmbed ? (
           <DashboardEmbed src={project.demoUrl!} title={project.title} />
         ) : (
-          project.cover && <img src={project.cover} alt={`${project.title}, screenshot`} className="mt-10 w-full border border-rule" />
+          project.cover && <img src={project.cover} alt={`${project.title}, screenshot`} className="mt-10 w-full rounded-2xl border border-rule" />
         )}
 
         {sections.length > 2 && (
@@ -207,7 +210,9 @@ export default function ProjectDetail() {
         {next && next !== project && (
           <Link to={`/projects/${next.slug}`} className="group mt-16 block border-t border-rule pt-6">
             <span className="text-[11px] uppercase tracking-[0.12em] text-ink-faint">Next project</span>
-            <span className="mt-1 block font-serif text-2xl text-ink group-hover:text-accent">{next.title} →</span>
+            <span className="mt-1 block font-serif text-2xl text-ink group-hover:text-accent">
+              {next.title} <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </span>
           </Link>
         )}
       </Container>

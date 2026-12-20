@@ -13,8 +13,8 @@ export function Container({ children, className = "", size = "default" }: Contai
   return <div className={`mx-auto w-full ${width} px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
-const navLink = "text-ink-soft hover:text-accent";
-const footLink = "text-oat underline underline-offset-4 hover:text-paper";
+const navLink = "nav-link text-ink-soft hover:text-ink";
+const footLink = "nav-link text-accent hover:text-accent-deep";
 
 export function SiteHeader() {
   return (
@@ -32,7 +32,7 @@ export function SiteHeader() {
               Résumé
             </a>
           )}
-          <Link to="/#contact" className="font-medium text-accent underline underline-offset-4 hover:text-accent-deep">Contact</Link>
+          <Link to="/#contact" className="nav-link font-medium text-accent hover:text-accent-deep">Contact</Link>
         </nav>
       </Container>
     </header>
@@ -41,12 +41,13 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="scroll-mt-6 border-t border-rule bg-ink py-12 text-sm text-oat">
+    <footer id="contact" className="scroll-mt-6 border-t border-rule bg-paper-deep py-14 text-sm text-ink-soft">
       <Container className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-serif text-3xl text-paper">Let’s talk.</p>
+          <p className="font-serif text-section text-ink">Let’s talk.</p>
+          {profile.motto && <p className="mt-1 font-accent text-2xl text-accent italic">{profile.motto}</p>}
           {profile.email && (
-            <a href={`mailto:${profile.email}`} className="mt-2 inline-block text-lg text-paper underline underline-offset-4 hover:text-oat">
+            <a href={`mailto:${profile.email}`} className="nav-link mt-4 inline-block text-lg text-ink hover:text-accent">
               {profile.email}
             </a>
           )}

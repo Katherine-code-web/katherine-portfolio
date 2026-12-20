@@ -46,10 +46,10 @@ export function ProjectGrid({ projects, categories, tags }: Props) {
       type="button"
       onClick={onClick}
       aria-pressed={isActive}
-      className={`min-h-11 border px-3.5 text-sm transition-colors ${isActive ? "border-ink bg-ink text-paper" : "border-rule text-ink hover:border-brown"}`}
+      className={`min-h-11 rounded-full border px-4 text-sm transition-colors duration-200 ${isActive ? "border-sage-deep bg-sage-soft text-ink" : "border-rule bg-white text-ink hover:border-brown"}`}
     >
       {label}
-      <span className={`ml-1.5 text-xs ${isActive ? "text-oat" : "text-ink-faint"}`}>{n}</span>
+      <span className={`ml-1.5 text-xs ${isActive ? "text-sage-deep" : "text-ink-faint"}`}>{n}</span>
     </button>
   );
 
@@ -59,24 +59,24 @@ export function ProjectGrid({ projects, categories, tags }: Props) {
         {chip("All", projects.length, !filtered, () => select(null))}
         {categories.map((c) => chip(c, count(c), selected === c, () => select(selected === c ? null : c)))}
         {selectedTag && (
-          <button type="button" onClick={() => select(null)} className="min-h-11 border border-ink bg-ink px-3.5 text-sm text-paper">
+          <button type="button" onClick={() => select(null)} className="min-h-11 rounded-full border border-sage-deep bg-sage-soft px-4 text-sm text-ink">
             Tag: {selectedTag} ×
           </button>
         )}
       </div>
 
       {filtered && (
-        <div key={selected ?? selectedTag} className="rise mt-5 flex items-start gap-4 border-l-2 border-brown bg-paper-deep px-5 py-4">
+        <div key={selected ?? selectedTag} className="msg-in mt-6 flex items-start gap-3">
           <span className="w-10 shrink-0">
             <Avatar shape="circle" />
           </span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 max-w-2xl rounded-[20px] rounded-tl-md border border-rule bg-white px-5 py-4">
             {note && <p className="leading-relaxed text-ink">{note}</p>}
             <p className={`flex flex-wrap gap-x-5 gap-y-1 text-sm ${note ? "mt-2" : ""}`}>
-              <button type="button" onClick={() => scrollToSection("top")} className="min-h-11 text-accent underline underline-offset-4 hover:text-accent-deep sm:min-h-0">
+              <button type="button" onClick={() => scrollToSection("top")} className="nav-link min-h-11 text-accent hover:text-accent-deep sm:min-h-0">
                 ← Back to the conversation
               </button>
-              <button type="button" onClick={() => select(null)} className="min-h-11 text-accent underline underline-offset-4 hover:text-accent-deep sm:min-h-0">
+              <button type="button" onClick={() => select(null)} className="nav-link min-h-11 text-accent hover:text-accent-deep sm:min-h-0">
                 View all projects
               </button>
             </p>
@@ -91,7 +91,7 @@ export function ProjectGrid({ projects, categories, tags }: Props) {
       {visible.length > 0 ? (
         <ol key={selected ?? selectedTag ?? "all"} className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} featured={i === 0} best={filtered && i === 0} />
+            <ProjectCard key={p.slug} project={p} index={i} featured={i === 0} best={filtered && i === 0} />
           ))}
         </ol>
       ) : (

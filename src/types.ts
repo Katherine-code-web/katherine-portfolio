@@ -85,6 +85,12 @@ export interface Profile {
   title: string;
   /** One or two sentences in the hero. */
   tagline: string;
+  /** Hero heading, e.g. "Hi, I'm Katherine." Split into two lines at the last space. */
+  greeting?: string;
+  /** Italic brand line under the heading. */
+  motto?: string;
+  /** Short positioning phrases, shown as one line. */
+  roles?: string[];
   location: string;
   email: string;
   /** Portrait under /public, e.g. "/avatar.jpg". Empty shows a monogram. */
@@ -158,20 +164,28 @@ export interface Ga4FunnelData {
 
 /* ---------- Homepage conversation (src/data/conversation.json) ---------- */
 
+export type TopicIcon = "target" | "chart" | "spark" | "doc";
+
 export interface ConversationChoice {
   id: string;
-  /** Quick-reply button text. */
+  /** Topic card title. */
   label: string;
+  /** One line under the title on the topic card. */
+  description: string;
+  icon: TopicIcon;
   /** Katherine's answer, shown in the thread and above the filtered projects. */
   reply: string;
-  /** Project category to filter to; "" shows all. Omit when the choice goes to a section instead. */
+  /** Project category to filter to. Omit when the choice goes to a section instead. */
   category?: string;
   /** Section id to scroll to instead of filtering, e.g. "about". */
   target?: string;
 }
 
 export interface Conversation {
-  /** Typed out on first visit; blank lines separate paragraphs. */
-  intro: string;
+  /** Short messages Katherine sends on first visit, in order. */
+  messages: string[];
+  /** Topic cards. */
   choices: ConversationChoice[];
+  /** The quick link that clears the filter and shows every project. */
+  browseAll: { label: string; reply: string };
 }

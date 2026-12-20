@@ -1,6 +1,5 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router";
-import { Avatar } from "../components/Avatar";
 import { FunnelTeaser } from "../components/FunnelTeaser";
 import { GlanceGrid } from "../components/GlanceGrid";
 import { IntroConversation } from "../components/IntroConversation";
@@ -9,14 +8,14 @@ import { PortfolioGuide } from "../components/PortfolioGuide";
 import { ProjectGrid } from "../components/ProjectGrid";
 import { allCategories, allTags, profile, projects } from "../lib/data";
 
-const link = "text-accent underline underline-offset-4 hover:text-accent-deep";
+const link = "text-accent hover:text-accent-deep";
 
 function Section({ id, title, kicker, children }: { id: string; title: string; kicker?: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-6 py-14 sm:py-16">
       <Container>
-        {kicker && <p className="text-xs uppercase tracking-[0.14em] text-sage-deep">{kicker}</p>}
-        <h2 className="mt-2 mb-7 font-serif text-3xl text-ink sm:text-4xl">{title}</h2>
+        {kicker && <p className="text-eyebrow uppercase tracking-[0.18em] text-sage-deep">{kicker}</p>}
+        <h2 className="mt-3 mb-8 font-serif text-section text-ink">{title}</h2>
         {children}
       </Container>
     </section>
@@ -60,44 +59,60 @@ export default function Home() {
 
   const funnelProject = projects.find((p) => p.dashboard === "ga4-funnel");
   const kicker = [profile.title, profile.location].filter(Boolean).join(" · ");
+  const greeting = profile.greeting || profile.name;
+  // Two lines: everything before the last word, then the last word ("Hi, I'm" / "Katherine.").
+  const cut = greeting.lastIndexOf(" ");
+  const greetingLines = cut > 0 ? [greeting.slice(0, cut), greeting.slice(cut + 1)] : [greeting];
+  const roles = (profile.roles ?? []).filter(Boolean);
 
   return (
     <>
       <section id="top" ref={hero} className="scroll-mt-6 border-b border-rule">
-        <Container className="grid gap-8 py-8 sm:gap-10 sm:py-16 lg:grid-cols-[19rem_1fr] lg:gap-14">
-          <div className="fade">
-            <div className="flex items-end gap-5 lg:flex-col lg:items-stretch">
-              <div className="w-24 shrink-0 sm:w-40 lg:w-full">
-                <Avatar shape="arch" />
-              </div>
-              <div className="min-w-0">
-                {kicker && <p className="text-xs uppercase tracking-[0.14em] text-sage-deep">{kicker}</p>}
-                <h1 className="mt-2 font-serif text-[2rem] leading-[1.05] text-balance text-ink sm:text-5xl">{profile.name}</h1>
-              </div>
-            </div>
-            <div>
-              {profile.tagline && <p className="mt-4 leading-relaxed text-ink-soft">{profile.tagline}</p>}
-              <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                <a href="#projects" className={`font-medium ${link}`}>
-                  Projects ↓
-                </a>
-                {profile.links.resume && (
-                  <a href={profile.links.resume} target="_blank" rel="noreferrer" className={link}>
-                    Résumé
-                  </a>
-                )}
-                {profile.email && (
-                  <a href={`mailto:${profile.email}`} className={link}>
-                    Email
-                  </a>
-                )}
-                {profile.links.linkedin && (
-                  <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className={link}>
-                    LinkedIn
-                  </a>
-                )}
+        <Container className="grid grid-cols-1 gap-12 py-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-20">
+          <div className="flex flex-col">
+            {kicker && <p className="text-eyebrow uppercase tracking-[0.18em] text-sage-deep">{kicker}</p>}
+            <h1 className="mt-5 font-serif text-hero text-ink" aria-label={greeting}>
+              {greetingLines.map((line, i) => (
+                <span key={i} className="reveal-line" aria-hidden>
+                  <span style={{ animationDelay: `${i * 120}ms` }}>{line}</span>
+                </span>
+              ))}
+            </h1>
+            {profile.motto && <p className="mt-5 font-accent text-tagline text-accent italic">{profile.motto}</p>}
+            {roles.length > 0 && (
+              <p className="mt-6 text-xs leading-loose tracking-[0.16em] text-ink uppercase">
+                {roles.map((r, i) => (
+                  <Fragment key={r}>
+                    {i > 0 && " "}
+                    <span className="whitespace-nowrap">
+                      {i > 0 && <span className="mr-2 text-brown">/</span>}
+                      {r.replace(/\.$/, "")}
+                    </span>
+                  </Fragment>
+                ))}
               </p>
-            </div>
+            )}
+            {profile.tagline && <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft">{profile.tagline}</p>}
+            <p className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+              <a href="#projects" className={`nav-link font-medium ${link}`}>
+                Projects ↓
+              </a>
+              {profile.links.resume && (
+                <a href={profile.links.resume} target="_blank" rel="noreferrer" className={`nav-link ${link}`}>
+                  Résumé
+                </a>
+              )}
+              {profile.email && (
+                <a href={`mailto:${profile.email}`} className={`nav-link ${link}`}>
+                  Email
+                </a>
+              )}
+              {profile.links.linkedin && (
+                <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className={`nav-link ${link}`}>
+                  LinkedIn
+                </a>
+              )}
+            </p>
           </div>
 
           <IntroConversation />

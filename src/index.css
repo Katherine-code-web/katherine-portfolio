@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
 /*
- * Visual direction: warm editorial. Cream ground, espresso text, warm brown
- * links, sage highlighter reserved for results. Motion only in response to
- * the visitor or to reveal data.
+ * Visual direction: warm editorial meets personal concierge. Cream ground,
+ * espresso text, warm-brown links, sage for interaction and results.
+ * Type: Playfair Display (display), Cormorant Garamond italic (accent), DM Sans (everything else).
+ * Motion only in response to the visitor or to reveal data.
  */
 @theme {
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", sans-serif;
-  --font-serif: Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti TC", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti TC", serif;
+  --font-accent: "Cormorant Garamond", "Iowan Old Style", Georgia, "Songti TC", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --color-paper: #faf7f2;      /* cream white: page ground */
@@ -23,6 +25,17 @@
   --color-sage: #a3ad99;       /* fills only */
   --color-sage-deep: #5e6b55;  /* sage text: kickers, labels */
   --color-highlight: #d5ddcb;  /* sage highlighter for results */
+  --color-sage-soft: #e4e9dd;  /* selected states: topic cards, filters, the visitor's bubble */
+  --color-sage-line: #c9d2bf;
+
+  /* type scale: clamp(min, fluid, max) */
+  --text-hero: clamp(3.25rem, 2rem + 4.6vw, 5.5rem);
+  --text-hero--line-height: 0.98;
+  --text-tagline: clamp(1.625rem, 1.2rem + 1.3vw, 2.25rem);
+  --text-tagline--line-height: 1.15;
+  --text-section: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-section--line-height: 1.1;
+  --text-eyebrow: 0.6875rem;
 
   /* charts: one series in accent; grid one step off cream; neutral for context rows */
   --color-grid: #ece4d9;
@@ -30,6 +43,104 @@
 }
 
 /* Sage highlighter: use only on results (metric values). */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero heading: each line slides up from behind a mask. */
+@keyframes line-up {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.reveal-line > span {
+  display: block;
+  animation: line-up 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Navigation: underline grows from the left on hover and focus. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Avatar: entrance, a little float while she introduces herself, a nod when the visitor picks. */
+@keyframes avatar-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes avatar-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes nod-a {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-7px) rotate(-4deg); }
+  70% { transform: translateY(2px); }
+}
+@keyframes nod-b {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-7px) rotate(4deg); }
+  70% { transform: translateY(2px); }
+}
+.avatar-in { animation: avatar-in 350ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.avatar-float { animation: avatar-float 2.4s ease-in-out 2; }
+.nod-a { animation: nod-a 520ms ease-out; }
+.nod-b { animation: nod-b 520ms ease-out; }
+
+/* Typing indicator */
+@keyframes typing-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+.typing-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline: 2px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  animation: typing-dot 900ms infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 150ms; }
+.typing-dot:nth-child(3) { animation-delay: 300ms; }
+
+/* Messages and cards arriving */
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.msg-in { animation: msg-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: bottom left; }
+
+/* Topic cards: lift, icon tilt, arrow nudge */
+.topic-card { transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease; }
+.topic-card:hover { transform: translateY(-4px); }
+.topic-card .topic-icon,
+.topic-card .topic-arrow,
+.project-card .card-arrow { transition: transform 220ms ease; }
+.topic-card:hover .topic-icon { transform: scale(1.12) rotate(-6deg); }
+.topic-card:hover .topic-arrow,
+.project-card:hover .card-arrow { transform: translateX(5px); }
+
 .highlight {
   background-image: linear-gradient(transparent 12%, var(--color-highlight) 12%, var(--color-highlight) 88%, transparent 88%);
   padding-inline: 0.15em;
@@ -86,6 +197,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .topic-card:hover { transform: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

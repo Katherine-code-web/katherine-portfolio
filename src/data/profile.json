@@ -2,6 +2,13 @@
   "name": "Katherine (Yun-Ting) Su",
   "title": "Marketing Analyst",
   "tagline": "I find where customers drop off, then build the dashboards and tools that help marketing teams act on it, from GA4 funnels in BigQuery to KPI dashboards in Looker Studio.",
+  "greeting": "Hi, I'm Katherine.",
+  "motto": "Curiosity meets strategy.",
+  "roles": [
+    "Marketing mind.",
+    "Analytical thinker.",
+    "Digital creator."
+  ],
   "location": "Boston, MA",
   "email": "kt0704@bu.edu",
   "avatar": "",
