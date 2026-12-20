@@ -71,11 +71,20 @@ export default function ProjectDetail() {
           {meta && <p className="font-mono text-xs uppercase tracking-wider text-ink-faint leading-relaxed">{meta}</p>}
           <h1 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">{project.title}</h1>
           {project.summary && <p className="mt-4 text-lg leading-relaxed text-ink-soft">{project.summary}</p>}
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {project.tags.map((t) => (
-              <Link key={t} to={`/?tag=${encodeURIComponent(t)}#projects`} className="hover:opacity-70">
-                <Tag>{t}</Tag>
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {project.categories.map((c) => (
+              <Link
+                key={c}
+                to={`/?category=${encodeURIComponent(c)}#projects`}
+                className="text-sm text-cobalt underline underline-offset-4 hover:text-cobalt-deep"
+              >
+                More {c} →
               </Link>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {project.tags.map((t) => (
+              <Tag key={t}>{t}</Tag>
             ))}
           </div>
         </header>

@@ -4,20 +4,22 @@ import { ProjectRow } from "./ProjectRow";
 
 interface Props {
   projects: Project[];
-  tags: string[];
+  categories: string[];
 }
 
-/** Project ledger with a single-select tag filter. Selected tag lives in ?tag= so it's shareable. */
-export function ProjectGrid({ projects, tags }: Props) {
+/** Project ledger with a single-select category filter. Selected category lives in ?category= so it's shareable. */
+export function ProjectGrid({ projects, categories }: Props) {
   const [params, setParams] = useSearchParams();
-  const active = params.get("tag");
-  const selected = active && tags.includes(active) ? active : null;
-  const visible = selected ? projects.filter((p) => p.tags.includes(selected)) : projects;
+  const active = params.get("category");
+  const selected = active && categories.includes(active) ? active : null;
+  const visible = selected ? projects.filter((p) => p.categories.includes(selected)) : projects;
+  const count = (c: string) => projects.filter((p) => p.categories.includes(c)).length;
 
-  function select(tag: string | null) {
+  function select(category: string | null) {
     const next = new URLSearchParams(params);
-    if (tag) next.set("tag", tag);
-    else next.delete("tag");
+    next.delete("tag");
+    if (category) next.set("category", category);
+    else next.delete("category");
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
@@ -32,15 +34,16 @@ export function ProjectGrid({ projects, tags }: Props) {
       }`}
     >
       {label}
+      <span className="ml-1 font-mono text-xs text-ink-faint">{label === "All" ? projects.length : count(label)}</span>
     </button>
   );
 
   return (
     <div>
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b-2 border-ink pb-3" role="group" aria-label="Filter projects by tag">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b-2 border-ink pb-3" role="group" aria-label="Filter projects by category">
         <span className="font-mono text-xs uppercase tracking-wider text-ink-faint">Filter</span>
         {filter("All", !selected, () => select(null))}
-        {tags.map((t) => filter(t, selected === t, () => select(selected === t ? null : t)))}
+        {categories.map((c) => filter(c, selected === c, () => select(selected === c ? null : c)))}
       </div>
 
       <p className="sr-only" aria-live="polite">
@@ -54,7 +57,7 @@ export function ProjectGrid({ projects, tags }: Props) {
           ))}
         </ol>
       ) : (
-        <p className="py-6 text-ink-faint">No projects with this tag.</p>
+        <p className="py-6 text-ink-faint">No projects in this category.</p>
       )}
     </div>
   );

@@ -25,6 +25,8 @@ export interface Project {
   summary: string;
   /** Filterable tags, e.g. "A/B Testing", "SQL", "Marketing Mix". */
   tags: string[];
+  /** Filter buckets on the homepage; names must match profile.categories. A project can be in several. */
+  categories: string[];
   /** e.g. "2025" or "Jan–Apr 2025" */
   period: string;
   /** e.g. "Solo project", "Data Analyst Intern @ Company" */
@@ -90,6 +92,8 @@ export interface Profile {
     resume?: string;
   };
   skills: SkillGroup[];
+  /** Project filter buckets, in display order. */
+  categories: string[];
 }
 
 /** Shape written by scripts/fetch-github.mjs, keyed by "owner/repo". */

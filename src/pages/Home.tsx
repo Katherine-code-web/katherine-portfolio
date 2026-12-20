@@ -4,7 +4,7 @@ import { FunnelTeaser } from "../components/FunnelTeaser";
 import { HeroStats } from "../components/HeroStats";
 import { ProjectGrid } from "../components/ProjectGrid";
 import { QueryConsole } from "../components/QueryConsole";
-import { allTags, profile, projects } from "../lib/data";
+import { allCategories, profile, projects } from "../lib/data";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -69,7 +69,7 @@ export default function Home() {
       )}
 
       <Section id="projects" title="Projects">
-        <ProjectGrid projects={projects} tags={allTags} />
+        <ProjectGrid projects={projects} categories={allCategories} />
       </Section>
 
       <div className="border-t border-rule bg-paper-deep">

@@ -25,14 +25,8 @@ export function githubUrl(repo: string) {
   return githubCache[repo]?.url ?? `https://github.com/${repo}`;
 }
 
-/** Tags sorted by how many projects use them, then alphabetically. */
-export const allTags: string[] = (() => {
-  const counts = new Map<string, number>();
-  for (const p of projects) for (const t of p.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .map(([t]) => t);
-})();
+/** Filter categories in the order profile.json gives, keeping only ones a project uses. */
+export const allCategories: string[] = profile.categories.filter((c) => projects.some((p) => p.categories.includes(c)));
 
 export function formatMonth(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
