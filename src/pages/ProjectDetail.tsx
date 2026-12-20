@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { DashboardEmbed } from "../components/DashboardEmbed";
+import { Dashboard } from "../components/dashboards";
 import { Container } from "../components/Layout";
 import { Tag } from "../components/Tag";
 import { formatMonth, getProject, getRepoInfo, githubUrl, profile } from "../lib/data";
@@ -92,7 +93,9 @@ export default function ProjectDetail() {
           </dl>
         )}
 
-        {showEmbed ? (
+        {project.dashboard ? (
+          <Dashboard id={project.dashboard} />
+        ) : showEmbed ? (
           <DashboardEmbed src={project.demoUrl!} title={project.title} />
         ) : (
           project.cover && <img src={project.cover} alt={project.title} className="mt-8 w-full border border-rule" />

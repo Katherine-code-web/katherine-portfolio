@@ -1,0 +1,52 @@
+section,dim,sort_order,users,sessions,conversions,orders,revenue,days
+category,(not set),0,,,594,187,7319.0,
+category,Accessories,0,,,2006,764,17815.0,
+category,Apparel,0,,,5447,2541,171727.0,
+category,Bags,0,,,1053,526,23860.0,
+category,Black Lives Matter,0,,,2,1,104.0,
+category,Campus Collection,0,,,2184,711,20061.0,
+category,Clearance,0,,,906,462,11476.0,
+category,Drinkware,0,,,1104,554,15807.0,
+category,Electronics Accessories,0,,,57,41,579.0,
+category,Fun,0,,,158,30,270.0,
+category,Gift Cards,0,,,58,12,2475.0,
+category,Google,0,,,683,227,3115.0,
+category,Lifestyle,0,,,816,456,13423.0,
+category,New,0,,,2132,903,25813.0,
+category,Notebooks & Journals,0,,,111,33,695.0,
+category,Office,0,,,2075,539,9078.0,
+category,Shop by Brand,0,,,1198,665,16960.0,
+category,Small Goods,0,,,197,149,1737.0,
+category,Stationery,0,,,712,166,1532.0,
+category,Uncategorized Items,0,,,810,390,17394.0,
+category,Writing Instruments,0,,,417,124,870.0,
+device,desktop,0,158917,208942,2749,2563,208815.0,
+device,mobile,0,109195,143185,1995,1820,146768.0,
+device,tablet,0,6250,8002,104,83,6582.0,
+funnel,All sessions,1,,360129,,,,
+funnel,Viewed item,2,,77020,,,,
+funnel,Added to cart,3,,15188,,,,
+funnel,Began checkout,4,,11106,,,,
+funnel,Added payment,5,,6815,,,,
+funnel,Purchased,6,,4848,,,,
+medium,(data deleted),0,18204,22629,707,653,50461.0,
+medium,(none),0,75951,83459,1079,969,79650.0,
+medium,<Other>,0,51038,52058,506,471,35470.0,
+medium,cpc,0,15528,15618,153,132,9056.0,
+medium,organic,0,112358,122841,1347,1248,104007.0,
+medium,referral,0,55495,63524,1056,993,83521.0,
+total,all,0,270154,360129,4848,4466,362165.0,92
+week,2020-10-26,0,2365,2625,13,0,773.0,1
+week,2020-11-02,0,19628,24991,249,0,21820.0,7
+week,2020-11-09,0,17533,22508,341,212,23694.0,7
+week,2020-11-16,0,19968,25914,374,379,38086.0,7
+week,2020-11-23,0,22126,27780,515,534,47973.0,7
+week,2020-11-30,0,24534,31088,590,610,43042.0,7
+week,2020-12-07,0,31498,38729,772,825,59721.0,7
+week,2020-12-14,0,27421,33411,549,662,47276.0,7
+week,2020-12-21,0,19137,22083,233,246,14716.0,7
+week,2020-12-28,0,17948,20444,138,143,10368.0,7
+week,2021-01-04,0,24710,29029,162,161,9402.0,7
+week,2021-01-11,0,23375,27707,227,230,13150.0,7
+week,2021-01-18,0,22647,27478,375,366,26966.0,7
+week,2021-01-25,0,21590,26342,310,98,5178.0,7

@@ -59,6 +59,63 @@
     "featured": true
   },
   {
+    "slug": "ga4-funnel",
+    "title": "E-commerce Funnel: Google Merchandise Store",
+    "summary": "Where online shoppers drop out between landing and purchase, by channel, device and week, built from Google's public GA4 data in BigQuery.",
+    "tags": [
+      "Dashboard",
+      "Public Data",
+      "Marketing Analytics"
+    ],
+    "period": "Dec 2026",
+    "role": "",
+    "metrics": [
+      {
+        "value": "19.7%",
+        "label": "of product viewers add to cart, the biggest drop in the funnel"
+      },
+      {
+        "value": "1.35%",
+        "label": "of 360K sessions end in a purchase"
+      },
+      {
+        "value": "1.99%",
+        "label": "peak weekly conversion (week of Dec 7)"
+      },
+      {
+        "value": "$362K",
+        "label": "revenue analyzed over 92 days"
+      }
+    ],
+    "problem": "An online store needs to know where shoppers abandon the path to purchase, and which channels and devices bring visitors who actually buy, before it decides where to spend marketing budget.",
+    "approach": [
+      "Wrote one BigQuery SQL query over three months of raw GA4 event data (Nov 2020 – Jan 2021) that rebuilds sessions from events and flags each funnel step.",
+      "Defined conversion at the session level and documented every definition (session, conversion, order, first-touch channel) in the query itself.",
+      "Converted the result into a compact data file with a Python script and drew the dashboard directly on this site, with a table view under every chart."
+    ],
+    "impact": [
+      "Only 21.4% of sessions view a product, and 19.7% of those add it to the cart. Once shoppers begin checkout, 43.7% go on to buy (4,848 of 11,106 sessions), so most buyers are lost on product pages, before checkout.",
+      "Weekly conversion rose from 1.00% in early November to a peak of 1.99% in the week of Dec 7, then fell to 0.56% in the week of Jan 4, after the holiday season.",
+      "Among attributed channels, referral traffic converts best at 1.66%, ahead of direct (1.29%), organic search (1.10%) and paid search (0.98%).",
+      "Mobile (1.39%), desktop (1.32%) and tablet (1.30%) convert at almost the same rate, so device type does not explain the drop-off.",
+      "Apparel brings in 47% of item revenue ($171.7K).",
+      "Next step: test product-page changes aimed at the view-to-cart step, since it loses the most shoppers."
+    ],
+    "tools": [
+      "BigQuery",
+      "SQL",
+      "Python",
+      "React"
+    ],
+    "links": {
+      "github": "Katherine-code-web/katherine-portfolio"
+    },
+    "demoUrl": "",
+    "embed": false,
+    "dashboard": "ga4-funnel",
+    "featured": true
+  },
+  {
     "slug": "dearuni",
     "title": "DearUni: AI University Matcher",
     "summary": "AI-powered matcher that recommends a student's top 5 best-fit universities from their grades, budget and priorities, using U.S. Department of Education data.",

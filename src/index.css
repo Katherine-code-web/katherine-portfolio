@@ -18,6 +18,10 @@
   --color-cobalt: #1f47b8;
   --color-cobalt-deep: #142f80;
   --color-highlight: #fbe56a;
+
+  /* charts: one series in cobalt; grid one step off paper; neutral gray for context rows */
+  --color-grid: #e6e0d0;
+  --color-context: #b9b2a1;
 }
 
 /* Yellow highlighter: use only on results (metric values). */

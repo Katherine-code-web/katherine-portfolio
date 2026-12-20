@@ -1,0 +1,291 @@
+{
+  "source": {
+    "name": "GA4 obfuscated sample e-commerce dataset (Google Merchandise Store)",
+    "url": "https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset",
+    "start": "2020-11-01",
+    "end": "2021-01-31",
+    "generatedAt": "2026-12-20"
+  },
+  "totals": {
+    "users": 270154,
+    "sessions": 360129,
+    "conversions": 4848,
+    "orders": 4466,
+    "revenue": 362165.0,
+    "days": 92,
+    "conversionRate": 0.013462,
+    "revenuePerConversion": 74.7
+  },
+  "funnel": [
+    {
+      "step": "All sessions",
+      "sessions": 360129,
+      "ofStart": 1.0,
+      "ofPrevious": 1
+    },
+    {
+      "step": "Viewed item",
+      "sessions": 77020,
+      "ofStart": 0.213868,
+      "ofPrevious": 0.213868
+    },
+    {
+      "step": "Added to cart",
+      "sessions": 15188,
+      "ofStart": 0.042174,
+      "ofPrevious": 0.197196
+    },
+    {
+      "step": "Began checkout",
+      "sessions": 11106,
+      "ofStart": 0.030839,
+      "ofPrevious": 0.731235
+    },
+    {
+      "step": "Added payment",
+      "sessions": 6815,
+      "ofStart": 0.018924,
+      "ofPrevious": 0.613632
+    },
+    {
+      "step": "Purchased",
+      "sessions": 4848,
+      "ofStart": 0.013462,
+      "ofPrevious": 0.711372
+    }
+  ],
+  "byMedium": [
+    {
+      "label": "Organic search",
+      "users": 112358,
+      "sessions": 122841,
+      "conversions": 1347,
+      "orders": 1248,
+      "revenue": 104007.0,
+      "conversionRate": 0.010965
+    },
+    {
+      "label": "Direct",
+      "users": 75951,
+      "sessions": 83459,
+      "conversions": 1079,
+      "orders": 969,
+      "revenue": 79650.0,
+      "conversionRate": 0.012929
+    },
+    {
+      "label": "Referral",
+      "users": 55495,
+      "sessions": 63524,
+      "conversions": 1056,
+      "orders": 993,
+      "revenue": 83521.0,
+      "conversionRate": 0.016624
+    },
+    {
+      "label": "Other",
+      "users": 51038,
+      "sessions": 52058,
+      "conversions": 506,
+      "orders": 471,
+      "revenue": 35470.0,
+      "conversionRate": 0.00972
+    },
+    {
+      "label": "Unattributed",
+      "users": 18204,
+      "sessions": 22629,
+      "conversions": 707,
+      "orders": 653,
+      "revenue": 50461.0,
+      "conversionRate": 0.031243
+    },
+    {
+      "label": "Paid search",
+      "users": 15528,
+      "sessions": 15618,
+      "conversions": 153,
+      "orders": 132,
+      "revenue": 9056.0,
+      "conversionRate": 0.009796
+    }
+  ],
+  "byDevice": [
+    {
+      "label": "Desktop",
+      "users": 158917,
+      "sessions": 208942,
+      "conversions": 2749,
+      "orders": 2563,
+      "revenue": 208815.0,
+      "conversionRate": 0.013157
+    },
+    {
+      "label": "Mobile",
+      "users": 109195,
+      "sessions": 143185,
+      "conversions": 1995,
+      "orders": 1820,
+      "revenue": 146768.0,
+      "conversionRate": 0.013933
+    },
+    {
+      "label": "Tablet",
+      "users": 6250,
+      "sessions": 8002,
+      "conversions": 104,
+      "orders": 83,
+      "revenue": 6582.0,
+      "conversionRate": 0.012997
+    }
+  ],
+  "weekly": [
+    {
+      "weekStart": "2020-11-02",
+      "sessions": 24991,
+      "conversions": 249,
+      "revenue": 21820.0,
+      "conversionRate": 0.009964
+    },
+    {
+      "weekStart": "2020-11-09",
+      "sessions": 22508,
+      "conversions": 341,
+      "revenue": 23694.0,
+      "conversionRate": 0.01515
+    },
+    {
+      "weekStart": "2020-11-16",
+      "sessions": 25914,
+      "conversions": 374,
+      "revenue": 38086.0,
+      "conversionRate": 0.014432
+    },
+    {
+      "weekStart": "2020-11-23",
+      "sessions": 27780,
+      "conversions": 515,
+      "revenue": 47973.0,
+      "conversionRate": 0.018539
+    },
+    {
+      "weekStart": "2020-11-30",
+      "sessions": 31088,
+      "conversions": 590,
+      "revenue": 43042.0,
+      "conversionRate": 0.018978
+    },
+    {
+      "weekStart": "2020-12-07",
+      "sessions": 38729,
+      "conversions": 772,
+      "revenue": 59721.0,
+      "conversionRate": 0.019933
+    },
+    {
+      "weekStart": "2020-12-14",
+      "sessions": 33411,
+      "conversions": 549,
+      "revenue": 47276.0,
+      "conversionRate": 0.016432
+    },
+    {
+      "weekStart": "2020-12-21",
+      "sessions": 22083,
+      "conversions": 233,
+      "revenue": 14716.0,
+      "conversionRate": 0.010551
+    },
+    {
+      "weekStart": "2020-12-28",
+      "sessions": 20444,
+      "conversions": 138,
+      "revenue": 10368.0,
+      "conversionRate": 0.00675
+    },
+    {
+      "weekStart": "2021-01-04",
+      "sessions": 29029,
+      "conversions": 162,
+      "revenue": 9402.0,
+      "conversionRate": 0.005581
+    },
+    {
+      "weekStart": "2021-01-11",
+      "sessions": 27707,
+      "conversions": 227,
+      "revenue": 13150.0,
+      "conversionRate": 0.008193
+    },
+    {
+      "weekStart": "2021-01-18",
+      "sessions": 27478,
+      "conversions": 375,
+      "revenue": 26966.0,
+      "conversionRate": 0.013647
+    },
+    {
+      "weekStart": "2021-01-25",
+      "sessions": 26342,
+      "conversions": 310,
+      "revenue": 5178.0,
+      "conversionRate": 0.011768
+    }
+  ],
+  "categories": [
+    {
+      "label": "Apparel",
+      "revenue": 171727.0,
+      "units": 5447,
+      "orders": 2541
+    },
+    {
+      "label": "New",
+      "revenue": 25813.0,
+      "units": 2132,
+      "orders": 903
+    },
+    {
+      "label": "Bags",
+      "revenue": 23860.0,
+      "units": 1053,
+      "orders": 526
+    },
+    {
+      "label": "Campus Collection",
+      "revenue": 20061.0,
+      "units": 2184,
+      "orders": 711
+    },
+    {
+      "label": "Accessories",
+      "revenue": 17815.0,
+      "units": 2006,
+      "orders": 764
+    },
+    {
+      "label": "Uncategorized Items",
+      "revenue": 17394.0,
+      "units": 810,
+      "orders": 390
+    },
+    {
+      "label": "Shop by Brand",
+      "revenue": 16960.0,
+      "units": 1198,
+      "orders": 665
+    },
+    {
+      "label": "Drinkware",
+      "revenue": 15807.0,
+      "units": 1104,
+      "orders": 554
+    },
+    {
+      "label": "All other (13)",
+      "revenue": 52673.0,
+      "units": 6786,
+      "orders": null
+    }
+  ]
+}

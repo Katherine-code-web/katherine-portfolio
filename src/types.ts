@@ -44,6 +44,8 @@ export interface Project {
   demoUrl?: string;
   /** true: show demoUrl inline on the detail page in an iframe (only for sites that allow framing). */
   embed?: boolean;
+  /** Id of a dashboard built into the site, drawn on the detail page. See src/components/dashboards/. */
+  dashboard?: DashboardId;
   /** Optional cover image path under /public, e.g. "/covers/churn.png" */
   cover?: string;
   /** Featured projects are sorted first. */
@@ -93,3 +95,40 @@ export interface GithubRepoInfo {
 }
 
 export type GithubCache = Record<string, GithubRepoInfo>;
+
+/* ---------- Built-in dashboards ---------- */
+
+export type DashboardId = "ga4-funnel";
+
+export interface FunnelSegment {
+  label: string;
+  users: number;
+  sessions: number;
+  /** Sessions with at least one purchase. */
+  conversions: number;
+  orders: number;
+  revenue: number;
+  conversionRate: number;
+}
+
+/** Shape written by analysis/ga4-funnel/build_dashboard_data.py. */
+export interface Ga4FunnelData {
+  source: { name: string; url: string; start: string; end: string; generatedAt: string };
+  totals: {
+    users: number;
+    sessions: number;
+    conversions: number;
+    orders: number;
+    revenue: number;
+    days: number;
+    conversionRate: number;
+    /** Revenue / purchasing sessions. Used instead of AOV: transaction ids are missing in parts of the sample. */
+    revenuePerConversion: number;
+  };
+  funnel: { step: string; sessions: number; ofStart: number; ofPrevious: number }[];
+  byMedium: FunnelSegment[];
+  byDevice: FunnelSegment[];
+  weekly: { weekStart: string; sessions: number; conversions: number; revenue: number; conversionRate: number }[];
+  /** orders: distinct transaction ids (undercounted where the sample lacks them; not displayed). */
+  categories: { label: string; revenue: number; units: number; orders: number | null }[];
+}
