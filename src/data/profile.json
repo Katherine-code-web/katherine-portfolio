@@ -2,7 +2,7 @@
   "name": "Katherine (Yun-Ting) Su",
   "title": "Marketing Analyst",
   "tagline": "Connecting marketing, data, and technology to solve meaningful business problems.",
-  "intro": "I'm a Marketing Analyst finishing my MS in Business Analytics at Boston University Questrom (December 2026). I turn customer and market data into decisions, and build the tools that make them easy to act on.",
+  "intro": "MS Business Analytics at Boston University Questrom (Dec 2026). I turn customer and market data into decisions, and build the tools to act on them.",
   "prompt": "What would you like to explore today?",
   "greeting": "A curious mind. A creative strategist.",
   "motto": "Curiosity meets strategy.",
@@ -16,22 +16,26 @@
     {
       "value": "360,129",
       "label": "GA4 sessions traced through a purchase funnel",
-      "href": "/projects/ga4-funnel"
+      "href": "/projects/ga4-funnel",
+      "kind": "scope"
     },
     {
       "value": "2",
       "label": "hackathon awards, incl. 1st place at Questrom GenAI",
-      "href": "#about"
+      "href": "#about",
+      "kind": "result"
     },
     {
       "value": "$365.4B",
       "label": "cost of doing nothing, modeled in TowerGuard",
-      "href": "/projects/towerguard"
+      "href": "/projects/towerguard",
+      "kind": "projection"
     },
     {
       "value": "5",
       "label": "projects live: open them and click around",
-      "href": "#projects"
+      "href": "#projects",
+      "kind": "result"
     }
   ],
   "timeline": [

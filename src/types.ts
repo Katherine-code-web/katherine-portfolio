@@ -3,11 +3,19 @@
  * only sources of content; github-cache.json is generated at build time.
  */
 
+/**
+ * What kind of number a metric is, shown beside it so visitors never mistake an estimate for a result.
+ * result: something that happened. finding: what an analysis of (public) data showed. projection: a model's output.
+ * estimate: a market-size or research figure. scope: size of the work (scenarios, tests, data analyzed). product: what the product does.
+ */
+export type MetricKind = "result" | "finding" | "projection" | "estimate" | "scope" | "product";
+
 export interface Metric {
   /** Headline number, e.g. "+18%" or "$1.2M" */
   value: string;
   /** What the number measures, e.g. "conversion lift" */
   label: string;
+  kind?: MetricKind;
 }
 
 export interface ProjectLinks {
@@ -21,8 +29,14 @@ export interface Project {
   /** URL id: /projects/:slug. Lowercase, hyphenated, unique. */
   slug: string;
   title: string;
-  /** One sentence shown on the card. */
+  /** One sentence: the detail page's lede. */
   summary: string;
+  /** Card: the business challenge in one sentence. */
+  challenge?: string;
+  /** Card: what Katherine did, in one sentence. */
+  contribution?: string;
+  /** Card: the key insight or outcome, in one sentence. Facts from the project only. */
+  insight?: string;
   /** Filterable tags, e.g. "A/B Testing", "SQL", "Marketing Mix". */
   tags: string[];
   /** Filter buckets on the homepage; names must match profile.categories. A project can be in several. */
@@ -57,11 +71,18 @@ export interface Project {
   /** Featured projects are sorted first. */
   featured?: boolean;
   /**
-   * How the card's preview looks, so each project has its own identity.
-   * "figure": the headline number set large over the cover. "facts": the metrics as a strip over the cover.
-   * Omit for the plain cover (or the drawn dashboard when `dashboard` is set).
+   * The card's cover, by project type (the drawn dashboard is used when `dashboard` is set):
+   * "scenario": a model's projection against its target (needs `scenario`). "report": a market-research sheet built from the metrics.
+   * "product": the real product screenshot in a browser frame.
    */
-  look?: "figure" | "facts";
+  look?: "scenario" | "report" | "product";
+  /** Numbers for the scenario cover, all from the model's published results. */
+  scenario?: {
+    label: string;
+    from: { x: string; y: number };
+    to: { x: string; y: number };
+    target: { label: string; y: number };
+  };
 }
 
 export interface SkillGroup {
@@ -91,6 +112,7 @@ export interface HighlightStat {
   /** Headline number; numeric part counts up, e.g. "$365.4B", "360,129". */
   value: string;
   label: string;
+  kind?: MetricKind;
   /** Optional link: "/projects/slug" or "#section". */
   href?: string;
 }
@@ -200,12 +222,18 @@ export interface ChatQuestion {
   target?: string;
   /** Contact links offered with the answer. Missing links (e.g. no résumé yet) are left out. */
   links?: ChatLink[];
+  /** Ids of the questions offered next, so the conversation carries on instead of repeating the full list. */
+  followUps?: string[];
 }
 
 export interface Conversation {
   title: string;
+  /** Label of the hero's chat invitation. */
+  welcome: string;
   /** Katherine's first message. */
   opening: string;
+  /** Question ids offered first (in the hero and before anything is asked). */
+  starters: string[];
   questions: ChatQuestion[];
   /** Quick link that clears the filter and jumps to every project. */
   browseAll: { label: string };

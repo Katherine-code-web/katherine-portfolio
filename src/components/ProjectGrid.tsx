@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router";
 import type { Project } from "../types";
+import { withViewTransition } from "../lib/motion";
 import { type CardSize, ProjectCard } from "./ProjectCard";
 
 interface Props {
@@ -47,7 +48,7 @@ export function ProjectGrid({ projects, categories, tags, recommended }: Props) 
     next.delete("tag");
     if (category) next.set("category", category);
     else next.delete("category");
-    setParams(next, { replace: true, preventScrollReset: true });
+    withViewTransition(() => setParams(next, { replace: true, preventScrollReset: true }));
   }
 
   const chip = (label: string, n: number, isActive: boolean, onClick: () => void) => (

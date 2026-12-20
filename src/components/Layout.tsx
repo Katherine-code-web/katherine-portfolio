@@ -20,11 +20,11 @@ export function SiteHeader() {
   return (
     <header className="border-b border-rule bg-paper">
       <Container className="flex h-14 items-center justify-between">
-        <Link to="/" className="font-serif text-lg text-ink hover:text-accent">
+        <Link to="/" className="font-serif text-[17px] whitespace-nowrap text-ink hover:text-accent sm:text-lg">
           <span className="sm:hidden">{profile.name.replace(/\s*\(.*?\)/, "")}</span>
           <span className="hidden sm:inline">{profile.name}</span>
         </Link>
-        <nav className="flex items-center gap-4 text-sm sm:gap-5">
+        <nav className="flex items-center gap-3.5 text-[13px] sm:gap-5 sm:text-sm">
           <Link to="/#projects" className={navLink}>Projects</Link>
           <Link to="/#about" className={navLink}>About</Link>
           {profile.links.resume && (

@@ -97,7 +97,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <PortfolioGuide watch={hero} categories={allCategories} />
+      <PortfolioGuide />
     </>
   );
 }

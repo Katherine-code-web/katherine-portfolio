@@ -3,6 +3,9 @@
     "slug": "ga4-funnel",
     "title": "E-commerce Funnel: Google Merchandise Store",
     "summary": "Where shoppers on Google's online merchandise store drop out between landing and purchase, by channel, device and week, built from Google's public GA4 data in BigQuery.",
+    "challenge": "Find where shoppers on Google's merchandise store abandon the path to purchase, before marketing budget gets spent.",
+    "contribution": "Solo: one BigQuery SQL query over three months of raw GA4 events, a Python data step, and the dashboard on this site.",
+    "insight": "Most buyers are lost on product pages: only 19.7% of product viewers add to cart, while 43.7% of started checkouts end in a purchase.",
     "tags": [
       "Dashboard",
       "Public Data",
@@ -17,19 +20,23 @@
     "metrics": [
       {
         "value": "19.7%",
-        "label": "of product viewers add to cart, the biggest drop in the funnel"
+        "label": "of product viewers add to cart, the biggest drop in the funnel",
+        "kind": "finding"
       },
       {
         "value": "1.35%",
-        "label": "of 360K sessions end in a purchase"
+        "label": "of 360K sessions end in a purchase",
+        "kind": "finding"
       },
       {
         "value": "1.99%",
-        "label": "peak weekly conversion (week of Dec 7)"
+        "label": "peak weekly conversion (week of Dec 7)",
+        "kind": "finding"
       },
       {
         "value": "$362K",
-        "label": "revenue analyzed over 92 days"
+        "label": "revenue analyzed over 92 days",
+        "kind": "scope"
       }
     ],
     "problem": "The Google Merchandise Store is Google's online shop for branded apparel, bags, drinkware and stationery. Like any online store, it needs to know where shoppers abandon the path to purchase, and which channels and devices bring visitors who actually buy, before it decides where to spend marketing budget.",
@@ -64,6 +71,9 @@
     "slug": "towerguard",
     "title": "TowerGuard: The Cost of Doing Nothing",
     "summary": "Decision-support simulator projecting the US air-traffic-controller workforce across five policy scenarios (FY2025–FY2036) and quantifying the cost and safety risk of delay.",
+    "challenge": "Show policymakers what delaying action on the air-traffic-controller shortage costs, in dollars and safety risk.",
+    "contribution": "Data integration and the dashboard for a five-scenario workforce model, on a team that placed 1st Runners-Up (Graduate) at the USAII Global AI Hackathon 2026.",
+    "insight": "On the do-nothing path, the model projects certified controllers falling from about 11,000 (FY2025) to about 2,412 by FY2036, against an FAA target of 12,563.",
     "tags": [
       "Data Modeling",
       "Public Data",
@@ -79,19 +89,23 @@
     "metrics": [
       {
         "value": "$365.4B",
-        "label": "projected total cost of doing nothing"
+        "label": "projected total cost of doing nothing",
+        "kind": "projection"
       },
       {
         "value": "5",
-        "label": "policy scenarios modeled"
+        "label": "policy scenarios modeled",
+        "kind": "scope"
       },
       {
         "value": "12 yrs",
-        "label": "projection horizon (FY2025–36)"
+        "label": "projection horizon (FY2025–36)",
+        "kind": "scope"
       },
       {
         "value": "304",
-        "label": "automated tests"
+        "label": "automated tests",
+        "kind": "scope"
       }
     ],
     "problem": "The US is short of certified air-traffic controllers, and policymakers need to see what delaying action costs in dollars and safety risk before they commit budget.",
@@ -122,12 +136,30 @@
     "embed": false,
     "cover": "/covers/towerguard.png",
     "featured": true,
-    "look": "figure"
+    "look": "scenario",
+    "scenario": {
+      "label": "Certified controllers, do-nothing path",
+      "from": {
+        "x": "FY2025",
+        "y": 11000
+      },
+      "to": {
+        "x": "FY2036",
+        "y": 2412
+      },
+      "target": {
+        "label": "FAA target",
+        "y": 12563
+      }
+    }
   },
   {
     "slug": "dearuni",
     "title": "DearUni: AI University Matcher",
     "summary": "AI-powered matcher that recommends a student's top 5 best-fit universities from their grades, budget and priorities, using U.S. Department of Education data.",
+    "challenge": "Rankings show prestige, not fit: students need schools that match their budget, grades and goals.",
+    "contribution": "Designed and built it on U.S. Department of Education College Scorecard data, with a 0–10 fit score weighted by the student's own sliders.",
+    "insight": "A shortlist a student can understand and defend: “It's not a ranking; it's how well this school fits you.”",
     "tags": [
       "Data Modeling",
       "Public Data",
@@ -143,11 +175,13 @@
     "metrics": [
       {
         "value": "Top 5",
-        "label": "best-fit schools per student"
+        "label": "best-fit schools per student",
+        "kind": "product"
       },
       {
         "value": "4",
-        "label": "weighted scoring factors"
+        "label": "weighted scoring factors",
+        "kind": "product"
       }
     ],
     "problem": "College rankings tell students which schools are prestigious, not which ones fit their budget, grades and goals, and international students have even less guidance.",
@@ -174,12 +208,16 @@
     "demoUrl": "https://dearcampus.lovable.app",
     "embed": false,
     "cover": "/covers/dearuni.png",
-    "featured": true
+    "featured": true,
+    "look": "product"
   },
   {
     "slug": "waymate",
     "title": "Waymate: Study-Abroad Journey",
     "summary": "Gamified onboarding guide that walks international students through visa, insurance, housing, arrival and campus, one island at a time.",
+    "challenge": "Arrival steps for international students (visa, insurance, housing, campus) are scattered across dozens of school and government sites.",
+    "contribution": "Designed and built a six-stage guided journey, personalized by city and school, in English, Traditional and Simplified Chinese.",
+    "insight": "One guided flow, built around the user journey so each stage can later be measured for completion and drop-off.",
     "tags": [
       "Product",
       "AI",
@@ -193,19 +231,23 @@
     "metrics": [
       {
         "value": "6",
-        "label": "onboarding stages"
+        "label": "onboarding stages",
+        "kind": "product"
       },
       {
         "value": "11",
-        "label": "school-specific guides"
+        "label": "school-specific guides",
+        "kind": "product"
       },
       {
         "value": "3",
-        "label": "cities (Boston, NYC, LA)"
+        "label": "cities (Boston, NYC, LA)",
+        "kind": "product"
       },
       {
         "value": "3",
-        "label": "languages (EN, 繁中, 简中)"
+        "label": "languages (EN, 繁中, 简中)",
+        "kind": "product"
       }
     ],
     "problem": "International students arriving in the U.S. face a scattered checklist (visa, insurance, housing, arrival and campus setup) spread across dozens of school and government sites.",
@@ -229,12 +271,15 @@
     "demoUrl": "https://waymate-1btw.vercel.app/journey",
     "embed": false,
     "cover": "/covers/waymate.png",
-    "look": "facts"
+    "look": "product"
   },
   {
     "slug": "timori-photo",
     "title": "Timori Photo: Partner Program",
     "summary": "B2B go-to-market page for a newspaper-souvenir photo booth, with market sizing and three partnership pricing models for theme parks, museums and attractions.",
+    "challenge": "A new photo booth needed a B2B pitch and deal structure for venue operators at the IAAPA Expo 2026 trade show.",
+    "contribution": "Sized the market, designed three partnership tiers (Own, Partner, Host) and built the one-page pitch.",
+    "insight": "Market research turned into deal terms that venues of different sizes can say yes to.",
     "tags": [
       "Market Research",
       "Product"
@@ -247,15 +292,18 @@
     "metrics": [
       {
         "value": "$1.2B",
-        "label": "US photo booth market sized (+12%/yr)"
+        "label": "US photo booth market sized (+12%/yr)",
+        "kind": "estimate"
       },
       {
         "value": "3",
-        "label": "partnership models priced"
+        "label": "partnership models priced",
+        "kind": "scope"
       },
       {
         "value": "22%",
-        "label": "YoY growth, Korean-style booths in N. America"
+        "label": "YoY growth, Korean-style booths in N. America",
+        "kind": "estimate"
       }
     ],
     "problem": "A new self-service booth that prints a vintage newspaper with the guest's face needed a clear B2B pitch and deal structure for venue operators at the IAAPA Expo 2026 trade show.",
@@ -280,6 +328,6 @@
     "demoUrl": "https://timoriphoto.lovable.app",
     "embed": false,
     "cover": "/covers/timori.png",
-    "look": "figure"
+    "look": "report"
   }
 ]

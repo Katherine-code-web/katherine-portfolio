@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
 import { profile } from "../lib/data";
-import { Avatar } from "./Avatar";
 import { scrollToSection } from "../lib/motion";
+import { Avatar } from "./Avatar";
 
 const DISMISS_KEY = "guide-dismissed";
+// Sections with their own calls to action: the guide stays out of the way while any of them is on screen.
+const QUIET = ["top", "chat", "contact"];
 
 /**
- * Small guide in the bottom-right corner, shown once the hero has scrolled away.
- * Opens a short menu (another area, background, résumé, skills, contact).
- * It covers nothing until opened, and "Hide guide" removes it for the session.
+ * A small guide in the bottom-right corner: Katherine's face, closed until the visitor clicks it.
+ * Opens a compact popover (continue the chat, projects, résumé, connect). Closes on outside click or Escape,
+ * returning focus to the button. It never opens by itself, and it hides while the hero, the chat or the
+ * contact footer is on screen, so it can't cover their buttons. "Hide guide" removes it for the session.
  */
-export function PortfolioGuide({ watch, categories }: { watch: React.RefObject<HTMLElement | null>; categories: string[] }) {
-  const [, setParams] = useSearchParams();
-  const [past, setPast] = useState(false);
+export function PortfolioGuide() {
+  const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(() => {
     try {
@@ -22,39 +23,55 @@ export function PortfolioGuide({ watch, categories }: { watch: React.RefObject<H
       return false;
     }
   });
-  const panel = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const el = watch.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting), { threshold: 0 });
-    io.observe(el);
+    if (typeof IntersectionObserver === "undefined") return;
+    const onScreen = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target.id) : onScreen.delete(e.target.id)));
+        setVisible(onScreen.size === 0);
+      },
+      { threshold: 0, rootMargin: "0px 0px -80px 0px" },
+    );
+    QUIET.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
     return () => io.disconnect();
-  }, [watch]);
+  }, []);
+
+  useEffect(() => {
+    if (!visible) setOpen(false);
+  }, [visible]);
 
   useEffect(() => {
     if (!open) return;
-    panel.current?.querySelector<HTMLElement>("button, a")?.focus();
+    root.current?.querySelector<HTMLElement>("[role=menu] a, [role=menu] button")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         button.current?.focus();
       }
     };
+    const onDown = (e: PointerEvent) => {
+      if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
   }, [open]);
 
-  if (dismissed || !past) return null;
+  if (dismissed || !visible) return null;
 
   function go(id: string) {
     setOpen(false);
     scrollToSection(id);
-  }
-  function area(c: string) {
-    setParams(new URLSearchParams({ category: c }), { replace: true, preventScrollReset: true });
-    go("projects");
   }
   function hide() {
     setDismissed(true);
@@ -65,41 +82,31 @@ export function PortfolioGuide({ watch, categories }: { watch: React.RefObject<H
     }
   }
 
-  const item = "block w-full min-h-11 px-4 py-2.5 text-left text-sm text-ink hover:bg-paper-deep";
+  const item = "group flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3 text-left text-[14px] text-ink hover:bg-paper-deep focus-visible:bg-paper-deep";
+  const arrow = <span aria-hidden className="text-accent transition-transform duration-200 group-hover:translate-x-0.5">→</span>;
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+    <div ref={root} className="fixed right-3 bottom-3 z-40 flex flex-col items-end gap-2 sm:right-6 sm:bottom-6">
       {open && (
-        <div ref={panel} id="portfolio-guide" role="dialog" aria-label="Portfolio guide" className="msg-in w-72 overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_12px_32px_-12px_rgba(48,43,39,0.3)]">
-          <p className="border-b border-rule px-4 py-3 font-serif text-lg text-ink">Where to next?</p>
-          <p className="px-4 pt-3 text-[11px] uppercase tracking-[0.1em] text-ink-faint">Explore an area</p>
-          {categories.map((c) => (
-            <button key={c} type="button" className={item} onClick={() => area(c)}>
-              {c}
+        <div id="portfolio-guide" className="pop-in w-[min(16rem,calc(100vw-1.5rem))] rounded-2xl border border-rule bg-white p-2 shadow-[0_12px_32px_-14px_rgba(48,43,39,0.35)]">
+          <p className="px-3 pt-1.5 pb-1 font-hand text-xl text-accent">Where to next?</p>
+          <div role="menu" aria-label="Portfolio guide">
+            <button type="button" role="menuitem" className={item} onClick={() => go("chat")}>
+              Continue our coffee chat {arrow}
             </button>
-          ))}
-          <div className="mt-1 border-t border-rule py-1">
-            <button type="button" className={item} onClick={() => go("chat")}>
-              Ask me a question
-            </button>
-            <button type="button" className={item} onClick={() => go("story")}>
-              My story
-            </button>
-            <button type="button" className={item} onClick={() => go("skills")}>
-              Skills
+            <button type="button" role="menuitem" className={item} onClick={() => go("projects")}>
+              Explore my projects {arrow}
             </button>
             {profile.links.resume && (
-              <a href={profile.links.resume} target="_blank" rel="noreferrer" className={item}>
-                Résumé (PDF) ↗
+              <a role="menuitem" href={profile.links.resume} target="_blank" rel="noreferrer" className={item} onClick={() => setOpen(false)}>
+                View my résumé <span aria-hidden className="text-accent">↗</span>
               </a>
             )}
-            {profile.email && (
-              <a href={`mailto:${profile.email}`} className={item}>
-                Email me
-              </a>
-            )}
+            <button type="button" role="menuitem" className={item} onClick={() => go("contact")}>
+              Let's connect {arrow}
+            </button>
           </div>
-          <button type="button" onClick={hide} className="w-full min-h-11 border-t border-rule px-4 text-left text-xs text-ink-faint hover:text-ink">
+          <button type="button" onClick={hide} className="mt-1 min-h-9 w-full rounded-xl px-3 text-left text-xs text-ink-faint hover:text-ink">
             Hide guide
           </button>
         </div>
@@ -108,15 +115,15 @@ export function PortfolioGuide({ watch, categories }: { watch: React.RefObject<H
         ref={button}
         type="button"
         aria-expanded={open}
-        aria-controls="portfolio-guide"
-        onClick={() => setOpen((o) => !o)}
+        aria-controls={open ? "portfolio-guide" : undefined}
         aria-label={open ? "Close the portfolio guide" : "Open the portfolio guide"}
-        className="avatar-in flex items-center gap-2.5 rounded-full border border-rule bg-white p-1.5 text-sm sm:pr-4 text-ink shadow-[0_8px_24px_-12px_rgba(48,43,39,0.35)] transition-colors hover:border-brown"
+        onClick={() => setOpen((o) => !o)}
+        className="avatar-in flex items-center gap-2.5 rounded-full border border-rule bg-white p-1 text-sm text-ink shadow-[0_8px_24px_-12px_rgba(48,43,39,0.35)] transition-colors duration-200 hover:border-brown sm:pr-4"
       >
-        <span className="w-9">
+        <span className="w-10">
           <Avatar shape="circle" />
         </span>
-        <span className={open ? "pr-2.5 sm:pr-0" : "hidden sm:inline"}>{open ? "Close" : "Guide"}</span>
+        <span className={open ? "pr-3 sm:pr-0" : "hidden sm:inline"}>{open ? "Close" : "Guide"}</span>
       </button>
     </div>
   );

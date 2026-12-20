@@ -22,6 +22,42 @@ function Ga4FunnelCover() {
   );
 }
 
+const fmtInt = (n: number) => n.toLocaleString("en-US");
+const fmtK = (n: number) => `$${Math.round(n / 1000)}K`;
+
+/** The GA4 dashboard in miniature: its three headline KPIs over the funnel, all from the dashboard's data file. */
+function Ga4DashboardMock() {
+  if (!ga4) return null;
+  const kpis = [
+    { label: "Sessions", value: fmtInt(ga4.totals.sessions) },
+    { label: "Conversion", value: `${(ga4.totals.conversionRate * 100).toFixed(2)}%` },
+    { label: "Revenue", value: fmtK(ga4.totals.revenue) },
+  ];
+  return (
+    <div className="flex h-full flex-col gap-[5%] p-[5%]" aria-hidden>
+      <div className="grid grid-cols-3 gap-2">
+        {kpis.map((k) => (
+          <div key={k.label} className="rounded-md border border-rule bg-paper px-2 py-1.5">
+            <p className="text-[9px] uppercase tracking-[0.1em] text-ink-faint">{k.label}</p>
+            <p className="font-serif text-[clamp(0.85rem,0.6rem+0.6vw,1.15rem)] leading-tight tabular-nums text-ink">{k.value}</p>
+          </div>
+        ))}
+      </div>
+      <div className="min-h-0 flex-1">
+        <Ga4FunnelCover />
+      </div>
+    </div>
+  );
+}
+
+const mocks: Partial<Record<DashboardId, () => React.JSX.Element | null>> = { "ga4-funnel": Ga4DashboardMock };
+
+/** The dashboard in miniature, for a browser-frame cover. */
+export function DashboardMock({ id }: { id: DashboardId }) {
+  const C = mocks[id];
+  return C ? <C /> : null;
+}
+
 const covers: Partial<Record<DashboardId, () => React.JSX.Element | null>> = { "ga4-funnel": Ga4FunnelCover };
 
 /** Card cover for a project that has a built-in dashboard but no cover image. */

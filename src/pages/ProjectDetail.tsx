@@ -4,6 +4,7 @@ import { DashboardEmbed } from "../components/DashboardEmbed";
 import { Dashboard } from "../components/dashboards";
 import { Container } from "../components/Layout";
 import { Highlight } from "../components/Highlight";
+import { KindTag } from "../components/KindTag";
 import { Tag } from "../components/Tag";
 import { formatMonth, getProject, getRepoInfo, githubUrl, profile, projects } from "../lib/data";
 import NotFound from "./NotFound";
@@ -103,7 +104,10 @@ export default function ProjectDetail() {
           <dl className={`mt-10 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule ${metricCols[metrics.length] ?? metricCols[4]}`}>
             {metrics.map((m) => (
               <div key={m.label} className="flex flex-col-reverse justify-end bg-white px-5 py-5">
-                <dt className="mt-1.5 text-xs leading-snug text-ink-faint">{m.label}</dt>
+                <dt className="mt-1.5 text-xs leading-snug text-ink-faint">
+                  {m.label}
+                  <KindTag kind={m.kind} className="mt-1.5 block w-fit" />
+                </dt>
                 <dd>
                   <Highlight className="font-serif text-3xl tabular-nums text-ink">{m.value}</Highlight>
                 </dd>

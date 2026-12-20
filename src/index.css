@@ -29,7 +29,7 @@
   --color-sage-line: #c9d2bf;
 
   /* type scale: clamp(min, fluid, max) */
-  --text-hero: clamp(2.75rem, 1.7rem + 3.9vw, 5rem);
+  --text-hero: clamp(2.5rem, 1.55rem + 3.5vw, 4.5rem);
   --text-hero--line-height: 1.02;
   --text-hand: clamp(1.375rem, 1.1rem + 0.6vw, 1.75rem);
   --text-hand--line-height: 1.1;
@@ -187,20 +187,12 @@ html {
   stroke-dashoffset: 1;
   animation: pen 900ms cubic-bezier(0.6, 0, 0.3, 1) both;
 }
-/* Redraw on hover: the heading swaps the animation name so it restarts. */
-@keyframes pen-again {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-.pen-host:hover .pen,
-.pen-host:focus-within .pen { animation-name: pen-again; animation-delay: 0ms; }
-
-/* Hero portrait: a soft fade, rising a little and settling from a hair larger. Once, never looping. */
+/* Hero portrait: a soft fade with a subtle scale-in. Once, never looping. */
 @keyframes portrait-in {
-  from { opacity: 0; transform: translateY(14px) scale(1.015); }
+  from { opacity: 0; transform: scale(0.965); }
   to { opacity: 1; transform: none; }
 }
-.portrait-in { animation: portrait-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both; }
+.portrait-in { animation: portrait-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both; }
 
 /* Handwritten notes: arrive a beat after the heading. */
 .note-in { animation: fade-up 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -214,22 +206,14 @@ html {
 .ask .ask-arrow { transition: transform 200ms ease, opacity 200ms ease; opacity: 0.5; }
 .ask:hover .ask-arrow, .ask[aria-pressed="true"] .ask-arrow { transform: translateX(4px); opacity: 1; }
 
-/* Project cards: preview zoom, insight slides up, case-study pill appears. */
-.project-card .card-media img { transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.project-card:hover .card-media img { transform: scale(1.045); }
-.card-insight {
-  transform: translateY(101%);
-  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
+/* Project cards: the cover art zooms a little, a label says what opens. */
+.project-card .cover-art { transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: 50% 100%; }
+.project-card:hover .cover-art,
+.group:hover > .card-media .cover-art { transform: scale(1.035); }
 .card-pill { opacity: 0; transform: translateY(-4px); transition: opacity 200ms ease, transform 200ms ease; }
 @media (hover: hover) {
-  .project-card:hover .card-insight,
-  .project-card:focus-within .card-insight { transform: none; }
   .project-card:hover .card-pill,
   .project-card:focus-within .card-pill { opacity: 1; transform: none; }
-}
-@media (hover: none) {
-  .card-insight { display: none; }
 }
 
 /* Recommended project: a soft sage ring pulses once when it's picked. */
@@ -246,6 +230,18 @@ html {
 .tl-on .tl-stop { opacity: 1; transform: none; }
 .tl-dot { transition: background-color 200ms ease, transform 200ms ease; }
 .tl-stop:hover .tl-dot { transform: scale(1.15); }
+
+/* Guide popover: grows out of its button. */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+.pop-in { animation: pop-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: bottom right; }
+
+/* Shared-layout moves: only named elements (project cards) animate; the page itself doesn't cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

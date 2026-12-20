@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -81,4 +82,17 @@ export function scrollToSection(id: string, delay = 0) {
   window.setTimeout(() => {
     document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
   }, delay);
+}
+
+/**
+ * Runs a state change inside a view transition where the browser supports it, so elements with a
+ * view-transition-name (project cards) glide to their new places. Otherwise, or with reduced motion, it just runs.
+ */
+export function withViewTransition(update: () => void) {
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  if (!doc.startViewTransition || prefersReducedMotion()) {
+    update();
+    return;
+  }
+  doc.startViewTransition(() => flushSync(update));
 }

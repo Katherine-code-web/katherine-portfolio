@@ -1,40 +1,72 @@
 {
   "title": "Coffee chat with Katherine",
+  "welcome": "Grab a coffee chat",
   "opening": "Hey, thanks for stopping by! If we were having a coffee chat, what would you ask me?",
+  "starters": [
+    "strategy",
+    "customers",
+    "built",
+    "story"
+  ],
   "questions": [
     {
       "id": "strategy",
       "question": "How do you turn data into strategy?",
       "category": "Data & BI",
       "project": "towerguard",
-      "reply": "I start from the decision someone has to make. In TowerGuard I modeled five policy scenarios for the US air-traffic-controller workforce through FY2036, and priced the cost of doing nothing: $365.4B."
+      "reply": "I start from the decision someone has to make. In TowerGuard I modeled five policy scenarios for the US air-traffic-controller workforce through FY2036, and priced the cost of doing nothing: $365.4B.",
+      "followUps": [
+        "customers",
+        "built",
+        "resume"
+      ]
     },
     {
       "id": "customers",
       "question": "How do you understand customers?",
       "category": "Marketing Analytics",
       "project": "ga4-funnel",
-      "reply": "By following what they actually do. I traced 360,129 sessions on Google's merchandise store: only 19.7% of product viewers add to cart, so most buyers are lost on product pages, before checkout."
+      "reply": "By following what they actually do. I traced 360,129 sessions on Google's merchandise store: only 19.7% of product viewers add to cart, so most buyers are lost on product pages, before checkout.",
+      "followUps": [
+        "stories",
+        "strategy",
+        "story"
+      ]
     },
     {
       "id": "stories",
       "question": "What stories can you tell with data?",
       "category": "Marketing Analytics",
       "project": "timori-photo",
-      "reply": "The kind that ends in a decision. For Timori Photo I sized a $1.2B US photo-booth market, then turned it into three partnership pricing models a sales team could take onto the trade-show floor."
+      "reply": "The kind that ends in a decision. For Timori Photo I sized a $1.2B US photo-booth market, then turned it into three partnership pricing models a sales team could take onto the trade-show floor.",
+      "followUps": [
+        "customers",
+        "built",
+        "resume"
+      ]
     },
     {
       "id": "built",
       "question": "What have you built?",
       "category": "AI Products",
       "project": "dearuni",
-      "reply": "Tools with AI at the core, each one live so you can try it now. DearUni, for example, recommends a student's top 5 best-fit universities from U.S. Department of Education data."
+      "reply": "Tools with AI at the core, each one live so you can try it now. DearUni, for example, recommends a student's top 5 best-fit universities from U.S. Department of Education data.",
+      "followUps": [
+        "strategy",
+        "story",
+        "resume"
+      ]
     },
     {
       "id": "story",
       "question": "What's your story?",
       "target": "story",
-      "reply": "I studied Political Science in Taiwan, then came to Boston for an MS in Business Analytics at BU Questrom, graduating December 2026. Along the way: two hackathon awards."
+      "reply": "I studied Political Science in Taiwan, then came to Boston for an MS in Business Analytics at BU Questrom, graduating December 2026. Along the way: two hackathon awards.",
+      "followUps": [
+        "built",
+        "customers",
+        "resume"
+      ]
     },
     {
       "id": "resume",
@@ -44,10 +76,14 @@
         "linkedin",
         "email"
       ],
-      "reply": "Of course. The short version: MS Business Analytics at BU Questrom (December 2026), BA Political Science at National Cheng Kung University, and two hackathon awards."
+      "reply": "Of course. The short version: MS Business Analytics at BU Questrom (December 2026), BA Political Science at National Cheng Kung University, and two hackathon awards.",
+      "followUps": [
+        "story",
+        "built"
+      ]
     }
   ],
   "browseAll": {
-    "label": "Skip the chat, show me everything"
+    "label": "Browse all projects"
   }
 }
