@@ -1,36 +1,46 @@
 import { useSearchParams } from "react-router";
 import type { Project } from "../types";
-import { conversation } from "../lib/data";
-import { Avatar } from "./Avatar";
-import { scrollToSection } from "./IntroConversation";
-import { ProjectCard } from "./ProjectCard";
+import { type CardSize, ProjectCard } from "./ProjectCard";
 
 interface Props {
   projects: Project[];
   categories: string[];
   /** Every tag, so old ?tag= links still filter. */
   tags: string[];
+  /** Slug the coffee chat recommended: shown first and marked. */
+  recommended?: string | null;
+}
+
+/** Asymmetric 12-column layout for however many cards are showing. */
+function sizes(n: number): CardSize[] {
+  if (n === 1) return ["full"];
+  if (n === 2) return ["large", "medium"];
+  if (n === 3) return ["full", "half", "half"];
+  if (n === 4) return ["large", "medium", "half", "half"];
+  return ["large", "medium", ...Array<CardSize>(n - 2).fill("small")];
 }
 
 /**
- * Project workspace: category filter, Katherine's note on the current filter, and the card grid.
+ * Project workspace: category filter and the card grid.
  * The filter lives in ?category= so it's shareable; ?tag= from older links still works.
- * The first card is shown large and, when filtered, marked as the best match.
+ * The coffee chat sets the filter too, and its recommended project leads the grid.
  */
-export function ProjectGrid({ projects, categories, tags }: Props) {
+export function ProjectGrid({ projects, categories, tags, recommended }: Props) {
   const [params, setParams] = useSearchParams();
   const cat = params.get("category");
   const tag = params.get("tag");
   const selected = cat && categories.includes(cat) ? cat : null;
   const selectedTag = !selected && tag && tags.includes(tag) ? tag : null;
-  const visible = selected
+  const filteredList = selected
     ? projects.filter((p) => p.categories.includes(selected))
     : selectedTag
       ? projects.filter((p) => p.tags.includes(selectedTag))
       : projects;
+  const rec = recommended && filteredList.some((p) => p.slug === recommended) ? recommended : null;
+  const visible = rec ? [...filteredList.filter((p) => p.slug === rec), ...filteredList.filter((p) => p.slug !== rec)] : filteredList;
   const filtered = !!(selected || selectedTag);
   const count = (c: string) => projects.filter((p) => p.categories.includes(c)).length;
-  const note = selected ? conversation.choices.find((c) => c.category === selected)?.reply : undefined;
+  const layout = sizes(visible.length);
 
   function select(category: string | null) {
     const next = new URLSearchParams(params);
@@ -65,33 +75,22 @@ export function ProjectGrid({ projects, categories, tags }: Props) {
         )}
       </div>
 
-      {filtered && (
-        <div key={selected ?? selectedTag} className="msg-in mt-6 flex items-start gap-3">
-          <span className="w-10 shrink-0">
-            <Avatar shape="circle" />
-          </span>
-          <div className="min-w-0 max-w-2xl rounded-[20px] rounded-tl-md border border-rule bg-white px-5 py-4">
-            {note && <p className="leading-relaxed text-ink">{note}</p>}
-            <p className={`flex flex-wrap gap-x-5 gap-y-1 text-sm ${note ? "mt-2" : ""}`}>
-              <button type="button" onClick={() => scrollToSection("top")} className="nav-link min-h-11 text-accent hover:text-accent-deep sm:min-h-0">
-                ← Back to the conversation
-              </button>
-              <button type="button" onClick={() => select(null)} className="nav-link min-h-11 text-accent hover:text-accent-deep sm:min-h-0">
-                View all projects
-              </button>
-            </p>
-          </div>
-        </div>
-      )}
-
-      <p className="sr-only" aria-live="polite">
-        Showing {visible.length} of {projects.length} projects
+      <p className="mt-4 text-sm text-ink-faint" aria-live="polite">
+        Showing {visible.length} of {projects.length}
+        {filtered && (
+          <>
+            {" · "}
+            <button type="button" onClick={() => select(null)} className="nav-link text-accent hover:text-accent-deep">
+              View all projects
+            </button>
+          </>
+        )}
       </p>
 
       {visible.length > 0 ? (
-        <ol key={selected ?? selectedTag ?? "all"} className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ol key={`${selected ?? selectedTag ?? "all"}:${rec ?? ""}`} className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
           {visible.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} featured={i === 0} best={filtered && i === 0} />
+            <ProjectCard key={p.slug} project={p} index={i} size={layout[i] ?? "small"} wide={i === 0 && visible.length % 2 === 1} recommended={p.slug === rec} />
           ))}
         </ol>
       ) : (

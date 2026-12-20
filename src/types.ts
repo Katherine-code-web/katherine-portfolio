@@ -56,6 +56,12 @@ export interface Project {
   cover?: string;
   /** Featured projects are sorted first. */
   featured?: boolean;
+  /**
+   * How the card's preview looks, so each project has its own identity.
+   * "figure": the headline number set large over the cover. "facts": the metrics as a strip over the cover.
+   * Omit for the plain cover (or the drawn dashboard when `dashboard` is set).
+   */
+  look?: "figure" | "facts";
 }
 
 export interface SkillGroup {
@@ -65,10 +71,20 @@ export interface SkillGroup {
   categories?: string[];
 }
 
-/** A tile in the "at a glance" grid, e.g. Education or Awards. */
-export interface GlanceTile {
+/** One stop on the "How I got here" timeline in the About section. */
+export interface TimelineStop {
+  /** Short label above the stop, e.g. "Boston" or "Now". */
+  when: string;
   title: string;
-  items: string[];
+  /** One line under the title, always visible. */
+  place: string;
+  /** Shown when the stop is selected. */
+  detail: string;
+  /** Handwritten aside beside the detail. Empty hides it. */
+  note?: string;
+  /** Optional link from the detail: "/projects/slug" or "#section". */
+  href?: string;
+  cta?: string;
 }
 
 export interface HighlightStat {
@@ -85,20 +101,24 @@ export interface Profile {
   title: string;
   /** One or two sentences in the hero. */
   tagline: string;
-  /** Hero heading, e.g. "Hi, I'm Katherine." Split into two lines at the last space. */
+  /** Hero heading, one line per sentence, e.g. "A curious mind. A creative strategist." The last word gets a hand-drawn circle. */
   greeting?: string;
-  /** Italic brand line under the heading. */
+  /** Short introduction under the tagline, in her own voice. */
+  intro?: string;
+  /** Conversational line above the hero buttons, e.g. "What would you like to explore today?" */
+  prompt?: string;
+  /** Brand line, handwritten in the footer. */
   motto?: string;
-  /** Short positioning phrases, shown as one line. */
-  roles?: string[];
   location: string;
   email: string;
   /** Portrait under /public, e.g. "/avatar.jpg". Empty shows a monogram. */
   avatar?: string;
-  /** Tiles beside the results in the "at a glance" grid. */
-  glance: GlanceTile[];
+  /** Handwritten notes beside the portrait: a greeting, or facts. 2 at most. */
+  notes?: string[];
   /** Headline numbers in the hero strip. 3–4 recommended. */
   highlights?: HighlightStat[];
+  /** "How I got here" stops, oldest first. */
+  timeline?: TimelineStop[];
   /** Short paragraphs for the About section. */
   about: string[];
   links: {
@@ -162,30 +182,31 @@ export interface Ga4FunnelData {
   categories: { label: string; revenue: number; units: number; orders: number | null }[];
 }
 
-/* ---------- Homepage conversation (src/data/conversation.json) ---------- */
+/* ---------- Coffee chat (src/data/conversation.json) ---------- */
 
-export type TopicIcon = "target" | "chart" | "spark" | "doc";
+export type ChatLink = "resume" | "linkedin" | "email";
 
-export interface ConversationChoice {
+export interface ChatQuestion {
   id: string;
-  /** Topic card title. */
-  label: string;
-  /** One line under the title on the topic card. */
-  description: string;
-  icon: TopicIcon;
-  /** Katherine's answer, shown in the thread and above the filtered projects. */
+  /** What the visitor asks. */
+  question: string;
+  /** Katherine's answer. Facts only. */
   reply: string;
-  /** Project category to filter to. Omit when the choice goes to a section instead. */
+  /** Project category the grid filters to. Omit for questions about her rather than her work. */
   category?: string;
-  /** Section id to scroll to instead of filtering, e.g. "about". */
+  /** Slug of the project that best answers the question; shown beside the reply and marked in the grid. */
+  project?: string;
+  /** Section the answer points to, e.g. "story". */
   target?: string;
+  /** Contact links offered with the answer. Missing links (e.g. no résumé yet) are left out. */
+  links?: ChatLink[];
 }
 
 export interface Conversation {
-  /** Short messages Katherine sends on first visit, in order. */
-  messages: string[];
-  /** Topic cards. */
-  choices: ConversationChoice[];
-  /** The quick link that clears the filter and shows every project. */
-  browseAll: { label: string; reply: string };
+  title: string;
+  /** Katherine's first message. */
+  opening: string;
+  questions: ChatQuestion[];
+  /** Quick link that clears the filter and jumps to every project. */
+  browseAll: { label: string };
 }

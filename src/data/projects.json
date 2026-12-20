@@ -121,7 +121,8 @@
     "demoUrl": "https://navistowerguard.lovable.app",
     "embed": false,
     "cover": "/covers/towerguard.png",
-    "featured": true
+    "featured": true,
+    "look": "figure"
   },
   {
     "slug": "dearuni",
@@ -227,7 +228,8 @@
     "links": {},
     "demoUrl": "https://waymate-1btw.vercel.app/journey",
     "embed": false,
-    "cover": "/covers/waymate.png"
+    "cover": "/covers/waymate.png",
+    "look": "facts"
   },
   {
     "slug": "timori-photo",
@@ -277,6 +279,7 @@
     "links": {},
     "demoUrl": "https://timoriphoto.lovable.app",
     "embed": false,
-    "cover": "/covers/timori.png"
+    "cover": "/covers/timori.png",
+    "look": "figure"
   }
 ]

@@ -65,12 +65,12 @@ export default function ProjectDetail() {
   ].filter(Boolean) as { href: string; label: string }[];
 
   const sections = [
-    project.problem && { id: "challenge", title: "Business challenge" },
-    project.role && { id: "role", title: "My role" },
-    approach.length > 0 && { id: "method", title: "Research & methodology" },
-    findings.length > 0 && { id: "findings", title: "Key findings" },
-    (impact.length > 0 || metrics.length > 0) && { id: "results", title: "Results & business impact" },
-    takeaways.length > 0 && { id: "takeaways", title: "Key takeaways" },
+    project.problem && { id: "challenge", title: "What was the problem?" },
+    project.role && { id: "role", title: "What did I do?" },
+    approach.length > 0 && { id: "method", title: "How did I approach it?" },
+    findings.length > 0 && { id: "findings", title: "What did I find?" },
+    (impact.length > 0 || metrics.length > 0) && { id: "results", title: "What was the outcome?" },
+    takeaways.length > 0 && { id: "takeaways", title: "What I’d take forward" },
     tools.length > 0 && { id: "tools", title: "Tools & skills" },
   ].filter(Boolean) as { id: string; title: string }[];
 
@@ -136,32 +136,32 @@ export default function ProjectDetail() {
         )}
 
         {project.problem && (
-          <Block id="challenge" title="Business challenge">
+          <Block id="challenge" title="What was the problem?">
             <p>{project.problem}</p>
           </Block>
         )}
         {project.role && (
-          <Block id="role" title="My role">
+          <Block id="role" title="What did I do?">
             <p>{project.role}</p>
           </Block>
         )}
         {approach.length > 0 && (
-          <Block id="method" title="Research & methodology">
+          <Block id="method" title="How did I approach it?">
             <Bullets items={approach} />
           </Block>
         )}
         {findings.length > 0 && (
-          <Block id="findings" title="Key findings">
+          <Block id="findings" title="What did I find?">
             <Bullets items={findings} />
           </Block>
         )}
         {impact.length > 0 && (
-          <Block id="results" title="Results & business impact">
+          <Block id="results" title="What was the outcome?">
             <Bullets items={impact} />
           </Block>
         )}
         {takeaways.length > 0 && (
-          <Block id="takeaways" title="Key takeaways">
+          <Block id="takeaways" title="What I’d take forward">
             <Bullets items={takeaways} />
           </Block>
         )}

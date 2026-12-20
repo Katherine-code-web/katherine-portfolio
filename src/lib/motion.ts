@@ -75,3 +75,10 @@ function format(p: NonNullable<ReturnType<typeof parseStat>>, n: number) {
   });
   return `${p.prefix}${s}${p.suffix}`;
 }
+
+/** Scrolls to a section by id, after an optional pause so a reply can be read first. */
+export function scrollToSection(id: string, delay = 0) {
+  window.setTimeout(() => {
+    document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+  }, delay);
+}

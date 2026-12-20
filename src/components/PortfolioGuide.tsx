@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { profile } from "../lib/data";
 import { Avatar } from "./Avatar";
-import { scrollToSection } from "./IntroConversation";
+import { scrollToSection } from "../lib/motion";
 
 const DISMISS_KEY = "guide-dismissed";
 
@@ -79,8 +79,11 @@ export function PortfolioGuide({ watch, categories }: { watch: React.RefObject<H
             </button>
           ))}
           <div className="mt-1 border-t border-rule py-1">
-            <button type="button" className={item} onClick={() => go("about")}>
-              My background
+            <button type="button" className={item} onClick={() => go("chat")}>
+              Ask me a question
+            </button>
+            <button type="button" className={item} onClick={() => go("story")}>
+              My story
             </button>
             <button type="button" className={item} onClick={() => go("skills")}>
               Skills
@@ -107,12 +110,13 @@ export function PortfolioGuide({ watch, categories }: { watch: React.RefObject<H
         aria-expanded={open}
         aria-controls="portfolio-guide"
         onClick={() => setOpen((o) => !o)}
-        className="avatar-in flex items-center gap-2.5 rounded-full border border-rule bg-white py-1.5 pr-4 pl-1.5 text-sm text-ink shadow-[0_8px_24px_-12px_rgba(48,43,39,0.35)] transition-colors hover:border-brown"
+        aria-label={open ? "Close the portfolio guide" : "Open the portfolio guide"}
+        className="avatar-in flex items-center gap-2.5 rounded-full border border-rule bg-white p-1.5 text-sm sm:pr-4 text-ink shadow-[0_8px_24px_-12px_rgba(48,43,39,0.35)] transition-colors hover:border-brown"
       >
         <span className="w-9">
           <Avatar shape="circle" />
         </span>
-        {open ? "Close" : "Guide"}
+        <span className={open ? "pr-2.5 sm:pr-0" : "hidden sm:inline"}>{open ? "Close" : "Guide"}</span>
       </button>
     </div>
   );

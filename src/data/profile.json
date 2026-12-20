@@ -1,33 +1,16 @@
 {
   "name": "Katherine (Yun-Ting) Su",
   "title": "Marketing Analyst",
-  "tagline": "I find where customers drop off, then build the dashboards and tools that help marketing teams act on it, from GA4 funnels in BigQuery to KPI dashboards in Looker Studio.",
-  "greeting": "Hi, I'm Katherine.",
+  "tagline": "Connecting marketing, data, and technology to solve meaningful business problems.",
+  "intro": "I'm a Marketing Analyst finishing my MS in Business Analytics at Boston University Questrom (December 2026). I turn customer and market data into decisions, and build the tools that make them easy to act on.",
+  "prompt": "What would you like to explore today?",
+  "greeting": "A curious mind. A creative strategist.",
   "motto": "Curiosity meets strategy.",
-  "roles": [
-    "Marketing mind.",
-    "Analytical thinker.",
-    "Digital creator."
-  ],
   "location": "Boston, MA",
   "email": "kt0704@bu.edu",
-  "avatar": "",
-  "glance": [
-    {
-      "title": "Education",
-      "items": [
-        "MS Business Analytics, Boston University Questrom",
-        "Graduating December 2026",
-        "BA Political Science, National Cheng Kung University"
-      ]
-    },
-    {
-      "title": "Awards",
-      "items": [
-        "1st place, Questrom GenAI Hackathon",
-        "1st Runners-Up (Graduate), USAII Global AI Hackathon 2026"
-      ]
-    }
+  "avatar": "/avatar.jpg",
+  "notes": [
+    "Hi, I'm Katherine!"
   ],
   "highlights": [
     {
@@ -49,6 +32,44 @@
       "value": "5",
       "label": "projects live: open them and click around",
       "href": "#projects"
+    }
+  ],
+  "timeline": [
+    {
+      "when": "Where it started",
+      "title": "BA Political Science",
+      "place": "National Cheng Kung University, Taiwan",
+      "detail": "Political Science at National Cheng Kung University in Taiwan.",
+      "note": "",
+      "href": "",
+      "cta": ""
+    },
+    {
+      "when": "Boston",
+      "title": "MS Business Analytics",
+      "place": "Boston University Questrom · graduating December 2026",
+      "detail": "Focused on marketing and data analytics: SQL, Python, BigQuery and dashboards, applied to real public data.",
+      "note": "graduating Dec 2026",
+      "href": "/projects/ga4-funnel",
+      "cta": "See the GA4 funnel project"
+    },
+    {
+      "when": "Awards",
+      "title": "Two hackathon awards",
+      "place": "1st place, Questrom GenAI Hackathon · 1st Runners-Up (Graduate), USAII Global AI Hackathon 2026",
+      "detail": "1st place at the Questrom GenAI Hackathon, and 1st Runners-Up (graduate level) at the USAII Global AI Hackathon 2026 with TowerGuard.",
+      "note": "two for two",
+      "href": "/projects/towerguard",
+      "cta": "Open TowerGuard"
+    },
+    {
+      "when": "Now",
+      "title": "Five live projects",
+      "place": "Dashboards, market research and AI tools",
+      "detail": "Five projects you can open and click through: a GA4 funnel dashboard, a workforce simulator, a market-sizing go-to-market page and two AI tools.",
+      "note": "all clickable",
+      "href": "#projects",
+      "cta": "See the work"
     }
   ],
   "about": [

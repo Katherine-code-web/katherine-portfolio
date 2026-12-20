@@ -1,0 +1,173 @@
+import { Link } from "react-router";
+import type { HighlightStat } from "../types";
+import { profile } from "../lib/data";
+import { useCountUp, useInView } from "../lib/motion";
+import { Avatar } from "./Avatar";
+
+const link = "nav-link text-accent hover:text-accent-deep";
+
+/** A loose pen loop around the last word of the heading. Draws on load and again on hover. */
+function PenCircle() {
+  return (
+    <svg viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute -inset-x-[0.28em] -inset-y-[0.2em] h-[calc(100%+0.4em)] w-[calc(100%+0.56em)] overflow-visible">
+      <path
+        className="pen"
+        style={{ animationDelay: "650ms" }}
+        pathLength={1}
+        d="M28 62 C 16 22, 140 4, 242 12 S 332 52, 300 84 S 118 110, 38 90 S 8 50, 72 26"
+        fill="none"
+        stroke="var(--color-brown)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
+function Stat({ stat, start }: { stat: HighlightStat; start: boolean }) {
+  const shown = useCountUp(stat.value, start);
+  const body = (
+    <>
+      <span className={`highlight highlight-draw font-serif text-[1.75rem] tabular-nums text-ink sm:text-3xl ${start ? "is-drawn" : ""}`}>{shown}</span>
+      <span className="mt-1.5 block text-[13px] leading-snug text-ink-soft">{stat.label}</span>
+    </>
+  );
+  const cls = "block h-full rounded-xl p-3 -m-3 transition-colors duration-200 hover:bg-paper-deep";
+  if (!stat.href) return <div>{body}</div>;
+  return stat.href.startsWith("/") ? (
+    <Link to={stat.href} className={cls}>
+      {body}
+    </Link>
+  ) : (
+    <a href={stat.href} className={cls}>
+      {body}
+    </a>
+  );
+}
+
+/**
+ * First screen: "Here is Katherine, and here is what she does."
+ * Left: title, the heading with a hand-drawn loop on its last word, tagline, a short intro, a conversational prompt, links.
+ * Right (first on phones): her portrait at 4:5 on a soft sage shape, a "Based in" label and a handwritten greeting.
+ * Below: headline numbers that count up once. The portrait fades and rises in once; nothing loops.
+ */
+export function Hero({ heroRef }: { heroRef: React.RefObject<HTMLElement | null> }) {
+  const [statsRef, statsIn] = useInView<HTMLDListElement>(0.4);
+  const greeting = profile.greeting || profile.name;
+  const lines = greeting.match(/[^.!?]+[.!?]?/g)?.map((l) => l.trim()).filter(Boolean) ?? [greeting];
+  const last = lines[lines.length - 1];
+  const cut = last.lastIndexOf(" ");
+  const notes = (profile.notes ?? []).filter(Boolean).slice(0, 2);
+  const stats = (profile.highlights ?? []).filter((s) => s.value && s.label);
+
+  return (
+    <section id="top" ref={heroRef} className="scroll-mt-6 overflow-x-clip">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 pt-8 pb-12 sm:px-8 sm:pt-14 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-10 lg:gap-16 lg:pt-20">
+        <div className="min-w-0">
+          <p className="text-eyebrow uppercase tracking-[0.18em] text-sage-deep">
+            {profile.title}
+          </p>
+          <h1 className="pen-host mt-5 font-serif text-hero text-ink" aria-label={greeting}>
+            {lines.map((line, i) => {
+              const isLast = i === lines.length - 1;
+              return (
+                <span
+                  key={i}
+                  className="reveal-line"
+                  // The last line's mask gets room for the pen loop; .reveal-line's own padding would win over utilities.
+                  style={isLast ? { padding: "0.3em 0.3em 0.45em", margin: "-0.3em -0.3em -0.45em" } : undefined}
+                  aria-hidden
+                >
+                  <span style={{ animationDelay: `${i * 140}ms` }}>
+                    {isLast && cut > 0 ? (
+                      <>
+                        {line.slice(0, cut)}{" "}
+                        <span className="relative inline-block italic">
+                          {line.slice(cut + 1)}
+                          <PenCircle />
+                        </span>
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </span>
+                </span>
+              );
+            })}
+          </h1>
+          {profile.tagline && <p className="mt-9 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">{profile.tagline}</p>}
+          {profile.intro && <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-soft">{profile.intro}</p>}
+          {profile.prompt && <p className="mt-8 font-serif text-xl text-ink italic">{profile.prompt}</p>}
+          <p className={`${profile.prompt ? "mt-4" : "mt-7"} flex flex-wrap items-center gap-x-6 gap-y-3 text-sm`}>
+            <a href="#chat" className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 font-medium text-paper transition-colors duration-200 hover:bg-accent-deep">
+              Ask me a question ↓
+            </a>
+            <a href="#projects" className={`${link} font-medium`}>
+              See the work
+            </a>
+            {profile.links.resume && (
+              <a href={profile.links.resume} target="_blank" rel="noreferrer" className={link}>
+                Résumé
+              </a>
+            )}
+            {profile.links.linkedin && (
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className={link}>
+                LinkedIn
+              </a>
+            )}
+          </p>
+        </div>
+
+        {/* On phones the portrait comes first, at a size that leaves the heading in view. */}
+        <figure className="relative order-first mx-auto w-full max-w-[12.5rem] sm:max-w-[17rem] md:order-none md:max-w-[22rem] lg:max-w-[24rem]">
+          <div aria-hidden className="blob absolute -inset-x-[9%] top-[12%] -bottom-[5%] bg-sage-soft" />
+          <div className="portrait-in relative rounded-[1.75rem] shadow-[0_24px_48px_-28px_rgba(48,43,39,0.45)] ring-1 ring-rule">
+            <Avatar shape="portrait" />
+          </div>
+          {profile.location && (
+            <figcaption
+              className="note-in absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-rule bg-white/95 px-3 py-1.5 text-xs font-medium text-ink sm:bottom-5 sm:left-5"
+              style={{ animationDelay: "700ms" }}
+            >
+              <span aria-hidden className="size-2 rounded-full bg-sage-deep" />
+              Based in {profile.location.split(",")[0]}
+            </figcaption>
+          )}
+          {notes[0] && (
+            <p
+              className="note-in absolute -top-7 -left-6 flex rotate-[-5deg] items-start gap-1 font-hand text-hand whitespace-nowrap text-accent sm:-top-8 sm:-left-16 md:-left-20"
+              style={{ animationDelay: "1000ms" }}
+            >
+              {notes[0]}
+              {/* A small hand-drawn arrow toward the photo */}
+              <svg viewBox="0 0 40 40" aria-hidden className="mt-3 size-7 overflow-visible">
+                <path className="pen" style={{ animationDelay: "1300ms" }} pathLength={1} d="M4 6 C 22 6, 32 14, 32 32 M24 26 L32 33 L37 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </p>
+          )}
+          {notes[1] && (
+            <p className="note-in absolute -right-3 -bottom-8 rotate-[3deg] font-hand text-hand whitespace-nowrap text-accent" style={{ animationDelay: "1200ms" }}>
+              {notes[1]}
+            </p>
+          )}
+        </figure>
+      </div>
+
+      {stats.length > 0 && (
+        <div className="border-y border-rule bg-white/60">
+          <dl ref={statsRef} className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-6 gap-y-7 px-5 py-7 sm:px-8 lg:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <Stat stat={s} start={statsIn} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </section>
+  );
+}

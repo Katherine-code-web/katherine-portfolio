@@ -1,14 +1,13 @@
-import { Fragment, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
+import { CareerTimeline } from "../components/CareerTimeline";
+import { CoffeeChat } from "../components/CoffeeChat";
 import { FunnelTeaser } from "../components/FunnelTeaser";
-import { GlanceGrid } from "../components/GlanceGrid";
-import { IntroConversation } from "../components/IntroConversation";
+import { Hero } from "../components/Hero";
 import { Container } from "../components/Layout";
 import { PortfolioGuide } from "../components/PortfolioGuide";
 import { ProjectGrid } from "../components/ProjectGrid";
 import { allCategories, allTags, profile, projects } from "../lib/data";
-
-const link = "text-accent hover:text-accent-deep";
 
 function Section({ id, title, kicker, children }: { id: string; title: string; kicker?: string; children: React.ReactNode }) {
   return (
@@ -52,81 +51,23 @@ function Skills() {
 
 export default function Home() {
   const hero = useRef<HTMLElement>(null);
+  const [recommended, setRecommended] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = [profile.name, profile.title].filter(Boolean).join(" · ");
   }, []);
 
   const funnelProject = projects.find((p) => p.dashboard === "ga4-funnel");
-  const kicker = [profile.title, profile.location].filter(Boolean).join(" · ");
-  const greeting = profile.greeting || profile.name;
-  // Two lines: everything before the last word, then the last word ("Hi, I'm" / "Katherine.").
-  const cut = greeting.lastIndexOf(" ");
-  const greetingLines = cut > 0 ? [greeting.slice(0, cut), greeting.slice(cut + 1)] : [greeting];
-  const roles = (profile.roles ?? []).filter(Boolean);
+  const timeline = (profile.timeline ?? []).filter((s) => s.title);
 
   return (
     <>
-      <section id="top" ref={hero} className="scroll-mt-6 border-b border-rule">
-        <Container className="grid grid-cols-1 gap-12 py-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-20">
-          <div className="flex flex-col">
-            {kicker && <p className="text-eyebrow uppercase tracking-[0.18em] text-sage-deep">{kicker}</p>}
-            <h1 className="mt-5 font-serif text-hero text-ink" aria-label={greeting}>
-              {greetingLines.map((line, i) => (
-                <span key={i} className="reveal-line" aria-hidden>
-                  <span style={{ animationDelay: `${i * 120}ms` }}>{line}</span>
-                </span>
-              ))}
-            </h1>
-            {profile.motto && <p className="mt-5 font-accent text-tagline text-accent italic">{profile.motto}</p>}
-            {roles.length > 0 && (
-              <p className="mt-6 text-xs leading-loose tracking-[0.16em] text-ink uppercase">
-                {roles.map((r, i) => (
-                  <Fragment key={r}>
-                    {i > 0 && " "}
-                    <span className="whitespace-nowrap">
-                      {i > 0 && <span className="mr-2 text-brown">/</span>}
-                      {r.replace(/\.$/, "")}
-                    </span>
-                  </Fragment>
-                ))}
-              </p>
-            )}
-            {profile.tagline && <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft">{profile.tagline}</p>}
-            <p className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <a href="#projects" className={`nav-link font-medium ${link}`}>
-                Projects ↓
-              </a>
-              {profile.links.resume && (
-                <a href={profile.links.resume} target="_blank" rel="noreferrer" className={`nav-link ${link}`}>
-                  Résumé
-                </a>
-              )}
-              {profile.email && (
-                <a href={`mailto:${profile.email}`} className={`nav-link ${link}`}>
-                  Email
-                </a>
-              )}
-              {profile.links.linkedin && (
-                <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className={`nav-link ${link}`}>
-                  LinkedIn
-                </a>
-              )}
-            </p>
-          </div>
+      <Hero heroRef={hero} />
 
-          <IntroConversation />
-        </Container>
-      </section>
-
-      <section aria-label="At a glance" className="pt-10">
-        <Container>
-          <GlanceGrid stats={profile.highlights ?? []} tiles={profile.glance} />
-        </Container>
-      </section>
+      <CoffeeChat onRecommend={setRecommended} />
 
       <Section id="projects" kicker="Selected work" title="Projects">
-        <ProjectGrid projects={projects} categories={allCategories} tags={allTags} />
+        <ProjectGrid projects={projects} categories={allCategories} tags={allTags} recommended={recommended} />
       </Section>
 
       {funnelProject && (
@@ -140,8 +81,13 @@ export default function Home() {
         </div>
       )}
 
-      <Section id="about" kicker="About" title="Background">
-        <div className="grid gap-10 md:grid-cols-[3fr_2fr]">
+      <Section id="about" kicker="About" title="How I got here">
+        {timeline.length > 0 && (
+          <div id="story" className="scroll-mt-6">
+            <CareerTimeline stops={timeline} />
+          </div>
+        )}
+        <div className="mt-14 grid gap-10 md:grid-cols-[3fr_2fr]">
           <div className="space-y-4 text-[17px] leading-relaxed text-ink-soft">
             {profile.about.filter(Boolean).map((p, i) => (
               <p key={i}>{p}</p>

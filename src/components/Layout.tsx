@@ -45,7 +45,7 @@ export function SiteFooter() {
       <Container className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-serif text-section text-ink">Let’s talk.</p>
-          {profile.motto && <p className="mt-1 font-accent text-2xl text-accent italic">{profile.motto}</p>}
+          {profile.motto && <p className="mt-1 rotate-[-2deg] font-hand text-hand text-accent">{profile.motto}</p>}
           {profile.email && (
             <a href={`mailto:${profile.email}`} className="nav-link mt-4 inline-block text-lg text-ink hover:text-accent">
               {profile.email}
