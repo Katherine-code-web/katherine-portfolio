@@ -61,7 +61,7 @@
   {
     "slug": "ga4-funnel",
     "title": "E-commerce Funnel: Google Merchandise Store",
-    "summary": "Where online shoppers drop out between landing and purchase, by channel, device and week, built from Google's public GA4 data in BigQuery.",
+    "summary": "Where shoppers on Google's online merchandise store drop out between landing and purchase, by channel, device and week, built from Google's public GA4 data in BigQuery.",
     "tags": [
       "Dashboard",
       "Public Data",
@@ -87,7 +87,7 @@
         "label": "revenue analyzed over 92 days"
       }
     ],
-    "problem": "An online store needs to know where shoppers abandon the path to purchase, and which channels and devices bring visitors who actually buy, before it decides where to spend marketing budget.",
+    "problem": "The Google Merchandise Store is Google's online shop for branded apparel, bags, drinkware and stationery. Like any online store, it needs to know where shoppers abandon the path to purchase, and which channels and devices bring visitors who actually buy, before it decides where to spend marketing budget.",
     "approach": [
       "Wrote one BigQuery SQL query over three months of raw GA4 event data (Nov 2020 – Jan 2021) that rebuilds sessions from events and flags each funnel step.",
       "Defined conversion at the session level and documented every definition (session, conversion, order, first-touch channel) in the query itself.",
