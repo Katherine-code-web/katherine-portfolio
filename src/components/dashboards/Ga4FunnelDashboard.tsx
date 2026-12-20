@@ -43,7 +43,7 @@ export default function Ga4FunnelDashboard() {
       <p className="font-mono text-xs uppercase tracking-wider text-ink-faint">Dashboard</p>
       <p className="mt-1 text-sm text-ink-soft">
         {fmtWeek(source.start)}, {source.start.slice(0, 4)} – {fmtWeek(source.end)}, {source.end.slice(0, 4)} · Source:{" "}
-        <a href={source.url} target="_blank" rel="noreferrer" className="text-cobalt underline underline-offset-2 hover:text-cobalt-deep">
+        <a href={source.url} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:text-accent-deep">
           {source.name}
         </a>
       </p>

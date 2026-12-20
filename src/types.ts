@@ -48,6 +48,10 @@ export interface Project {
   embed?: boolean;
   /** Id of a dashboard built into the site, drawn on the detail page. See src/components/dashboards/. */
   dashboard?: DashboardId;
+  /** What the analysis found, one bullet each. Empty hides the section. */
+  findings?: string[];
+  /** What you'd carry into the next project, one bullet each. Empty hides the section. */
+  takeaways?: string[];
   /** Optional cover image path under /public, e.g. "/covers/churn.png" */
   cover?: string;
   /** Featured projects are sorted first. */
@@ -57,11 +61,14 @@ export interface Project {
 export interface SkillGroup {
   category: string;
   items: string[];
+  /** Project categories this group matters for; used to rank skills when a filter is on. */
+  categories?: string[];
 }
 
-export interface Fact {
-  label: string;
-  value: string;
+/** A tile in the "at a glance" grid, e.g. Education or Awards. */
+export interface GlanceTile {
+  title: string;
+  items: string[];
 }
 
 export interface HighlightStat {
@@ -80,8 +87,10 @@ export interface Profile {
   tagline: string;
   location: string;
   email: string;
-  /** Quick facts shown under the hero, e.g. { label: "Graduating", value: "December 2026" }. */
-  facts: Fact[];
+  /** Portrait under /public, e.g. "/avatar.jpg". Empty shows a monogram. */
+  avatar?: string;
+  /** Tiles beside the results in the "at a glance" grid. */
+  glance: GlanceTile[];
   /** Headline numbers in the hero strip. 3–4 recommended. */
   highlights?: HighlightStat[];
   /** Short paragraphs for the About section. */
@@ -145,4 +154,24 @@ export interface Ga4FunnelData {
   weekly: { weekStart: string; sessions: number; conversions: number; revenue: number; conversionRate: number }[];
   /** orders: distinct transaction ids (undercounted where the sample lacks them; not displayed). */
   categories: { label: string; revenue: number; units: number; orders: number | null }[];
+}
+
+/* ---------- Homepage conversation (src/data/conversation.json) ---------- */
+
+export interface ConversationChoice {
+  id: string;
+  /** Quick-reply button text. */
+  label: string;
+  /** Katherine's answer, shown in the thread and above the filtered projects. */
+  reply: string;
+  /** Project category to filter to; "" shows all. Omit when the choice goes to a section instead. */
+  category?: string;
+  /** Section id to scroll to instead of filtering, e.g. "about". */
+  target?: string;
+}
+
+export interface Conversation {
+  /** Typed out on first visit; blank lines separate paragraphs. */
+  intro: string;
+  choices: ConversationChoice[];
 }

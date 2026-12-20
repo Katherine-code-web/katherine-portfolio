@@ -1,6 +1,6 @@
 /**
  * Small chart kit for built-in dashboards. Plain HTML/SVG, no chart library.
- * Rules: one series per chart in cobalt, hairline solid grid, 2px lines, bars <= 16px
+ * Rules: one series per chart in accent, hairline solid grid, 2px lines, bars <= 16px
  * with a 4px rounded data end, selective direct labels, hover + keyboard tooltips,
  * and a table view under every chart so no value depends on hovering.
  */
@@ -52,7 +52,7 @@ export function StatTile({ label, value, sub }: { label: string; value: string; 
 export function TableView({ caption, columns, rows }: { caption: string; columns: string[]; rows: (string | number)[][] }) {
   return (
     <details className="mt-3 text-sm">
-      <summary className="cursor-pointer text-xs text-cobalt underline underline-offset-2 hover:text-cobalt-deep">Show table</summary>
+      <summary className="cursor-pointer text-xs text-accent underline underline-offset-2 hover:text-accent-deep">Show table</summary>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">{caption}</caption>
@@ -171,7 +171,7 @@ export function BarList({ rows, reference, ariaLabel }: { rows: BarRow[]; refere
             </span>
             <span className="flex items-center gap-2">
               <span
-                className={`h-4 rounded-r-[4px] group-hover:opacity-80 ${row.muted ? "bg-context" : "bg-cobalt"}`}
+                className={`h-4 rounded-r-[4px] group-hover:opacity-80 ${row.muted ? "bg-context" : "bg-accent"}`}
                 style={{ width: `calc((100% - ${TIP_W}) * ${row.value / max})`, minWidth: row.value > 0 ? 2 : 0 }}
               />
               <span className="relative z-[1] bg-paper px-0.5 text-xs font-medium text-ink tabular-nums group-focus-visible:bg-paper-deep">{row.display}</span>
@@ -270,7 +270,7 @@ export function LineChart({
           role="img"
           tabIndex={0}
           aria-label={`${name}, weekly, ${fmtWeek(points[0].x)} to ${fmtWeek(points[points.length - 1].x)}. Peak ${format(points[peak].y)} in the week of ${fmtWeek(points[peak].x)}. Use left and right arrow keys to read each week.`}
-          className="touch-pan-y outline-none focus-visible:outline-2 focus-visible:outline-cobalt"
+          className="touch-pan-y outline-none focus-visible:outline-2 focus-visible:outline-accent"
           onPointerMove={(e) => setActive(nearest(e.clientX, e.currentTarget))}
           onPointerLeave={() => setActive(null)}
           onBlur={() => setActive(null)}
@@ -301,10 +301,10 @@ export function LineChart({
             </g>
           )}
 
-          <path d={path} fill="none" stroke="var(--color-cobalt)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          <path d={path} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
 
           {/* direct label: peak only */}
-          <circle cx={x(peak)} cy={y(points[peak].y)} r={4} fill="var(--color-cobalt)" stroke="var(--color-paper)" strokeWidth={2} />
+          <circle cx={x(peak)} cy={y(points[peak].y)} r={4} fill="var(--color-accent)" stroke="var(--color-paper)" strokeWidth={2} />
           <text x={x(peak)} y={y(points[peak].y) - 9} textAnchor={peak > points.length * 0.8 ? "end" : "middle"} className="fill-ink text-[11px] font-semibold" stroke="var(--color-paper)" strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">
             {format(points[peak].y)}
           </text>
@@ -312,7 +312,7 @@ export function LineChart({
           {a && active !== null && (
             <g pointerEvents="none">
               <line x1={x(active)} x2={x(active)} y1={m.top} y2={m.top + ih} stroke="var(--color-ink-faint)" strokeWidth={1} />
-              <circle cx={x(active)} cy={y(a.y)} r={4.5} fill="var(--color-cobalt)" stroke="var(--color-paper)" strokeWidth={2} />
+              <circle cx={x(active)} cy={y(a.y)} r={4.5} fill="var(--color-accent)" stroke="var(--color-paper)" strokeWidth={2} />
             </g>
           )}
           <rect x={m.left} y={m.top} width={iw} height={ih} fill="transparent" />

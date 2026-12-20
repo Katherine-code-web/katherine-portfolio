@@ -1,30 +1,35 @@
 @import "tailwindcss";
 
 /*
- * Visual direction: pale paper, deep ink, cobalt links,
- * yellow highlighter reserved for results. No decorative motion.
+ * Visual direction: warm editorial. Cream ground, espresso text, warm brown
+ * links, sage highlighter reserved for results. Motion only in response to
+ * the visitor or to reveal data.
  */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti TC", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-serif: Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti TC", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --color-paper: #f7f4ec;
-  --color-paper-deep: #efeadc;
-  --color-ink: #1a1d24;
-  --color-ink-soft: #4a4f5a;
-  --color-ink-faint: #7b7f88;
-  --color-rule: #d9d2c0;
-  --color-cobalt: #1f47b8;
-  --color-cobalt-deep: #142f80;
-  --color-highlight: #fbe56a;
+  --color-paper: #faf7f2;      /* cream white: page ground */
+  --color-paper-deep: #f2ebe1; /* one step deeper: alternate bands, hovers */
+  --color-oat: #e8dcd0;        /* oat beige: tiles, image wells */
+  --color-ink: #302b27;        /* dark espresso: text */
+  --color-ink-soft: #5a524c;
+  --color-ink-faint: #6b625b;  /* still 5:1 on cream */
+  --color-rule: #e8dcd0;
+  --color-accent: #7a5640;     /* links: warm brown, deep enough for 4.5:1 */
+  --color-accent-deep: #4f3828;
+  --color-brown: #b58f75;      /* warm brown: borders and fills only, not text */
+  --color-sage: #a3ad99;       /* fills only */
+  --color-sage-deep: #5e6b55;  /* sage text: kickers, labels */
+  --color-highlight: #d5ddcb;  /* sage highlighter for results */
 
-  /* charts: one series in cobalt; grid one step off paper; neutral gray for context rows */
-  --color-grid: #e6e0d0;
-  --color-context: #b9b2a1;
+  /* charts: one series in accent; grid one step off cream; neutral for context rows */
+  --color-grid: #ece4d9;
+  --color-context: #c4b8ab;
 }
 
-/* Yellow highlighter: use only on results (metric values). */
+/* Sage highlighter: use only on results (metric values). */
 .highlight {
   background-image: linear-gradient(transparent 12%, var(--color-highlight) 12%, var(--color-highlight) 88%, transparent 88%);
   padding-inline: 0.15em;
@@ -54,7 +59,7 @@
   height: 1.05em;
   margin-left: 1px;
   vertical-align: -0.15em;
-  background: var(--color-cobalt);
+  background: var(--color-accent);
   animation: caret 1s steps(1) infinite;
 }
 
@@ -87,4 +92,13 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
+}
+
+/* Portrait entrance on the homepage. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.fade {
+  animation: fade-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }

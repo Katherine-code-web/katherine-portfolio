@@ -39,7 +39,7 @@ export function FunnelTeaser({ slug }: { slug: string }) {
             <span className="flex items-center gap-2">
               <span
                 className={`h-6 rounded-r-[4px] transition-[width,background-color] duration-700 ease-out ${
-                  i === focus ? "bg-cobalt" : "bg-cobalt/35"
+                  i === focus ? "bg-accent" : "bg-accent/35"
                 }`}
                 style={{
                   width: inView ? `calc((100% - 4.5rem) * ${Math.max(s.ofStart, 0.004)})` : 0,
@@ -69,7 +69,7 @@ export function FunnelTeaser({ slug }: { slug: string }) {
             {fmtInt(totals.sessions)} sessions over {totals.days} days. Hover a step to see how many it keeps.
           </p>
         )}
-        <Link to={`/projects/${slug}`} className="mt-4 inline-block text-sm font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-deep">
+        <Link to={`/projects/${slug}`} className="mt-4 inline-block text-sm font-medium text-accent underline underline-offset-4 hover:text-accent-deep">
           Open the full dashboard →
         </Link>
       </div>

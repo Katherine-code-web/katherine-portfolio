@@ -23,7 +23,7 @@ export function DashboardEmbed({ src, title }: Props) {
       </div>
       <figcaption className="mt-2 flex justify-between text-xs text-ink-faint">
         <span>Live dashboard</span>
-        <a href={src} target="_blank" rel="noreferrer" className="text-cobalt underline underline-offset-2 hover:text-cobalt-deep">
+        <a href={src} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:text-accent-deep">
           Open full screen ↗
         </a>
       </figcaption>

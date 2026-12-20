@@ -1,19 +1,36 @@
 import { useSearchParams } from "react-router";
 import type { Project } from "../types";
-import { ProjectRow } from "./ProjectRow";
+import { conversation } from "../lib/data";
+import { Avatar } from "./Avatar";
+import { scrollToSection } from "./IntroConversation";
+import { ProjectCard } from "./ProjectCard";
 
 interface Props {
   projects: Project[];
   categories: string[];
+  /** Every tag, so old ?tag= links still filter. */
+  tags: string[];
 }
 
-/** Project ledger with a single-select category filter. Selected category lives in ?category= so it's shareable. */
-export function ProjectGrid({ projects, categories }: Props) {
+/**
+ * Project workspace: category filter, Katherine's note on the current filter, and the card grid.
+ * The filter lives in ?category= so it's shareable; ?tag= from older links still works.
+ * The first card is shown large and, when filtered, marked as the best match.
+ */
+export function ProjectGrid({ projects, categories, tags }: Props) {
   const [params, setParams] = useSearchParams();
-  const active = params.get("category");
-  const selected = active && categories.includes(active) ? active : null;
-  const visible = selected ? projects.filter((p) => p.categories.includes(selected)) : projects;
+  const cat = params.get("category");
+  const tag = params.get("tag");
+  const selected = cat && categories.includes(cat) ? cat : null;
+  const selectedTag = !selected && tag && tags.includes(tag) ? tag : null;
+  const visible = selected
+    ? projects.filter((p) => p.categories.includes(selected))
+    : selectedTag
+      ? projects.filter((p) => p.tags.includes(selectedTag))
+      : projects;
+  const filtered = !!(selected || selectedTag);
   const count = (c: string) => projects.filter((p) => p.categories.includes(c)).length;
+  const note = selected ? conversation.choices.find((c) => c.category === selected)?.reply : undefined;
 
   function select(category: string | null) {
     const next = new URLSearchParams(params);
@@ -23,41 +40,62 @@ export function ProjectGrid({ projects, categories }: Props) {
     setParams(next, { replace: true, preventScrollReset: true });
   }
 
-  const filter = (label: string, isActive: boolean, onClick: () => void) => (
+  const chip = (label: string, n: number, isActive: boolean, onClick: () => void) => (
     <button
       key={label}
       type="button"
       onClick={onClick}
       aria-pressed={isActive}
-      className={`text-sm ${
-        isActive ? "font-medium text-ink underline decoration-2 underline-offset-4" : "text-cobalt hover:underline hover:underline-offset-4"
-      }`}
+      className={`min-h-11 border px-3.5 text-sm transition-colors ${isActive ? "border-ink bg-ink text-paper" : "border-rule text-ink hover:border-brown"}`}
     >
       {label}
-      <span className="ml-1 font-mono text-xs text-ink-faint">{label === "All" ? projects.length : count(label)}</span>
+      <span className={`ml-1.5 text-xs ${isActive ? "text-oat" : "text-ink-faint"}`}>{n}</span>
     </button>
   );
 
   return (
     <div>
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b-2 border-ink pb-3" role="group" aria-label="Filter projects by category">
-        <span className="font-mono text-xs uppercase tracking-wider text-ink-faint">Filter</span>
-        {filter("All", !selected, () => select(null))}
-        {categories.map((c) => filter(c, selected === c, () => select(selected === c ? null : c)))}
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by area">
+        {chip("All", projects.length, !filtered, () => select(null))}
+        {categories.map((c) => chip(c, count(c), selected === c, () => select(selected === c ? null : c)))}
+        {selectedTag && (
+          <button type="button" onClick={() => select(null)} className="min-h-11 border border-ink bg-ink px-3.5 text-sm text-paper">
+            Tag: {selectedTag} ×
+          </button>
+        )}
       </div>
+
+      {filtered && (
+        <div key={selected ?? selectedTag} className="rise mt-5 flex items-start gap-4 border-l-2 border-brown bg-paper-deep px-5 py-4">
+          <span className="w-10 shrink-0">
+            <Avatar shape="circle" />
+          </span>
+          <div className="min-w-0 flex-1">
+            {note && <p className="leading-relaxed text-ink">{note}</p>}
+            <p className={`flex flex-wrap gap-x-5 gap-y-1 text-sm ${note ? "mt-2" : ""}`}>
+              <button type="button" onClick={() => scrollToSection("top")} className="min-h-11 text-accent underline underline-offset-4 hover:text-accent-deep sm:min-h-0">
+                ← Back to the conversation
+              </button>
+              <button type="button" onClick={() => select(null)} className="min-h-11 text-accent underline underline-offset-4 hover:text-accent-deep sm:min-h-0">
+                View all projects
+              </button>
+            </p>
+          </div>
+        </div>
+      )}
 
       <p className="sr-only" aria-live="polite">
         Showing {visible.length} of {projects.length} projects
       </p>
 
       {visible.length > 0 ? (
-        <ol key={selected ?? "all"}>
-          {visible.map((p) => (
-            <ProjectRow key={p.slug} project={p} index={projects.indexOf(p)} />
+        <ol key={selected ?? selectedTag ?? "all"} className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visible.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} featured={i === 0} best={filtered && i === 0} />
           ))}
         </ol>
       ) : (
-        <p className="py-6 text-ink-faint">No projects in this category.</p>
+        <p className="py-6 text-ink-faint">No projects here yet.</p>
       )}
     </div>
   );

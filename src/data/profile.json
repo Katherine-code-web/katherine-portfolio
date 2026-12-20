@@ -4,22 +4,22 @@
   "tagline": "I find where customers drop off, then build the dashboards and tools that help marketing teams act on it, from GA4 funnels in BigQuery to KPI dashboards in Looker Studio.",
   "location": "Boston, MA",
   "email": "kt0704@bu.edu",
-  "facts": [
+  "avatar": "",
+  "glance": [
     {
-      "label": "Degree",
-      "value": "MS Business Analytics, Boston University Questrom"
+      "title": "Education",
+      "items": [
+        "MS Business Analytics, Boston University Questrom",
+        "Graduating December 2026",
+        "BA Political Science, National Cheng Kung University"
+      ]
     },
     {
-      "label": "Graduating",
-      "value": "December 2026"
-    },
-    {
-      "label": "Based in",
-      "value": "Boston, MA"
-    },
-    {
-      "label": "Awards",
-      "value": "1st place, Questrom GenAI Hackathon · 1st Runners-Up (Graduate), USAII Global AI Hackathon 2026"
+      "title": "Awards",
+      "items": [
+        "1st place, Questrom GenAI Hackathon",
+        "1st Runners-Up (Graduate), USAII Global AI Hackathon 2026"
+      ]
     }
   ],
   "highlights": [
@@ -62,6 +62,10 @@
         "Power BI",
         "Excel (Advanced)",
         "Google Analytics"
+      ],
+      "categories": [
+        "Marketing Analytics",
+        "Data & BI"
       ]
     },
     {
@@ -73,6 +77,10 @@
         "dbt",
         "ETL pipeline design",
         "Data modeling"
+      ],
+      "categories": [
+        "Data & BI",
+        "AI Products"
       ]
     },
     {
@@ -83,6 +91,9 @@
         "A/B testing",
         "Regression",
         "Competitive intelligence"
+      ],
+      "categories": [
+        "Marketing Analytics"
       ]
     }
   ],

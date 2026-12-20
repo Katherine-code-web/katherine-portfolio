@@ -1,0 +1,35 @@
+{
+  "intro": "Hi, I'm Katherine!\n\nI connect data, marketing and technology to solve real business problems: purchase funnels, market sizing, dashboards, and tools people can actually use.\n\nWhat would you like to explore today?",
+  "choices": [
+    {
+      "id": "marketing",
+      "label": "Marketing & market research",
+      "category": "Marketing Analytics",
+      "reply": "Great choice. Here's how I read customer behaviour and size a market: a purchase funnel built from GA4 data, and a go-to-market plan for a photo-booth business."
+    },
+    {
+      "id": "data",
+      "label": "Data & BI",
+      "category": "Data & BI",
+      "reply": "Here the data does the heavy lifting: SQL in BigQuery, a 12-year workforce projection and a weighted matching model, all built on public data."
+    },
+    {
+      "id": "ai",
+      "label": "AI & digital products",
+      "category": "AI Products",
+      "reply": "These are tools I designed and built with AI at the core. Each one is live, so you can try it right now."
+    },
+    {
+      "id": "background",
+      "label": "Résumé & background",
+      "target": "about",
+      "reply": "Short version: MS Business Analytics at Boston University Questrom (December 2026), BA Political Science at National Cheng Kung University, and two hackathon awards."
+    },
+    {
+      "id": "all",
+      "label": "Show me everything",
+      "category": "",
+      "reply": "Here's everything I've built so far."
+    }
+  ]
+}

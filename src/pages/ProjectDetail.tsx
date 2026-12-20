@@ -4,7 +4,7 @@ import { DashboardEmbed } from "../components/DashboardEmbed";
 import { Dashboard } from "../components/dashboards";
 import { Container } from "../components/Layout";
 import { Tag } from "../components/Tag";
-import { formatMonth, getProject, getRepoInfo, githubUrl, profile } from "../lib/data";
+import { formatMonth, getProject, getRepoInfo, githubUrl, profile, projects } from "../lib/data";
 import NotFound from "./NotFound";
 
 /** Literal class names so Tailwind can detect them. */
@@ -15,11 +15,11 @@ const metricCols: Record<number, string> = {
   4: "grid-cols-2 sm:grid-cols-4",
 };
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-10">
-      <h2 className="font-serif text-xl text-ink">{title}</h2>
-      <div className="mt-3 leading-relaxed text-ink-soft">{children}</div>
+    <section id={id} className="mt-12 scroll-mt-6">
+      <h2 className="font-serif text-2xl text-ink">{title}</h2>
+      <div className="mt-3 text-[17px] leading-relaxed text-ink-soft">{children}</div>
     </section>
   );
 }
@@ -34,7 +34,7 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-const link = "font-medium text-cobalt underline underline-offset-4 hover:text-cobalt-deep";
+const link = "font-medium text-accent underline underline-offset-4 hover:text-accent-deep";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -50,8 +50,11 @@ export default function ProjectDetail() {
   const metrics = project.metrics.filter((m) => m.value && m.label);
   const approach = project.approach.filter(Boolean);
   const impact = project.impact.filter(Boolean);
+  const findings = (project.findings ?? []).filter(Boolean);
+  const takeaways = (project.takeaways ?? []).filter(Boolean);
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const tools = project.tools.filter(Boolean);
-  const meta = [project.period, project.role].filter(Boolean).join(" · ");
+  const meta = [project.period, ...project.categories].filter(Boolean).join(" · ");
   const showEmbed = project.embed && !!project.demoUrl;
 
   const linkItems = [
@@ -60,43 +63,47 @@ export default function ProjectDetail() {
     project.links.github && { href: githubUrl(project.links.github), label: "Code on GitHub" },
   ].filter(Boolean) as { href: string; label: string }[];
 
+  const sections = [
+    project.problem && { id: "challenge", title: "Business challenge" },
+    project.role && { id: "role", title: "My role" },
+    approach.length > 0 && { id: "method", title: "Research & methodology" },
+    findings.length > 0 && { id: "findings", title: "Key findings" },
+    (impact.length > 0 || metrics.length > 0) && { id: "results", title: "Results & business impact" },
+    takeaways.length > 0 && { id: "takeaways", title: "Key takeaways" },
+    tools.length > 0 && { id: "tools", title: "Tools & skills" },
+  ].filter(Boolean) as { id: string; title: string }[];
+
   return (
     <article className="py-12">
       <Container size="narrow">
-        <Link to="/#projects" className="text-sm text-cobalt underline underline-offset-4 hover:text-cobalt-deep">
+        <Link to="/#projects" className="text-sm text-accent underline underline-offset-4 hover:text-accent-deep">
           ← All projects
         </Link>
 
         <header className="mt-8">
-          {meta && <p className="font-mono text-xs uppercase tracking-wider text-ink-faint leading-relaxed">{meta}</p>}
-          <h1 className="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">{project.title}</h1>
-          {project.summary && <p className="mt-4 text-lg leading-relaxed text-ink-soft">{project.summary}</p>}
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          {meta && <p className="text-xs uppercase tracking-[0.14em] text-sage-deep leading-relaxed">{meta}</p>}
+          <h1 className="mt-3 font-serif text-4xl leading-tight text-balance text-ink sm:text-5xl">{project.title}</h1>
+          {project.summary && <p className="mt-4 text-xl leading-relaxed text-ink-soft">{project.summary}</p>}
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            {project.demoUrl && (
+              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center bg-ink px-4 text-paper hover:bg-accent-deep">
+                Try the live demo ↗
+              </a>
+            )}
             {project.categories.map((c) => (
-              <Link
-                key={c}
-                to={`/?category=${encodeURIComponent(c)}#projects`}
-                className="text-sm text-cobalt underline underline-offset-4 hover:text-cobalt-deep"
-              >
+              <Link key={c} to={`/?category=${encodeURIComponent(c)}#projects`} className="text-accent underline underline-offset-4 hover:text-accent-deep">
                 More {c} →
               </Link>
-            ))}
-          </div>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {project.tags.map((t) => (
-              <Tag key={t}>{t}</Tag>
             ))}
           </div>
         </header>
 
         {metrics.length > 0 && (
-          <dl className={`mt-8 grid border-y-2 border-ink ${metricCols[metrics.length] ?? metricCols[4]}`}>
+          <dl className={`mt-10 grid bg-ink text-paper ${metricCols[metrics.length] ?? metricCols[4]}`}>
             {metrics.map((m) => (
-              <div key={m.label} className="flex flex-col-reverse justify-end border-b border-rule px-1 py-4 last:border-b-0 sm:border-b-0">
-                <dt className="mt-1.5 text-xs leading-snug text-ink-faint">{m.label}</dt>
-                <dd>
-                  <span className="highlight font-mono text-xl font-semibold tabular-nums text-ink">{m.value}</span>
-                </dd>
+              <div key={m.label} className="flex flex-col-reverse justify-end px-5 py-5">
+                <dt className="mt-1.5 text-xs leading-snug text-oat">{m.label}</dt>
+                <dd className="font-serif text-3xl tabular-nums">{m.value}</dd>
               </div>
             ))}
           </dl>
@@ -107,36 +114,70 @@ export default function ProjectDetail() {
         ) : showEmbed ? (
           <DashboardEmbed src={project.demoUrl!} title={project.title} />
         ) : (
-          project.cover && <img src={project.cover} alt={project.title} className="mt-8 w-full border border-rule" />
+          project.cover && <img src={project.cover} alt={`${project.title}, screenshot`} className="mt-10 w-full border border-rule" />
+        )}
+
+        {sections.length > 2 && (
+          <nav aria-label="On this page" className="mt-12 border-y border-rule py-4">
+            <p className="text-[11px] uppercase tracking-[0.12em] text-ink-faint">On this page</p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              {sections.map((x) => (
+                <li key={x.id}>
+                  <a href={`#${x.id}`} className="text-accent hover:underline hover:underline-offset-4">
+                    {x.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         {project.problem && (
-          <Block title="The question">
+          <Block id="challenge" title="Business challenge">
             <p>{project.problem}</p>
           </Block>
         )}
+        {project.role && (
+          <Block id="role" title="My role">
+            <p>{project.role}</p>
+          </Block>
+        )}
         {approach.length > 0 && (
-          <Block title="Approach">
+          <Block id="method" title="Research & methodology">
             <Bullets items={approach} />
           </Block>
         )}
+        {findings.length > 0 && (
+          <Block id="findings" title="Key findings">
+            <Bullets items={findings} />
+          </Block>
+        )}
         {impact.length > 0 && (
-          <Block title="Impact">
+          <Block id="results" title="Results & business impact">
             <Bullets items={impact} />
+          </Block>
+        )}
+        {takeaways.length > 0 && (
+          <Block id="takeaways" title="Key takeaways">
+            <Bullets items={takeaways} />
           </Block>
         )}
 
         {(tools.length > 0 || linkItems.length > 0) && (
-          <aside className="mt-12 grid gap-6 border-t-2 border-ink pt-6 sm:grid-cols-2">
+          <aside id="tools" className="mt-12 grid scroll-mt-6 gap-6 border-t-2 border-ink pt-6 sm:grid-cols-2">
             {tools.length > 0 && (
               <div>
-                <h2 className="font-mono text-xs uppercase tracking-wider text-ink-faint">Tools</h2>
-                <p className="mt-2 text-sm text-ink">{tools.join(" · ")}</p>
+                <h2 className="text-xs font-medium uppercase tracking-[0.12em] text-ink-soft">Tools & skills</h2>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {[...new Set([...tools, ...project.tags])].map((t) => (
+                    <Tag key={t}>{t}</Tag>
+                  ))}
+                </div>
               </div>
             )}
             {linkItems.length > 0 && (
               <div>
-                <h2 className="font-mono text-xs uppercase tracking-wider text-ink-faint">Links</h2>
+                <h2 className="text-xs font-medium uppercase tracking-[0.12em] text-ink-soft">Links</h2>
                 <ul className="mt-2 space-y-1 text-sm">
                   {linkItems.map((l) => (
                     <li key={l.label}>
@@ -161,6 +202,13 @@ export default function ProjectDetail() {
               </div>
             )}
           </aside>
+        )}
+
+        {next && next !== project && (
+          <Link to={`/projects/${next.slug}`} className="group mt-16 block border-t border-rule pt-6">
+            <span className="text-[11px] uppercase tracking-[0.12em] text-ink-faint">Next project</span>
+            <span className="mt-1 block font-serif text-2xl text-ink group-hover:text-accent">{next.title} →</span>
+          </Link>
         )}
       </Container>
     </article>
