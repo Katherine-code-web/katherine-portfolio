@@ -62,6 +62,14 @@ export interface Fact {
   value: string;
 }
 
+export interface HighlightStat {
+  /** Headline number; numeric part counts up, e.g. "$365.4B", "360,129". */
+  value: string;
+  label: string;
+  /** Optional link: "/projects/slug" or "#section". */
+  href?: string;
+}
+
 export interface Profile {
   name: string;
   /** e.g. "Data & Marketing Analyst" */
@@ -72,6 +80,8 @@ export interface Profile {
   email: string;
   /** Quick facts shown under the hero, e.g. { label: "Graduating", value: "December 2026" }. */
   facts: Fact[];
+  /** Headline numbers in the hero strip. 3–4 recommended. */
+  highlights?: HighlightStat[];
   /** Short paragraphs for the About section. */
   about: string[];
   links: {

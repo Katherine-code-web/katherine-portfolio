@@ -22,6 +22,28 @@
       "value": "1st place, Questrom GenAI Hackathon · 1st Runners-Up (Graduate), USAII Global AI Hackathon 2026"
     }
   ],
+  "highlights": [
+    {
+      "value": "2",
+      "label": "hackathon awards, incl. 1st place at Questrom GenAI",
+      "href": "#about"
+    },
+    {
+      "value": "$365.4B",
+      "label": "cost of doing nothing, modeled in TowerGuard",
+      "href": "/projects/towerguard"
+    },
+    {
+      "value": "360,129",
+      "label": "GA4 sessions traced through a purchase funnel",
+      "href": "/projects/ga4-funnel"
+    },
+    {
+      "value": "5",
+      "label": "projects live: open them and click around",
+      "href": "#projects"
+    }
+  ],
   "about": [
     "MS in Business Analytics candidate at Boston University Questrom (graduating December 2026), focused on marketing and data analytics. I build data pipelines, dashboards, and AI-powered tools, from a Looker Studio KPI dashboard for an F&B company to multi-agent hackathon projects.",
     "1st place at the Questrom GenAI Hackathon; 1st Runners-Up (graduate level) at the USAII Global AI Hackathon 2026.",

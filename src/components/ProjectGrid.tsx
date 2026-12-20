@@ -48,7 +48,7 @@ export function ProjectGrid({ projects, tags }: Props) {
       </p>
 
       {visible.length > 0 ? (
-        <ol>
+        <ol key={selected ?? "all"}>
           {visible.map((p) => (
             <ProjectRow key={p.slug} project={p} index={projects.indexOf(p)} />
           ))}
