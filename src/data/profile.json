@@ -1,7 +1,7 @@
 {
   "name": "Katherine (Yun-Ting) Su",
-  "title": "Data Analyst · Marketing Analyst · Business Analyst",
-  "tagline": "I build data pipelines, KPI dashboards, and AI-powered tools that turn raw data into decisions for marketing and business teams.",
+  "title": "Marketing Analyst",
+  "tagline": "I find where customers drop off, then build the dashboards and tools that help marketing teams act on it, from GA4 funnels in BigQuery to KPI dashboards in Looker Studio.",
   "location": "Boston, MA",
   "email": "kt0704@bu.edu",
   "facts": [
@@ -24,6 +24,11 @@
   ],
   "highlights": [
     {
+      "value": "360,129",
+      "label": "GA4 sessions traced through a purchase funnel",
+      "href": "/projects/ga4-funnel"
+    },
+    {
       "value": "2",
       "label": "hackathon awards, incl. 1st place at Questrom GenAI",
       "href": "#about"
@@ -32,11 +37,6 @@
       "value": "$365.4B",
       "label": "cost of doing nothing, modeled in TowerGuard",
       "href": "/projects/towerguard"
-    },
-    {
-      "value": "360,129",
-      "label": "GA4 sessions traced through a purchase funnel",
-      "href": "/projects/ga4-funnel"
     },
     {
       "value": "5",
