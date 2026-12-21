@@ -1,6 +1,6 @@
 {
   "title": "Coffee chat with Katherine",
-  "welcome": "Grab a coffee chat",
+  "welcome": "Let's have a coffee chat.",
   "opening": "Hey, thanks for stopping by! If we were having a coffee chat, what would you ask me?",
   "starters": [
     "strategy",
@@ -14,10 +14,15 @@
       "question": "How do you turn data into strategy?",
       "category": "Data & BI",
       "project": "towerguard",
-      "reply": "I start from the decision someone has to make. In TowerGuard I modeled five policy scenarios for the US air-traffic-controller workforce through FY2036, and priced the cost of doing nothing: $365.4B.",
+      "reply": [
+        "I start with the decision someone has to make, then work back to the data.",
+        "In TowerGuard, that decision was how fast to act on the air-traffic-controller shortage, so our team modeled five policy paths side by side.",
+        "My part was the data integration and the dashboard that lets people compare them.",
+        "Want to see what the do-nothing path looks like?"
+      ],
       "followUps": [
+        "tg-limits",
         "customers",
-        "built",
         "resume"
       ]
     },
@@ -26,11 +31,16 @@
       "question": "How do you understand customers?",
       "category": "Marketing Analytics",
       "project": "ga4-funnel",
-      "reply": "By following what they actually do. I traced 360,129 sessions on Google's merchandise store: only 19.7% of product viewers add to cart, so most buyers are lost on product pages, before checkout.",
+      "reply": [
+        "I look at what people actually do, step by step.",
+        "On Google's merchandise store, I followed 360,129 sessions from landing to purchase.",
+        "I wrote the SQL that rebuilds each session and built the dashboard myself.",
+        "The interesting part is where buyers drop off. It's in the project."
+      ],
       "followUps": [
+        "ga4-next",
         "stories",
-        "strategy",
-        "story"
+        "built"
       ]
     },
     {
@@ -38,10 +48,15 @@
       "question": "What stories can you tell with data?",
       "category": "Marketing Analytics",
       "project": "timori-photo",
-      "reply": "The kind that ends in a decision. For Timori Photo I sized a $1.2B US photo-booth market, then turned it into three partnership pricing models a sales team could take onto the trade-show floor.",
+      "reply": [
+        "A good data story ends in something someone can say yes to.",
+        "Timori Photo, a new photo booth, needed a pitch for venue operators at the IAAPA Expo 2026.",
+        "I sized the market, then turned the research into three partnership deals and built the pitch page.",
+        "You can compare the three deals in the case study."
+      ],
       "followUps": [
+        "timori-how",
         "customers",
-        "built",
         "resume"
       ]
     },
@@ -50,18 +65,28 @@
       "question": "What have you built?",
       "category": "AI Products",
       "project": "dearuni",
-      "reply": "Tools with AI at the core, each one live so you can try it now. DearUni, for example, recommends a student's top 5 best-fit universities from U.S. Department of Education data.",
+      "reply": [
+        "I like building the tool, not just the report about it.",
+        "DearUni helps students find universities that fit them, using U.S. Department of Education data.",
+        "I designed the fit score and built the app, and it's live, so you can try it now.",
+        "There's also Waymate, a guide for students arriving in the U.S."
+      ],
       "followUps": [
+        "dearuni-score",
         "strategy",
-        "story",
-        "resume"
+        "story"
       ]
     },
     {
       "id": "story",
       "question": "What's your story?",
       "target": "story",
-      "reply": "I studied Political Science in Taiwan, then came to Boston for an MS in Business Analytics at BU Questrom, graduating December 2026. Along the way: two hackathon awards.",
+      "reply": [
+        "I came to data from political science.",
+        "I studied it at National Cheng Kung University in Taiwan, then moved to Boston for an MS in Business Analytics at BU Questrom.",
+        "I graduate in December 2026, with two hackathon awards along the way.",
+        "The timeline below has the short version."
+      ],
       "followUps": [
         "built",
         "customers",
@@ -76,10 +101,81 @@
         "linkedin",
         "email"
       ],
-      "reply": "Of course. The short version: MS Business Analytics at BU Questrom (December 2026), BA Political Science at National Cheng Kung University, and two hackathon awards.",
+      "reply": [
+        "Of course!",
+        "Here's my résumé, plus LinkedIn and my email if you'd like to talk."
+      ],
       "followUps": [
         "story",
         "built"
+      ]
+    },
+    {
+      "id": "tg-limits",
+      "question": "How sure is the model?",
+      "project": "towerguard",
+      "category": "Data & BI",
+      "deep": true,
+      "reply": [
+        "Sure enough to compare paths, not to predict exact numbers.",
+        "Some coefficients are low-confidence, so the dollar figures are order of magnitude, and every scenario carries a P10–P90 band.",
+        "It's decision support: people still decide."
+      ],
+      "followUps": [
+        "customers",
+        "built",
+        "resume"
+      ]
+    },
+    {
+      "id": "ga4-next",
+      "question": "So what would you change first?",
+      "project": "ga4-funnel",
+      "category": "Marketing Analytics",
+      "deep": true,
+      "reply": [
+        "The product pages, because that's where the most shoppers leave.",
+        "Device doesn't explain it: mobile, desktop and tablet convert at almost the same rate.",
+        "So I'd test product-page changes aimed at the view-to-cart step."
+      ],
+      "followUps": [
+        "stories",
+        "strategy",
+        "resume"
+      ]
+    },
+    {
+      "id": "timori-how",
+      "question": "How did you structure the deals?",
+      "project": "timori-photo",
+      "category": "Marketing Analytics",
+      "deep": true,
+      "reply": [
+        "Each tier carries a different risk for the venue.",
+        "Own is a one-time purchase, and the venue keeps 90%. Host is $0 upfront with a 50/50 split.",
+        "Partner sits in between: 70/30 until payback, then 50/50."
+      ],
+      "followUps": [
+        "built",
+        "strategy",
+        "resume"
+      ]
+    },
+    {
+      "id": "dearuni-score",
+      "question": "How does the fit score work?",
+      "project": "dearuni",
+      "category": "AI Products",
+      "deep": true,
+      "reply": [
+        "It's a weighted average of four things: cost and value, earnings, prestige and admit fit.",
+        "The student sets the weights with sliders, so it's their score.",
+        "In the app's words: it's not a ranking; it's how well this school fits you."
+      ],
+      "followUps": [
+        "story",
+        "strategy",
+        "resume"
       ]
     }
   ],

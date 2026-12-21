@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 import { CareerTimeline } from "../components/CareerTimeline";
 import { CoffeeChat } from "../components/CoffeeChat";
 import { FunnelTeaser } from "../components/FunnelTeaser";
@@ -8,6 +8,7 @@ import { Container } from "../components/Layout";
 import { PortfolioGuide } from "../components/PortfolioGuide";
 import { ProjectGrid } from "../components/ProjectGrid";
 import { allCategories, allTags, profile, projects } from "../lib/data";
+import { rememberHomeSearch } from "../lib/nav";
 
 function Section({ id, title, kicker, children }: { id: string; title: string; kicker?: string; children: React.ReactNode }) {
   return (
@@ -53,9 +54,14 @@ export default function Home() {
   const hero = useRef<HTMLElement>(null);
   const [recommended, setRecommended] = useState<string | null>(null);
 
+  const { search } = useLocation();
+
   useEffect(() => {
     document.title = [profile.name, profile.title].filter(Boolean).join(" · ");
   }, []);
+
+  // Case studies link back to the homepage with the same filter.
+  useEffect(() => rememberHomeSearch(search), [search]);
 
   const funnelProject = projects.find((p) => p.dashboard === "ga4-funnel");
   const timeline = (profile.timeline ?? []).filter((s) => s.title);

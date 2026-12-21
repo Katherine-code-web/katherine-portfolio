@@ -76,6 +76,26 @@ export interface Project {
    * "product": the real product screenshot in a browser frame.
    */
   look?: "scenario" | "report" | "product";
+  /** A recognition the project earned, shown near the top of the case study. Team awards say so in `note`. */
+  achievement?: { title: string; event: string; note?: string };
+  /** true: a team project. The case study then separates `mine` (her part) from the team's method (`approach`). */
+  team?: boolean;
+  /** What Katherine did herself, one short item each. */
+  mine?: string[];
+  /** The process diagram: 3–6 short labels, input to output, condensed from `approach`. */
+  process?: string[];
+  /** How `findings` were produced; "projection" labels them as model output, not observed results. */
+  findingsKind?: MetricKind;
+  /** What the work does not claim: data caveats, model limits. Empty hides the section. */
+  limitations?: string[];
+  /** The lightweight interactive preview on the case study. "walkthrough" steps through `approach` beside the screenshot. */
+  preview?: "ga4-funnel" | "towerguard-scenarios" | "timori-tiers" | "walkthrough";
+  /** TowerGuard preview: the published scenarios and only the figures published for each. */
+  scenarios?: { name: string; color: string; detail: string; figures: Metric[] }[];
+  /** Reference lines named in the model, e.g. FAA and NATCA staffing targets. */
+  targets?: { label: string; y: number }[];
+  /** Timori preview: the partnership tiers as published. Empty strings hide a field. */
+  tiers?: { name: string; upfront: string; terms: string }[];
   /** Numbers for the scenario cover, all from the model's published results. */
   scenario?: {
     label: string;
@@ -127,6 +147,16 @@ export interface Profile {
   greeting?: string;
   /** Short introduction under the tagline, in her own voice. */
   intro?: string;
+  /** Three focus areas shown under the name, e.g. Marketing Analytics · Business Analytics · Digital Products. */
+  focus?: string[];
+  /** A few core skills as tags in the hero; the full list stays in About. */
+  coreSkills?: string[];
+  /** Katherine's speech bubble beside the portrait; it opens the coffee chat. Emoji allowed (her own words). */
+  hello?: string;
+  /** Footer invitation, e.g. "Good conversations. Better possibilities." */
+  invite?: string;
+  /** Professional interests listed in the footer. */
+  interests?: string[];
   /** Conversational line above the hero buttons, e.g. "What would you like to explore today?" */
   prompt?: string;
   /** Brand line, handwritten in the footer. */
@@ -212,8 +242,11 @@ export interface ChatQuestion {
   id: string;
   /** What the visitor asks. */
   question: string;
-  /** Katherine's answer. Facts only. */
-  reply: string;
+  /** Katherine's answer as short messages, shown one after another: her thinking, a real example,
+   *  her own part, an invitation to the project. Facts only. */
+  reply: string[];
+  /** Offered only as a follow-up, never in the full question list. */
+  deep?: boolean;
   /** Project category the grid filters to. Omit for questions about her rather than her work. */
   category?: string;
   /** Slug of the project that best answers the question; shown beside the reply and marked in the grid. */

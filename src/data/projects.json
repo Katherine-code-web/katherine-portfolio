@@ -46,11 +46,6 @@
       "Converted the result into a compact data file with a Python script and drew the dashboard directly on this site, with a table view under every chart."
     ],
     "impact": [
-      "Only 21.4% of sessions view a product, and 19.7% of those add it to the cart. Once shoppers begin checkout, 43.7% go on to buy (4,848 of 11,106 sessions), so most buyers are lost on product pages, before checkout.",
-      "Weekly conversion rose from 1.00% in early November to a peak of 1.99% in the week of Dec 7, then fell to 0.56% in the week of Jan 4, after the holiday season.",
-      "Among attributed channels, referral traffic converts best at 1.66%, ahead of direct (1.29%), organic search (1.10%) and paid search (0.98%).",
-      "Mobile (1.39%), desktop (1.32%) and tablet (1.30%) convert at almost the same rate, so device type does not explain the drop-off.",
-      "Apparel brings in 47% of item revenue ($171.7K).",
       "Next step: test product-page changes aimed at the view-to-cart step, since it loses the most shoppers."
     ],
     "tools": [
@@ -65,7 +60,34 @@
     "demoUrl": "",
     "embed": false,
     "dashboard": "ga4-funnel",
-    "featured": true
+    "featured": true,
+    "findings": [
+      "Only 21.4% of sessions view a product, and 19.7% of those add it to the cart. Once shoppers begin checkout, 43.7% go on to buy (4,848 of 11,106 sessions), so most buyers are lost on product pages, before checkout.",
+      "Weekly conversion rose from 1.00% in early November to a peak of 1.99% in the week of Dec 7, then fell to 0.56% in the week of Jan 4, after the holiday season.",
+      "Among attributed channels, referral traffic converts best at 1.66%, ahead of direct (1.29%), organic search (1.10%) and paid search (0.98%).",
+      "Mobile (1.39%), desktop (1.32%) and tablet (1.30%) convert at almost the same rate, so device type does not explain the drop-off.",
+      "Apparel brings in 47% of item revenue ($171.7K)."
+    ],
+    "team": false,
+    "mine": [
+      "Wrote the BigQuery SQL that rebuilds sessions from raw GA4 events and flags each funnel step.",
+      "Defined and documented every metric (session, conversion, order, first-touch channel) in the query.",
+      "Built the Python data step and drew the dashboard on this site, with a table under every chart."
+    ],
+    "process": [
+      "Raw GA4 events in BigQuery",
+      "Sessions rebuilt in SQL",
+      "Funnel steps flagged",
+      "Python data step",
+      "Dashboard on this site"
+    ],
+    "limitations": [
+      "Google's public sample is obfuscated, so it shows patterns, not the store's real business numbers.",
+      "The 2020 export has no session-level source, so channels are first-touch: the medium that first brought each user.",
+      "The 92 days run from November to January and include the holiday season.",
+      "Sessions without an attributed channel (\"Unattributed\", 3.12%) are left out of the channel comparison."
+    ],
+    "preview": "ga4-funnel"
   },
   {
     "slug": "towerguard",
@@ -117,8 +139,6 @@
       "Prototyped a live pipeline (OpenSky data, FastAPI, SSE) where Claude phrases advisories but never makes decisions."
     ],
     "impact": [
-      "On the do-nothing path, certified controllers fall from about 11,000 (FY2025) to about 2,412 by FY2036, far below the FAA target of 12,563.",
-      "Under the current plan the model estimates a cumulative cost of delay of $154.8B, and about $69.9B locked in by a one-year delay.",
       "Built-in model monitoring flags drift against a 5% threshold, so stakeholders know when the model needs recalibrating."
     ],
     "tools": [
@@ -151,7 +171,100 @@
         "label": "FAA target",
         "y": 12563
       }
-    }
+    },
+    "achievement": {
+      "title": "1st Runners-Up (Graduate)",
+      "event": "USAII Global AI Hackathon 2026",
+      "note": "Team award"
+    },
+    "team": true,
+    "mine": [
+      "Data integration",
+      "The dashboard"
+    ],
+    "findings": [
+      "On the do-nothing path, certified controllers fall from about 11,000 (FY2025) to about 2,412 by FY2036, far below the FAA target of 12,563.",
+      "Under the current plan the model estimates a cumulative cost of delay of $154.8B, and about $69.9B locked in by a one-year delay."
+    ],
+    "findingsKind": "projection",
+    "process": [
+      "GAO + FAA workforce data",
+      "System-dynamics model",
+      "5 scenarios, P10–P90 bands",
+      "Sensitivity + validation",
+      "Dashboard + policy brief"
+    ],
+    "limitations": [
+      "The burnout-loop coefficients are illustrative (low confidence), so collapse depth and dollar figures are order of magnitude, not point predictions.",
+      "$365.4B is the model's projected cost of doing nothing, not money saved or earned.",
+      "Safety outputs are relative risk, not accident probabilities.",
+      "It is decision support only: it does not set policy or decide what risk is acceptable. People do."
+    ],
+    "preview": "towerguard-scenarios",
+    "scenarios": [
+      {
+        "name": "Baseline (status quo)",
+        "color": "#6b7280",
+        "detail": "",
+        "figures": []
+      },
+      {
+        "name": "Do nothing",
+        "color": "#dc2626",
+        "detail": "",
+        "figures": [
+          {
+            "value": "~11,000 → ~2,412",
+            "label": "certified controllers, FY2025 → FY2036",
+            "kind": "projection"
+          },
+          {
+            "value": "$365.4B",
+            "label": "projected total cost of doing nothing",
+            "kind": "projection"
+          }
+        ]
+      },
+      {
+        "name": "Current plan (FAA CWP)",
+        "color": "#2563eb",
+        "detail": "The FAA Controller Workforce Plan.",
+        "figures": [
+          {
+            "value": "$154.8B",
+            "label": "cumulative cost of delay",
+            "kind": "projection"
+          },
+          {
+            "value": "~$69.9B",
+            "label": "locked in by a one-year delay",
+            "kind": "projection"
+          }
+        ]
+      },
+      {
+        "name": "Accelerated",
+        "color": "#059669",
+        "detail": "",
+        "figures": []
+      },
+      {
+        "name": "Disruption (shutdown shock)",
+        "color": "#d97706",
+        "detail": "",
+        "figures": []
+      }
+    ],
+    "targets": [
+      {
+        "label": "FAA target",
+        "y": 12563
+      },
+      {
+        "label": "NATCA target",
+        "y": 14633
+      }
+    ]
   },
   {
     "slug": "dearuni",
@@ -209,7 +322,21 @@
     "embed": false,
     "cover": "/covers/dearuni.png",
     "featured": true,
-    "look": "product"
+    "look": "product",
+    "team": false,
+    "mine": [
+      "Designed the 0–10 fit score and its weights",
+      "Built the app on College Scorecard data",
+      "Wrote the data page that explains every source and formula"
+    ],
+    "process": [
+      "College Scorecard data",
+      "Student's own sliders",
+      "0–10 fit score",
+      "Top 5 shortlist",
+      "AI advisor chat"
+    ],
+    "preview": "walkthrough"
   },
   {
     "slug": "waymate",
@@ -271,7 +398,21 @@
     "demoUrl": "https://waymate-1btw.vercel.app/journey",
     "embed": false,
     "cover": "/covers/waymate.png",
-    "look": "product"
+    "look": "product",
+    "team": false,
+    "mine": [
+      "Mapped the arrival process into six stages",
+      "Designed and built the journey and its AI helpers",
+      "Shipped it in three languages"
+    ],
+    "process": [
+      "Scattered school + government sites",
+      "Six sequential stages",
+      "Personalized by city + school",
+      "Ask Bo + housing search",
+      "EN / 繁中 / 简中"
+    ],
+    "preview": "walkthrough"
   },
   {
     "slug": "timori-photo",
@@ -328,6 +469,41 @@
     "demoUrl": "https://timoriphoto.lovable.app",
     "embed": false,
     "cover": "/covers/timori.png",
-    "look": "report"
+    "look": "report",
+    "team": false,
+    "mine": [
+      "Sized the market and benchmarked demand",
+      "Designed the three partnership tiers",
+      "Built the one-page pitch"
+    ],
+    "process": [
+      "Market sizing",
+      "Demand benchmarks",
+      "Three partnership tiers",
+      "Venue quick-match",
+      "Expo pitch page"
+    ],
+    "limitations": [
+      "$1.2B and 22% are market estimates from research, not booth sales.",
+      "The page was built for a trade-show pitch; no deal results are reported here."
+    ],
+    "preview": "timori-tiers",
+    "tiers": [
+      {
+        "name": "Own",
+        "upfront": "One-time purchase",
+        "terms": "Venue keeps 90% of revenue"
+      },
+      {
+        "name": "Partner",
+        "upfront": "",
+        "terms": "70/30 split before payback, then 50/50"
+      },
+      {
+        "name": "Host",
+        "upfront": "$0 upfront",
+        "terms": "50/50 revenue split"
+      }
+    ]
   }
 ]

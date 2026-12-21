@@ -10,21 +10,35 @@ import { ProjectCover } from "./ProjectCover";
 import { KindTag } from "./KindTag";
 
 const PLAYED_KEY = "intro-played";
+/** The conversation so far, kept for the session so it is still there after a visit to a case study. */
+const THREAD_KEY = "chat-thread";
 
 // Timings (ms). Nothing waits on them: every button works at once, and asking again finishes the last answer.
 const AVATAR_IN = 350;
 const OPEN_TYPING = 450;
 const REPLY_TYPING = 420;
-const SENTENCE_GAP = 280;
+/** Between her messages: the next one types for a moment, then appears. */
+const MESSAGE_GAP = 620;
 
 const KATHERINE = "rounded-[20px] rounded-tl-md border border-rule bg-white px-[18px] py-3 text-[16px] leading-relaxed text-ink";
 const YOU = "rounded-[20px] rounded-br-md border border-sage-line bg-sage-soft px-[18px] py-2.5 text-[15px] text-ink";
 
 const byId = (id: string) => conversation.questions.find((q) => q.id === id);
 
-/** Splits a reply into sentences without breaking "U.S." or "$365.4B". */
-function sentences(text: string) {
-  return text.split(/(?<=[a-z0-9%)”"'][.!?])\s+(?=[A-Z“"])/);
+function loadThread(): string[] {
+  try {
+    const ids = JSON.parse(sessionStorage.getItem(THREAD_KEY) ?? "[]");
+    return Array.isArray(ids) ? ids.filter((id) => typeof id === "string" && byId(id)) : [];
+  } catch {
+    return [];
+  }
+}
+function saveThread(ids: string[]) {
+  try {
+    sessionStorage.setItem(THREAD_KEY, JSON.stringify(ids));
+  } catch {
+    /* private mode: the chat just starts fresh */
+  }
 }
 
 function Typing() {
@@ -59,7 +73,9 @@ const textLink = "nav-link inline-flex min-h-11 items-center text-sm font-medium
 
 /** A small project card in the spotlight: preview, title, its key insight and number. */
 function MiniProject({ p, lead, i }: { p: Project; lead?: boolean; i: number }) {
-  const m = p.metrics.find((x) => x.value && x.label);
+  const first = p.metrics.find((x) => x.value && x.label);
+  // Never show the same number twice: skip the metric when the insight already states it.
+  const m = lead && first && p.insight?.includes(first.value) ? undefined : first;
   return (
     <Link
       to={`/projects/${p.slug}`}
@@ -196,17 +212,19 @@ interface Exchange {
 export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null) => void }) {
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
-  const [opened, setOpened] = useState(() => !shouldPlay(params, hash));
+  // A conversation from earlier in this session comes back as it was, without replaying.
+  const [restored] = useState(() => loadThread().map((id, i) => ({ id, n: i + 1 })));
+  const [opened, setOpened] = useState(() => restored.length > 0 || !shouldPlay(params, hash));
   const [typing, setTyping] = useState(false);
-  const [thread, setThread] = useState<Exchange[]>([]);
+  const [thread, setThread] = useState<Exchange[]>(restored);
   // How many sentences of the latest answer are showing; Infinity once it's complete.
   const [shown, setShown] = useState(Infinity);
   const [showAll, setShowAll] = useState(false);
   const [nod, setNod] = useState(0);
   // The work shown beside the conversation; it follows the answer once Katherine starts replying.
-  const [spot, setSpot] = useState<Exchange | null>(null);
+  const [spot, setSpot] = useState<Exchange | null>(restored[restored.length - 1] ?? null);
   const timers = useRef<number[]>([]);
-  const counter = useRef(0);
+  const counter = useRef(restored.length);
   const scroller = useRef<HTMLDivElement>(null);
   const firstOption = useRef<HTMLDivElement>(null);
 
@@ -219,6 +237,8 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
   };
 
   useEffect(() => {
+    const last = restored.length ? byId(restored[restored.length - 1].id) : undefined;
+    if (last?.project) onRecommend(last.project);
     if (!opened) {
       later(() => setTyping(true), AVATAR_IN);
       later(() => {
@@ -229,6 +249,8 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
     return clearTimers;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => saveThread(thread.map((x) => x.id)), [thread]);
 
   useEffect(() => {
     if (!opened) return;
@@ -244,6 +266,10 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
   useEffect(() => {
     const el = scroller.current;
     if (!el || thread.length === 0) return;
+    if (thread === restored) {
+      el.scrollTop = el.scrollHeight;
+      return;
+    }
     const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
     if (el.scrollHeight > el.clientHeight) {
       el.scrollTo({ top: el.scrollHeight, behavior });
@@ -271,7 +297,7 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
       setNod((x) => x + 1);
       setCategory(q.category ?? null);
       onRecommend(q.project ?? null);
-      const parts = sentences(q.reply).length;
+      const parts = q.reply.length;
       if (prefersReducedMotion()) {
         setTyping(false);
         setShown(Infinity);
@@ -285,8 +311,8 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
         setShown(1);
         setSpot({ id: q.id, n });
       }, REPLY_TYPING);
-      for (let s = 2; s <= parts; s++) later(() => setShown(s), REPLY_TYPING + (s - 1) * SENTENCE_GAP);
-      later(() => setShown(Infinity), REPLY_TYPING + parts * SENTENCE_GAP);
+      for (let s = 2; s <= parts; s++) later(() => setShown(s), REPLY_TYPING + (s - 1) * MESSAGE_GAP);
+      later(() => setShown(Infinity), REPLY_TYPING + (parts - 1) * MESSAGE_GAP + 1);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [params, onRecommend],
@@ -322,11 +348,11 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
   const latest = thread.length ? byId(thread[thread.length - 1].id)! : null;
   const latestN = thread.length ? thread[thread.length - 1].n : 0;
   const asked = new Set(thread.map((x) => x.id));
-  const unasked = conversation.questions.filter((q) => !asked.has(q.id));
+  const unasked = conversation.questions.filter((q) => !q.deep && !asked.has(q.id));
   // What to offer next: the latest answer's follow-ups (not yet asked), or the starters before anything is asked.
   const nextIds = latest ? (latest.followUps ?? []).filter((id) => !asked.has(id)) : conversation.starters;
   const next = (nextIds.map(byId).filter(Boolean) as ChatQuestion[]).slice(0, 3);
-  const rest = conversation.questions.filter((q) => !next.includes(q) && (!latest || !asked.has(q.id)));
+  const rest = conversation.questions.filter((q) => !q.deep && !next.includes(q) && (!latest || !asked.has(q.id)));
   const avatarMotion = nod ? (nod % 2 ? "nod-a" : "nod-b") : !opened ? "avatar-float" : "";
   const first = profile.name.split(" ")[0];
   const answering = shown !== Infinity || typing;
@@ -386,22 +412,18 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
                 {thread.map((x, i) => {
                   const q = byId(x.id)!;
                   const isLatest = i === thread.length - 1;
-                  const parts = sentences(q.reply);
+                  const parts = q.reply;
                   const count = isLatest ? Math.min(shown, parts.length) : parts.length;
+                  const old = !isLatest || thread === restored;
                   return (
-                    <div key={x.n} className="flex flex-col gap-3">
-                      <p className={`msg-in max-w-[24rem] self-end ${YOU}`}>{q.question}</p>
-                      {isLatest && typing && <Typing />}
-                      {count > 0 && (
-                        <p className={`max-w-[32rem] ${KATHERINE} ${isLatest ? "msg-in" : ""}`}>
-                          {parts.slice(0, count).map((s, j) => (
-                            <span key={j} className={isLatest ? "fade" : ""} style={isLatest ? { animationDuration: "380ms" } : undefined}>
-                              {j > 0 && " "}
-                              {s}
-                            </span>
-                          ))}
+                    <div key={x.n} className="flex flex-col gap-2">
+                      <p className={`${old ? "" : "msg-in"} mb-1 max-w-[24rem] self-end ${YOU}`}>{q.question}</p>
+                      {parts.slice(0, count).map((m, j) => (
+                        <p key={j} className={`${old ? "" : "msg-in"} w-fit max-w-[30rem] ${KATHERINE} ${j > 0 ? "rounded-tl-[20px]" : ""}`}>
+                          {m}
                         </p>
-                      )}
+                      ))}
+                      {isLatest && (typing || (count > 0 && count < parts.length)) && <Typing />}
                     </div>
                   );
                 })}

@@ -2,16 +2,37 @@
   "name": "Katherine (Yun-Ting) Su",
   "title": "Marketing Analyst",
   "tagline": "Connecting marketing, data, and technology to solve meaningful business problems.",
-  "intro": "MS Business Analytics at Boston University Questrom (Dec 2026). I turn customer and market data into decisions, and build the tools to act on them.",
+  "intro": "MS Business Analytics · Boston University Questrom · Dec 2026",
+  "focus": [
+    "Marketing Analytics",
+    "Business Analytics",
+    "Digital Products"
+  ],
+  "coreSkills": [
+    "SQL",
+    "Python",
+    "BigQuery",
+    "Google Analytics",
+    "Tableau",
+    "Looker Studio",
+    "A/B testing",
+    "Market research"
+  ],
   "prompt": "What would you like to explore today?",
   "greeting": "A curious mind. A creative strategist.",
   "motto": "Curiosity meets strategy.",
+  "invite": "Good conversations. Better possibilities.",
+  "interests": [
+    "Marketing analytics",
+    "Customer and market insight",
+    "Business analytics",
+    "Data-driven digital products"
+  ],
   "location": "Boston, MA",
   "email": "kt0704@bu.edu",
   "avatar": "/avatar.jpg",
-  "notes": [
-    "Hi, I'm Katherine!"
-  ],
+  "notes": [],
+  "hello": "Hi, I'm Katherine! 👋 Got a minute for a coffee chat?",
   "highlights": [
     {
       "value": "360,129",

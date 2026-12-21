@@ -1,8 +1,8 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import type { HighlightStat } from "../types";
-import { askInChat } from "../lib/chat";
 import { conversation, profile } from "../lib/data";
-import { scrollToSection, useCountUp, useInView } from "../lib/motion";
+import { prefersReducedMotion, scrollToSection, useCountUp, useInView } from "../lib/motion";
 import { Avatar } from "./Avatar";
 import { KindTag } from "./KindTag";
 
@@ -52,60 +52,48 @@ function Stat({ stat, start }: { stat: HighlightStat; start: boolean }) {
 }
 
 /**
- * The hero's entry into the coffee chat: her face, the invitation, and two or three questions.
- * A question jumps to the chat with that question already asked; the main button just opens the chat.
+ * Katherine's speech bubble beside the portrait: a moment of typing, then her hello.
+ * It is a button: it opens the coffee chat, so the photo and the conversation are one thing.
  */
-function ChatInvite() {
-  const starters = conversation.starters
-    .map((id) => conversation.questions.find((q) => q.id === id))
-    .filter((q): q is NonNullable<typeof q> => !!q)
-    .slice(0, 3);
-
-  function ask(id: string) {
-    scrollToSection("chat");
-    askInChat(id);
-  }
-
+function HelloBubble({ text }: { text: string }) {
+  const [typed, setTyped] = useState(() => prefersReducedMotion());
+  useEffect(() => {
+    if (typed) return;
+    const t = window.setTimeout(() => setTyped(true), 1500);
+    return () => window.clearTimeout(t);
+  }, [typed]);
   return (
-    <div className="mt-8 max-w-xl rounded-[22px] border border-sage-line bg-white/80 p-4 sm:p-5">
-      <div className="flex items-center gap-3">
-        <span className="relative w-10 shrink-0">
-          <Avatar shape="circle" />
-          <span aria-hidden className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-white bg-sage" />
+    <button
+      type="button"
+      onClick={() => scrollToSection("chat")}
+      aria-label={`${text} Open the coffee chat`}
+      className="note-in group absolute -top-5 -left-4 z-10 max-w-[15.5rem] rounded-[20px] rounded-bl-md border border-rule bg-white px-4 py-2.5 text-left text-[14px] leading-snug text-ink shadow-[0_14px_30px_-20px_rgba(48,43,39,0.5)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-sage-deep sm:-top-7 sm:-left-14 md:-left-20 md:text-[15px]"
+      style={{ animationDelay: "900ms" }}
+    >
+      {typed ? (
+        <span className="fade block">
+          {text}
+          <span className="mt-1 block text-[12px] font-medium text-accent">
+            Start the chat <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+          </span>
         </span>
-        <p className="min-w-0 flex-1 leading-snug">
-          <span className="block font-serif text-lg text-ink">{conversation.welcome}</span>
-          <span className="block text-[13px] text-ink-faint">{profile.prompt}</span>
-        </p>
-        <a
-          href="#chat"
-          className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium text-paper transition-colors duration-200 hover:bg-accent-deep"
-        >
-          Start <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-        </a>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Ask Katherine">
-        {starters.map((q, i) => (
-          <button
-            key={q.id}
-            type="button"
-            onClick={() => ask(q.id)}
-            style={{ animationDelay: `${900 + i * 90}ms` }}
-            className="msg-in min-h-10 rounded-full border border-rule bg-paper px-3.5 text-left text-[13px] leading-snug text-ink transition-colors duration-200 hover:border-sage-deep hover:bg-sage-soft"
-          >
-            {q.question}
-          </button>
-        ))}
-      </div>
-    </div>
+      ) : (
+        <span className="block py-1.5 leading-none" aria-hidden>
+          <span className="typing-dot" />
+          <span className="typing-dot" />
+          <span className="typing-dot" />
+        </span>
+      )}
+    </button>
   );
 }
 
 /**
  * First screen: "Here is Katherine, and here is what she does."
- * Left: her name and title, the heading with a pen loop drawn once on its last word, the tagline,
- * a one-line intro, the coffee-chat invitation, and direct links (work, résumé, LinkedIn).
- * Right (first on phones): her portrait at 4:5 on a soft sage shape, fading and settling in once.
+ * Left: her name and title, the heading with a pen loop drawn once on its last word, then (staggered in)
+ * the tagline, three focus areas, core skills, her degree, and two clear actions: work and résumé.
+ * Right (first on phones): her portrait at 4:5 on a soft sage shape, fading and settling in once,
+ * with her speech bubble: it types for a moment, says hello, and opens the coffee chat.
  * Below: headline numbers that count up once, each tagged with what kind of number it is.
  */
 export function Hero({ heroRef }: { heroRef: React.RefObject<HTMLElement | null> }) {
@@ -116,6 +104,8 @@ export function Hero({ heroRef }: { heroRef: React.RefObject<HTMLElement | null>
   const cut = last.lastIndexOf(" ");
   const notes = (profile.notes ?? []).filter(Boolean).slice(0, 2);
   const stats = (profile.highlights ?? []).filter((s) => s.value && s.label);
+  const focus = (profile.focus ?? []).filter(Boolean);
+  const skills = (profile.coreSkills ?? []).filter(Boolean);
 
   return (
     <section id="top" ref={heroRef} className="scroll-mt-6 overflow-x-clip">
@@ -153,23 +143,61 @@ export function Hero({ heroRef }: { heroRef: React.RefObject<HTMLElement | null>
               );
             })}
           </h1>
-          {profile.tagline && <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">{profile.tagline}</p>}
-          {profile.intro && <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft">{profile.intro}</p>}
+          {profile.tagline && (
+            <p className="note-in mt-7 max-w-xl text-lg leading-relaxed text-ink sm:text-xl" style={{ animationDelay: "380ms" }}>
+              {profile.tagline}
+            </p>
+          )}
+          {focus.length > 0 && (
+            <p className="note-in mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-[1.15rem] text-ink sm:text-xl" style={{ animationDelay: "480ms" }}>
+              {focus.map((f, i) => (
+                <span key={f} className="inline-flex items-center gap-3">
+                  {i > 0 && <span aria-hidden className="size-1.5 rounded-full bg-sage-deep" />}
+                  {f}
+                </span>
+              ))}
+            </p>
+          )}
+          {skills.length > 0 && (
+            <ul className="note-in mt-4 flex max-w-xl flex-wrap gap-1.5" style={{ animationDelay: "580ms" }} aria-label="Core skills">
+              {skills.map((k) => (
+                <li key={k} className="rounded-full border border-sage-line bg-white/70 px-3 py-1 text-[13px] text-ink-soft">
+                  {k}
+                </li>
+              ))}
+            </ul>
+          )}
+          {profile.intro && (
+            <p className="note-in mt-4 text-[13px] tracking-wide text-ink-faint" style={{ animationDelay: "640ms" }}>
+              {profile.intro}
+            </p>
+          )}
 
-          <ChatInvite />
-
-          <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <a href="#projects" className={`${link} inline-flex min-h-11 items-center font-medium`}>
-              See the work ↓
+          <div className="note-in mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: "720ms" }}>
+            <a
+              href="#projects"
+              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-paper transition-colors duration-200 hover:bg-accent-deep"
+            >
+              Explore my work <span className="inline-block transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
             </a>
             {profile.links.resume && (
-              <a href={profile.links.resume} target="_blank" rel="noreferrer" className={`${link} inline-flex min-h-11 items-center`}>
-                Résumé (PDF)
+              <a
+                href={profile.links.resume}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-ink/70 px-6 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-accent-deep hover:bg-white"
+              >
+                View résumé <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">↗</span>
               </a>
             )}
+          </div>
+          <p className="note-in mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm" style={{ animationDelay: "800ms" }}>
+            <a href="#chat" className={`${link} inline-flex min-h-11 items-center font-medium`}>
+              {conversation.welcome} →
+            </a>
             {profile.links.linkedin && (
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className={`${link} inline-flex min-h-11 items-center`}>
-                LinkedIn
+                LinkedIn ↗
               </a>
             )}
           </p>
@@ -190,6 +218,7 @@ export function Hero({ heroRef }: { heroRef: React.RefObject<HTMLElement | null>
               Based in {profile.location.split(",")[0]}
             </figcaption>
           )}
+          {profile.hello && <HelloBubble text={profile.hello} />}
           {notes[0] && (
             <p
               className="note-in absolute -top-7 -left-6 flex rotate-[-5deg] items-start gap-1 font-hand text-hand whitespace-nowrap text-accent sm:-top-8 sm:-left-16 md:-left-20"
