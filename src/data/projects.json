@@ -338,14 +338,15 @@
       "methods": [
         "Python",
         "SQL",
-        "Lovable"
+        "Lovable",
+        "OpenSky API"
       ],
       "challenges": [
         "Integrating real-time data into the project."
       ],
       "decisions": [
         {
-          "what": "Pulled real-time flight data from an aviation API",
+          "what": "Pulled real-time flight data from the OpenSky API",
           "why": "It solved the real-time data integration problem."
         }
       ]
