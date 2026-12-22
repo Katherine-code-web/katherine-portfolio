@@ -28,7 +28,7 @@ function useActive(ids: string[]) {
 export function CaseToc({ sections }: { sections: CaseSection[] }) {
   const active = useActive(sections.map((s) => s.id));
   return (
-    <nav aria-label="On this page" className="sticky top-8 hidden lg:block">
+    <nav aria-label="On this page" className="sticky top-8 hidden max-h-[calc(100vh-4rem)] overflow-y-auto lg:block">
       <p className="text-eyebrow uppercase tracking-[0.16em] text-ink-faint">On this page</p>
       <ol className="mt-3 border-l border-rule">
         {sections.map((s) => {

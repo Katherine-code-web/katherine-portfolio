@@ -23,7 +23,7 @@ interface Props {
   size: CardSize;
   /** Span both columns on tablets (the first card, when the count is odd). */
   wide?: boolean;
-  /** The project Katherine picked to answer the visitor's question in the coffee chat. */
+  /** The project Katherine picked to answer the visitor's question in Get to Know Me. */
   recommended?: boolean;
 }
 

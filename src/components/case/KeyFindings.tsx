@@ -27,7 +27,7 @@ export function KeyFindings({ items, kind }: { items: string[]; kind?: MetricKin
         {items.map((f, i) => (
           <li key={i} className={`border-t border-ink pt-4 ${i === 0 && items.length % 2 === 1 ? "md:col-span-2" : ""}`}>
             <span className="font-serif text-sm text-sage-deep tabular-nums">Finding {String(i + 1).padStart(2, "0")}</span>
-            <p className={`mt-2 leading-relaxed text-ink-soft ${i === 0 ? "font-serif text-[1.35rem] leading-snug text-ink sm:text-2xl" : "text-[17px]"}`}>{emphasize(f)}</p>
+            <p className={`mt-2 max-w-[60ch] leading-relaxed text-ink-soft ${i === 0 ? "font-serif text-[1.25rem] leading-snug text-ink sm:text-[1.4rem]" : "text-[16px]"}`}>{emphasize(f)}</p>
           </li>
         ))}
       </ol>

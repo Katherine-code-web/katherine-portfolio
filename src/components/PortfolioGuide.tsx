@@ -5,11 +5,11 @@ import { Avatar } from "./Avatar";
 
 const DISMISS_KEY = "guide-dismissed";
 // Sections with their own calls to action: the guide stays out of the way while any of them is on screen.
-const QUIET = ["top", "chat", "contact"];
+const QUIET = ["top", "intro", "contact"];
 
 /**
  * A small guide in the bottom-right corner: Katherine's face, closed until the visitor clicks it.
- * Opens a compact popover (continue the chat, projects, résumé, connect). Closes on outside click or Escape,
+ * Opens a compact popover (background, projects, résumé, connect). Closes on outside click or Escape,
  * returning focus to the button. It never opens by itself, and it hides while the hero, the chat or the
  * contact footer is on screen, so it can't cover their buttons. "Hide guide" removes it for the session.
  */
@@ -91,8 +91,8 @@ export function PortfolioGuide() {
         <div id="portfolio-guide" className="pop-in w-[min(16rem,calc(100vw-1.5rem))] rounded-2xl border border-rule bg-white p-2 shadow-[0_12px_32px_-14px_rgba(48,43,39,0.35)]">
           <p className="px-3 pt-1.5 pb-1 font-hand text-xl text-accent">Where to next?</p>
           <div role="menu" aria-label="Portfolio guide">
-            <button type="button" role="menuitem" className={item} onClick={() => go("chat")}>
-              Continue our coffee chat {arrow}
+            <button type="button" role="menuitem" className={item} onClick={() => go("intro")}>
+              Explore my background {arrow}
             </button>
             <button type="button" role="menuitem" className={item} onClick={() => go("projects")}>
               Explore my projects {arrow}

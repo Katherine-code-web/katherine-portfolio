@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router";
 import { CareerTimeline } from "../components/CareerTimeline";
-import { CoffeeChat } from "../components/CoffeeChat";
+import { AtAGlance } from "../components/AtAGlance";
+import { GetToKnowMe } from "../components/GetToKnowMe";
 import { FunnelTeaser } from "../components/FunnelTeaser";
 import { Hero } from "../components/Hero";
 import { Container } from "../components/Layout";
@@ -70,7 +71,9 @@ export default function Home() {
     <>
       <Hero heroRef={hero} />
 
-      <CoffeeChat onRecommend={setRecommended} />
+      <AtAGlance />
+
+      <GetToKnowMe onRecommend={setRecommended} />
 
       <Section id="projects" kicker="Selected work" title="Projects">
         <ProjectGrid projects={projects} categories={allCategories} tags={allTags} recommended={recommended} />

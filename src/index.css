@@ -200,7 +200,7 @@ html {
 /* Organic shape behind the portrait. Static: it frames, it doesn't move. */
 .blob { border-radius: 58% 42% 47% 53% / 46% 55% 45% 54%; }
 
-/* Question list in the coffee chat */
+/* Question list in Get to Know Me */
 .ask { transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease; }
 .ask:hover { transform: translateX(3px); }
 .ask .ask-arrow { transition: transform 200ms ease, opacity 200ms ease; opacity: 0.5; }

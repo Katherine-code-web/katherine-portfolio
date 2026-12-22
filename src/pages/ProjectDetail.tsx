@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { AchievementCard } from "../components/case/AchievementCard";
+import { BusinessRecommendations } from "../components/case/BusinessRecommendations";
 import { CaseNavMobile, CaseToc, type CaseSection } from "../components/case/CaseNav";
 import { InteractivePreview, previewHint } from "../components/case/InteractivePreview";
 import { KeyFindings } from "../components/case/KeyFindings";
@@ -24,7 +25,7 @@ function Chapter({ id, kicker, title, children }: { id: string; kicker?: string;
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="mt-20 scroll-mt-16 first:mt-0 lg:scroll-mt-8">
       {kicker && <p className="text-eyebrow uppercase tracking-[0.18em] text-sage-deep">{kicker}</p>}
-      <h2 id={`${id}-h`} className="mt-2 font-serif text-section leading-tight text-ink">
+      <h2 id={`${id}-h`} className="mt-2 font-serif text-[1.7rem] leading-tight text-ink sm:text-[2.1rem]">
         {title}
       </h2>
       <div className="mt-6">{children}</div>
@@ -64,6 +65,7 @@ export default function ProjectDetail() {
   // A header picture only where the preview doesn't already show the product.
   const headerImage = !project.dashboard && !!project.cover && (!project.preview || project.preview === "timori-tiers");
   const showEmbed = project.embed && !!project.demoUrl;
+  const hasImplications = Object.values(project.implications ?? {}).some((v) => (v ?? []).some(Boolean));
 
   const linkItems = [
     project.demoUrl && { href: project.demoUrl, label: "Live demo" },
@@ -75,8 +77,9 @@ export default function ProjectDetail() {
     project.problem && { id: "challenge", title: "What was the problem?" },
     project.role && { id: "role", title: "What did I do?" },
     approach.length > 0 && { id: "method", title: project.team ? "How did we approach it?" : "How did I approach it?" },
-    hasPreview && { id: "preview", title: "Try it" },
+    hasPreview && { id: "preview", title: project.previewTitle || "Explore it" },
     findings.length > 0 && { id: "findings", title: project.findingsKind === "projection" ? "What did the model find?" : "What did I find?" },
+    hasImplications && { id: "recommendations", title: "What would I recommend?" },
     (impact.length > 0 || limitations.length > 0) && { id: "results", title: "What was the outcome?" },
     takeaways.length > 0 && { id: "takeaways", title: "What I’d take forward" },
     (tools.length > 0 || linkItems.length > 0) && { id: "tools", title: "Tools & links" },
@@ -115,7 +118,7 @@ export default function ProjectDetail() {
             <div className="mt-14 lg:mt-20">
               {project.problem && (
                 <Chapter id="challenge" kicker="The challenge" title={title("challenge")}>
-                  <p className="max-w-3xl font-serif text-[1.45rem] leading-[1.45] text-ink sm:text-[1.7rem]">{project.problem}</p>
+                  <p className="max-w-[34ch] font-serif text-[1.35rem] leading-[1.45] text-ink sm:max-w-[40ch] sm:text-[1.55rem]">{project.problem}</p>
                 </Chapter>
               )}
 
@@ -132,7 +135,7 @@ export default function ProjectDetail() {
                       <ProcessDiagram steps={process} />
                     </div>
                   )}
-                  <div className="max-w-3xl">
+                  <div className="max-w-[68ch]">
                     <MethodologyTimeline steps={approach} />
                   </div>
                 </Chapter>
@@ -148,6 +151,12 @@ export default function ProjectDetail() {
               {findings.length > 0 && (
                 <Chapter id="findings" kicker="Key findings" title={title("findings")}>
                   <KeyFindings items={findings} kind={project.findingsKind} />
+                </Chapter>
+              )}
+
+              {hasImplications && (
+                <Chapter id="recommendations" kicker="Business recommendations" title={title("recommendations")}>
+                  <BusinessRecommendations implications={project.implications!} />
                 </Chapter>
               )}
 

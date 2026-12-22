@@ -20,22 +20,22 @@
     "metrics": [
       {
         "value": "19.7%",
-        "label": "of product viewers add to cart, the biggest drop in the funnel",
+        "label": "of product viewers add to cart: the biggest drop in the funnel",
         "kind": "finding"
       },
       {
         "value": "1.35%",
-        "label": "of 360K sessions end in a purchase",
+        "label": "of all 360,129 sessions end in a purchase",
         "kind": "finding"
       },
       {
         "value": "1.99%",
-        "label": "peak weekly conversion (week of Dec 7)",
+        "label": "best weekly conversion rate (week of Dec 7, 2020)",
         "kind": "finding"
       },
       {
         "value": "$362K",
-        "label": "revenue analyzed over 92 days",
+        "label": "purchase revenue in the 92 days analyzed",
         "kind": "scope"
       }
     ],
@@ -87,7 +87,59 @@
       "The 92 days run from November to January and include the holiday season.",
       "Sessions without an attributed channel (\"Unattributed\", 3.12%) are left out of the channel comparison."
     ],
-    "preview": "ga4-funnel"
+    "preview": "ga4-funnel",
+    "previewTitle": "Explore the funnel",
+    "myWork": {
+      "deliverables": [
+        "One BigQuery SQL query (funnel.sql) with every definition written at the top",
+        "A Python script that turns the query result into the dashboard's data file",
+        "The dashboard on this site, with a table under every chart"
+      ],
+      "methods": [
+        "BigQuery SQL",
+        "Session-level funnel analysis",
+        "First-touch channel attribution",
+        "Python",
+        "React"
+      ],
+      "challenges": [
+        "Google's 2020 GA4 export has no session-level traffic source, and transaction ids are missing in parts of the sample."
+      ],
+      "decisions": [
+        {
+          "what": "Grouped channels by each user's first-touch medium",
+          "why": "The 2020 export has no session-level source, so first touch is the closest attribution the data supports."
+        },
+        {
+          "what": "Showed revenue per purchasing session instead of average order value",
+          "why": "Transaction ids are missing in parts of the sample, so order counts are undercounted."
+        },
+        {
+          "what": "Put a table view under every chart",
+          "why": "So no number depends on hovering."
+        }
+      ],
+      "supports": "Gives a marketing team one place to see where shoppers drop out, before it decides where to spend budget."
+    },
+    "implications": {
+      "matters": [
+        "Most buyers are lost on product pages, not at checkout, so checkout work would target the smaller leak."
+      ],
+      "actions": [
+        "Test product-page changes aimed at the view-to-cart step.",
+        "Review referral partners, the best-converting attributed channel, before adding paid-search spend."
+      ],
+      "tradeoffs": [
+        "The data is an obfuscated holiday-season sample: confirm the pattern on current data before acting.",
+        "Channels are first-touch, so they undercount what later visits contribute.",
+        "Device-specific redesigns are a lower priority: mobile, desktop and tablet convert at almost the same rate."
+      ],
+      "measure": [
+        "View-to-cart rate by product page and category, before and after a test.",
+        "Conversion by channel with session-level attribution, once the data has it.",
+        "Whether January's drop is seasonal, with a full year of data."
+      ]
+    }
   },
   {
     "slug": "towerguard",
@@ -111,12 +163,12 @@
     "metrics": [
       {
         "value": "$365.4B",
-        "label": "projected total cost of doing nothing",
+        "label": "projected total cost under the modeled do-nothing scenario",
         "kind": "projection"
       },
       {
         "value": "5",
-        "label": "policy scenarios modeled",
+        "label": "policy scenarios compared, FY2025–FY2036",
         "kind": "scope"
       },
       {
@@ -126,7 +178,7 @@
       },
       {
         "value": "304",
-        "label": "automated tests",
+        "label": "automated tests in the team's codebase",
         "kind": "scope"
       }
     ],
@@ -143,6 +195,7 @@
     ],
     "tools": [
       "Python",
+      "SQL",
       "System dynamics",
       "FastAPI",
       "React",
@@ -264,7 +317,39 @@
         "label": "NATCA target",
         "y": 14633
       }
-    ]
+    ],
+    "previewTitle": "Explore the scenario model",
+    "implications": {
+      "matters": [
+        "In the model, delay itself has a cost: under the current plan, about $69.9B is locked in by a one-year delay."
+      ],
+      "actions": [
+        "Compare scenarios on timing, not only on budget size, when planning hiring and training.",
+        "Quote the dollar figures as order of magnitude, with their P10–P90 bands."
+      ],
+      "tradeoffs": [
+        "Low-confidence burnout coefficients drive how deep the collapse goes: check the sensitivity analysis before relying on a number."
+      ],
+      "measure": [
+        "Model drift against the 5% threshold as new workforce data arrives."
+      ]
+    },
+    "myWork": {
+      "methods": [
+        "Python",
+        "SQL",
+        "Lovable"
+      ],
+      "challenges": [
+        "Integrating real-time data into the project."
+      ],
+      "decisions": [
+        {
+          "what": "Pulled real-time flight data from an aviation API",
+          "why": "It solved the real-time data integration problem."
+        }
+      ]
+    }
   },
   {
     "slug": "dearuni",
@@ -288,12 +373,12 @@
     "metrics": [
       {
         "value": "Top 5",
-        "label": "best-fit schools per student",
+        "label": "best-fit universities recommended to each student, ranked by a 0–10 fit score",
         "kind": "product"
       },
       {
         "value": "4",
-        "label": "weighted scoring factors",
+        "label": "scoring factors (cost and value, earnings, prestige, admit fit), weighted by the student",
         "kind": "product"
       }
     ],
@@ -336,7 +421,32 @@
       "Top 5 shortlist",
       "AI advisor chat"
     ],
-    "preview": "walkthrough"
+    "preview": "walkthrough",
+    "previewTitle": "Walk through the product",
+    "myWork": {
+      "deliverables": [
+        "The DearUni web app",
+        "The 0–10 “Vibe Check Score” and its weights",
+        "A data page explaining every source and formula"
+      ],
+      "methods": [
+        "College Scorecard API",
+        "Weighted scoring",
+        "LLM chat",
+        "React",
+        "Lovable"
+      ],
+      "challenges": [
+        "Rankings show prestige, not fit, and international students have even less guidance."
+      ],
+      "decisions": [
+        {
+          "what": "A transparent score with student-set weights instead of a ranking",
+          "why": "So a student can understand and defend the shortlist: “It's not a ranking; it's how well this school fits you.”"
+        }
+      ],
+      "supports": "Turns a large public dataset into a shortlist a student can act on."
+    }
   },
   {
     "slug": "waymate",
@@ -412,7 +522,36 @@
       "Ask Bo + housing search",
       "EN / 繁中 / 简中"
     ],
-    "preview": "walkthrough"
+    "preview": "walkthrough",
+    "previewTitle": "Walk through the product",
+    "myWork": {
+      "deliverables": [
+        "The six-stage journey with progress tracking",
+        "“Ask Bo” and a housing search by budget, commute and place type",
+        "Neighborhood guides, email sign-in, three languages"
+      ],
+      "methods": [
+        "Journey mapping",
+        "React",
+        "Vercel",
+        "LLM chat",
+        "i18n"
+      ],
+      "challenges": [
+        "Arrival steps are scattered across dozens of school and government sites."
+      ],
+      "decisions": [
+        {
+          "what": "Personalized every step by city and school",
+          "why": "So students only see links that apply to them."
+        },
+        {
+          "what": "Built it as a sequence of stages",
+          "why": "So each stage can later be measured for completion and drop-off."
+        }
+      ],
+      "supports": "Brings a multi-month, multi-site process into one guided flow."
+    }
   },
   {
     "slug": "timori-photo",
@@ -433,17 +572,17 @@
     "metrics": [
       {
         "value": "$1.2B",
-        "label": "US photo booth market sized (+12%/yr)",
+        "label": "US photo booth market size, growing about 12% a year",
         "kind": "estimate"
       },
       {
         "value": "3",
-        "label": "partnership models priced",
+        "label": "partnership models designed and priced",
         "kind": "scope"
       },
       {
         "value": "22%",
-        "label": "YoY growth, Korean-style booths in N. America",
+        "label": "year-over-year growth of Korean-style booths in North America",
         "kind": "estimate"
       }
     ],
@@ -504,6 +643,50 @@
         "upfront": "$0 upfront",
         "terms": "50/50 revenue split"
       }
-    ]
+    ],
+    "previewTitle": "Compare the partnership deals",
+    "myWork": {
+      "deliverables": [
+        "Market sizing and demand benchmarks",
+        "Three partnership tiers: Own, Partner, Host",
+        "The one-page B2B pitch, with a comparison and a venue quick-match"
+      ],
+      "methods": [
+        "Market sizing",
+        "Pricing strategy",
+        "Competitive analysis",
+        "React",
+        "Lovable"
+      ],
+      "challenges": [
+        "A new self-service booth needed a clear B2B pitch and deal structure that venue operators could evaluate at a trade show."
+      ],
+      "decisions": [
+        {
+          "what": "Three tiers with different risk profiles",
+          "why": "So venues of different sizes can say yes."
+        },
+        {
+          "what": "A time-limited show offer",
+          "why": "To drive commitment from expo visitors."
+        }
+      ],
+      "supports": "Gave the sales team one page to qualify leads and compare deal terms."
+    },
+    "implications": {
+      "matters": [
+        "Venues differ in how much upfront risk they can take, so a single deal would lose some of them."
+      ],
+      "actions": [
+        "Lead with Host ($0 upfront) for venues that won't commit capital; offer Own to venues that want to keep 90% of revenue."
+      ],
+      "tradeoffs": [
+        "Host shares revenue 50/50 for good; Own asks the venue to buy the booth."
+      ],
+      "measure": [
+        "Leads and sign-ups per tier at the show.",
+        "Revenue per booth at the first partner venues."
+      ]
+    }
   }
 ]

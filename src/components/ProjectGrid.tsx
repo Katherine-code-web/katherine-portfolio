@@ -8,7 +8,7 @@ interface Props {
   categories: string[];
   /** Every tag, so old ?tag= links still filter. */
   tags: string[];
-  /** Slug the coffee chat recommended: shown first and marked. */
+  /** Slug Get to Know Me recommended: shown first and marked. */
   recommended?: string | null;
 }
 
@@ -24,7 +24,7 @@ function sizes(n: number): CardSize[] {
 /**
  * Project workspace: category filter and the card grid.
  * The filter lives in ?category= so it's shareable; ?tag= from older links still works.
- * The coffee chat sets the filter too, and its recommended project leads the grid.
+ * Get to Know Me sets the filter too, and its recommended project leads the grid.
  */
 export function ProjectGrid({ projects, categories, tags, recommended }: Props) {
   const [params, setParams] = useSearchParams();

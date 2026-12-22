@@ -35,7 +35,7 @@ function RelatedCard({ p, i }: { p: Project; i: number }) {
 }
 
 /**
- * The end of a case study: back to the work (with the visitor's filter), back to the coffee chat
+ * The end of a case study: back to the work (with the visitor's filter), back to Get to Know Me
  * (still where they left it), previous / next, and related projects with their covers.
  */
 export function RelatedProjects({ project }: { project: Project }) {
@@ -51,8 +51,8 @@ export function RelatedProjects({ project }: { project: Project }) {
         <Link to={homeHref("projects")} className={link}>
           ← Back to all projects
         </Link>
-        <Link to={homeHref("chat")} className={link}>
-          {inChat ? "↩ Return to our coffee chat" : "Start a coffee chat"}
+        <Link to={homeHref("intro")} className={link}>
+          {inChat ? "↩ Back to Get to Know Me" : "Get to know me"}
         </Link>
       </div>
 

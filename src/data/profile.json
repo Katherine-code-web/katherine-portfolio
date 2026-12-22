@@ -1,8 +1,8 @@
 {
   "name": "Katherine (Yun-Ting) Su",
-  "title": "Marketing Analyst",
-  "tagline": "Connecting marketing, data, and technology to solve meaningful business problems.",
-  "intro": "MS Business Analytics · Boston University Questrom · Dec 2026",
+  "title": "Marketing & Business Analyst",
+  "tagline": "I turn customer insights and complex data into actionable business strategies, combining marketing expertise, analytics, and digital innovation.",
+  "intro": "M.S. Business Analytics · Boston University Questrom School of Business · Dec 2026",
   "focus": [
     "Marketing Analytics",
     "Business Analytics",
@@ -32,7 +32,7 @@
   "email": "kt0704@bu.edu",
   "avatar": "/avatar.jpg",
   "notes": [],
-  "hello": "Hi, I'm Katherine! 👋 Got a minute for a coffee chat?",
+  "hello": "Hi, I'm Katherine! 👋 Curious about my background, how I work, or what I can bring to your team?",
   "highlights": [
     {
       "value": "360,129",
@@ -48,7 +48,7 @@
     },
     {
       "value": "$365.4B",
-      "label": "cost of doing nothing, modeled in TowerGuard",
+      "label": "projected cost of the modeled do-nothing scenario (TowerGuard)",
       "href": "/projects/towerguard",
       "kind": "projection"
     },
@@ -59,6 +59,73 @@
       "kind": "result"
     }
   ],
+  "glance": {
+    "education": [
+      {
+        "title": "M.S. Business Analytics",
+        "place": "Boston University, Questrom School of Business",
+        "when": "Dec 2026"
+      },
+      {
+        "title": "B.A. Political Science",
+        "place": "National Cheng Kung University, Taiwan",
+        "when": "2020 – 2024"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Marketing Analytics Intern",
+        "place": "YumBrew LLC · Englewood Cliffs, NJ",
+        "when": "May – Dec 2026"
+      },
+      {
+        "title": "Marketing Data Analyst",
+        "place": "Campus food & beverage franchise · Boston",
+        "when": "Jan – Nov 2026"
+      },
+      {
+        "title": "Marketing Intern",
+        "place": "Food delivery platform · Boston",
+        "when": "Aug – Nov 2026"
+      },
+      {
+        "title": "Data Analyst & Consultant",
+        "place": "Online education platform · Taiwan",
+        "when": "2021 – 2024"
+      },
+      {
+        "title": "Student Ambassador",
+        "place": "Boston University, Metropolitan College",
+        "when": "Aug – Dec 2026"
+      }
+    ],
+    "expertise": [
+      "Marketing analytics & KPI reporting",
+      "SQL and Python data pipelines (BigQuery, dbt)",
+      "Dashboards in Tableau, Power BI and Looker Studio",
+      "A/B testing, regression, hypothesis testing",
+      "Market research & competitive intelligence"
+    ],
+    "domains": [
+      "Food & beverage",
+      "Food delivery",
+      "Education",
+      "E-commerce",
+      "Public policy"
+    ],
+    "achievements": [
+      "1st place, Questrom GenAI Hackathon",
+      "1st Runners-Up (Graduate), USAII Global AI Hackathon 2026",
+      "Top 5, Zerve Datathon (0.712 ROC-AUC)"
+    ],
+    "certifications": [
+      "Google Data Analytics Professional",
+      "Microsoft Power BI Data Analyst",
+      "AWS ML Fundamentals",
+      "SQL Certified",
+      "Anthropic AI Fluency"
+    ]
+  },
   "timeline": [
     {
       "when": "Where it started",
@@ -72,9 +139,9 @@
     {
       "when": "Boston",
       "title": "MS Business Analytics",
-      "place": "Boston University Questrom · graduating December 2026",
+      "place": "Boston University Questrom · graduated December 2026",
       "detail": "Focused on marketing and data analytics: SQL, Python, BigQuery and dashboards, applied to real public data.",
-      "note": "graduating Dec 2026",
+      "note": "graduated Dec 2026",
       "href": "/projects/ga4-funnel",
       "cta": "See the GA4 funnel project"
     },
@@ -98,7 +165,7 @@
     }
   ],
   "about": [
-    "MS in Business Analytics candidate at Boston University Questrom (graduating December 2026), focused on marketing and data analytics. I build data pipelines, dashboards, and AI-powered tools, from a Looker Studio KPI dashboard for an F&B company to multi-agent hackathon projects.",
+    "MS in Business Analytics from Boston University Questrom (December 2026), focused on marketing and data analytics. I build data pipelines, dashboards, and AI-powered tools, from a Looker Studio KPI dashboard for an F&B company to multi-agent hackathon projects.",
     "1st place at the Questrom GenAI Hackathon; 1st Runners-Up (graduate level) at the USAII Global AI Hackathon 2026.",
     "BA in Political Science, National Cheng Kung University. Originally from Taiwan."
   ],

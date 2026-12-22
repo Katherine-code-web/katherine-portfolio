@@ -53,7 +53,7 @@ function Stat({ stat, start }: { stat: HighlightStat; start: boolean }) {
 
 /**
  * Katherine's speech bubble beside the portrait: a moment of typing, then her hello.
- * It is a button: it opens the coffee chat, so the photo and the conversation are one thing.
+ * It is a button: it opens Get to Know Me, so the photo and the introduction are one thing.
  */
 function HelloBubble({ text }: { text: string }) {
   const [typed, setTyped] = useState(() => prefersReducedMotion());
@@ -65,16 +65,16 @@ function HelloBubble({ text }: { text: string }) {
   return (
     <button
       type="button"
-      onClick={() => scrollToSection("chat")}
-      aria-label={`${text} Open the coffee chat`}
-      className="note-in group absolute -top-5 -left-4 z-10 max-w-[15.5rem] rounded-[20px] rounded-bl-md border border-rule bg-white px-4 py-2.5 text-left text-[14px] leading-snug text-ink shadow-[0_14px_30px_-20px_rgba(48,43,39,0.5)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-sage-deep sm:-top-7 sm:-left-14 md:-left-20 md:text-[15px]"
+      onClick={() => scrollToSection("intro")}
+      aria-label={`${text} ${conversation.welcome}`}
+      className="note-in group absolute -top-5 -left-4 z-10 max-w-[16.5rem] rounded-[20px] rounded-bl-md border border-rule bg-white px-4 py-2.5 text-left text-[14px] leading-snug text-ink shadow-[0_14px_30px_-20px_rgba(48,43,39,0.5)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-sage-deep sm:-top-7 sm:-left-14 md:-left-20 md:text-[15px]"
       style={{ animationDelay: "900ms" }}
     >
       {typed ? (
         <span className="fade block">
           {text}
           <span className="mt-1 block text-[12px] font-medium text-accent">
-            Start the chat <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+            {conversation.welcome} <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
           </span>
         </span>
       ) : (
@@ -93,7 +93,7 @@ function HelloBubble({ text }: { text: string }) {
  * Left: her name and title, the heading with a pen loop drawn once on its last word, then (staggered in)
  * the tagline, three focus areas, core skills, her degree, and two clear actions: work and résumé.
  * Right (first on phones): her portrait at 4:5 on a soft sage shape, fading and settling in once,
- * with her speech bubble: it types for a moment, says hello, and opens the coffee chat.
+ * with her speech bubble: it types for a moment, says hello, and opens Get to Know Me.
  * Below: headline numbers that count up once, each tagged with what kind of number it is.
  */
 export function Hero({ heroRef }: { heroRef: React.RefObject<HTMLElement | null> }) {
@@ -192,8 +192,8 @@ export function Hero({ heroRef }: { heroRef: React.RefObject<HTMLElement | null>
             )}
           </div>
           <p className="note-in mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm" style={{ animationDelay: "800ms" }}>
-            <a href="#chat" className={`${link} inline-flex min-h-11 items-center font-medium`}>
-              {conversation.welcome} →
+            <a href="#intro" className={`${link} inline-flex min-h-11 items-center font-medium`}>
+              Learn more about me →
             </a>
             {profile.links.linkedin && (
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className={`${link} inline-flex min-h-11 items-center`}>

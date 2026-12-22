@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
-import type { ChatLink, ChatQuestion, Project } from "../types";
+import type { ChatLink, ChatQuestion, Project, TopicIcon } from "../types";
 import { onAskInChat } from "../lib/chat";
 import { conversation, getProject, profile, projects } from "../lib/data";
 import { prefersReducedMotion, scrollToSection, withViewTransition } from "../lib/motion";
@@ -43,7 +43,7 @@ function saveThread(ids: string[]) {
 
 function Typing() {
   return (
-    <p className={`msg-in w-fit ${KATHERINE} py-4 leading-none`} aria-label="Katherine is typing">
+    <p className={`msg-in w-fit ${KATHERINE} py-4 leading-none`} aria-label="Loading the answer">
       <span className="typing-dot" />
       <span className="typing-dot" />
       <span className="typing-dot" />
@@ -195,6 +195,54 @@ function Spotlight({ q, n }: { q: ChatQuestion | null; n: number }) {
   );
 }
 
+const icons: Record<TopicIcon, React.ReactNode> = {
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="12" r="0.8" fill="currentColor" />
+    </>
+  ),
+  chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />,
+  path: <path d="M5 19a2 2 0 1 0 0-.01M19 5a2 2 0 1 0 0-.01M7 19h7a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h7" />,
+  award: (
+    <>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7" />
+    </>
+  ),
+  doc: <path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5" />,
+};
+
+/** A topic: line icon, title, one-line description and an arrow. Selected: muted sage. */
+function TopicCard({ q, compact, on, delay, onPick }: { q: ChatQuestion; compact: boolean; on: boolean; delay: number; onPick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onPick}
+      aria-pressed={on}
+      style={{ animationDelay: `${delay}ms` }}
+      className={`topic-card msg-in group flex w-full items-start gap-3 rounded-2xl border text-left transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 ${
+        compact ? "px-3.5 py-3" : "px-4 py-4"
+      } ${on ? "border-sage-deep bg-sage-soft" : "border-rule bg-white hover:border-sage-deep hover:bg-sage-soft/50"}`}
+    >
+      {q.icon && (
+        <svg viewBox="0 0 24 24" aria-hidden className="mt-0.5 size-5 shrink-0 text-sage-deep transition-transform duration-200 group-hover:scale-110" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          {icons[q.icon]}
+        </svg>
+      )}
+      <span className="min-w-0 flex-1">
+        <span className={`block font-serif leading-snug text-ink ${compact ? "text-[15px]" : "text-[17px]"}`}>{q.title}</span>
+        {!compact && q.description && <span className="mt-0.5 block text-[13px] leading-snug text-ink-soft">{q.description}</span>}
+      </span>
+      <span aria-hidden className="mt-0.5 text-accent transition-transform duration-200 group-hover:translate-x-1">
+        →
+      </span>
+    </button>
+  );
+}
+
 interface Exchange {
   id: string;
   /** Unique per ask, so asking the same question twice renders twice. */
@@ -202,14 +250,16 @@ interface Exchange {
 }
 
 /**
- * Coffee chat with Katherine: a short welcome, then a running conversation.
- * Asking: the question appears as the visitor's bubble, the avatar nods, a typing indicator,
- * then her answer sentence by sentence, the work behind it (staggered), and follow-up questions.
+ * Get to Know Me: an interactive professional introduction. A short welcome, then six topics a recruiter
+ * cares about (marketing, analytics, products, background, achievements, résumé). Picking one: the question
+ * appears as the visitor's bubble, the avatar nods, a brief loading indicator, then up to three short messages
+ * (experience and approach, a real project and her part, an invitation), the skills it shows, the evidence
+ * beside it (staggered), and follow-up questions.
  * The grid below follows along (?category=) and marks the recommended project.
  * Every option works at once; asking again finishes the previous answer instantly.
  * The welcome plays once per session, and not on deep links or with reduced motion.
  */
-export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null) => void }) {
+export function GetToKnowMe({ onRecommend }: { onRecommend: (slug: string | null) => void }) {
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
   // A conversation from earlier in this session comes back as it was, without replaying.
@@ -219,7 +269,6 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
   const [thread, setThread] = useState<Exchange[]>(restored);
   // How many sentences of the latest answer are showing; Infinity once it's complete.
   const [shown, setShown] = useState(Infinity);
-  const [showAll, setShowAll] = useState(false);
   const [nod, setNod] = useState(0);
   // The work shown beside the conversation; it follows the answer once Katherine starts replying.
   const [spot, setSpot] = useState<Exchange | null>(restored[restored.length - 1] ?? null);
@@ -227,6 +276,7 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
   const counter = useRef(restored.length);
   const scroller = useRef<HTMLDivElement>(null);
   const firstOption = useRef<HTMLDivElement>(null);
+  const [areas, setAreas] = useState(false);
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -291,7 +341,7 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
     (q: ChatQuestion) => {
       clearTimers();
       setOpened(true);
-      setShowAll(false);
+      setAreas(false);
       const n = ++counter.current;
       setThread((t) => [...t, { id: q.id, n }].slice(-6));
       setNod((x) => x + 1);
@@ -334,7 +384,7 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
     setThread([]);
     setSpot(null);
     setShown(Infinity);
-    setShowAll(false);
+    setAreas(false);
     onRecommend(null);
     setCategory(null);
     firstOption.current?.querySelector<HTMLElement>("button")?.focus();
@@ -348,59 +398,60 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
   const latest = thread.length ? byId(thread[thread.length - 1].id)! : null;
   const latestN = thread.length ? thread[thread.length - 1].n : 0;
   const asked = new Set(thread.map((x) => x.id));
-  const unasked = conversation.questions.filter((q) => !q.deep && !asked.has(q.id));
-  // What to offer next: the latest answer's follow-ups (not yet asked), or the starters before anything is asked.
-  const nextIds = latest ? (latest.followUps ?? []).filter((id) => !asked.has(id)) : conversation.starters;
-  const next = (nextIds.map(byId).filter(Boolean) as ChatQuestion[]).slice(0, 3);
-  const rest = conversation.questions.filter((q) => !q.deep && !next.includes(q) && (!latest || !asked.has(q.id)));
+  const topics = conversation.topics.map(byId).filter(Boolean) as ChatQuestion[];
+  // Follow-ups for the latest answer that have not been asked yet.
+  const next = latest ? ((latest.followUps ?? []).filter((id) => !asked.has(id)).map(byId).filter(Boolean) as ChatQuestion[]).slice(0, 3) : [];
   const avatarMotion = nod ? (nod % 2 ? "nod-a" : "nod-b") : !opened ? "avatar-float" : "";
-  const first = profile.name.split(" ")[0];
   const answering = shown !== Infinity || typing;
 
+  const topicGrid = (compact: boolean) => (
+    <div role="group" aria-label="Topics" className={`grid gap-2.5 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
+      {topics.map((q, i) => (
+        <TopicCard key={q.id} q={q} compact={compact} on={latest?.id === q.id} delay={(compact ? 0 : opened ? 120 : AVATAR_IN + OPEN_TYPING) + i * 60} onPick={() => ask(q)} />
+      ))}
+    </div>
+  );
+
   return (
-    <section id="chat" aria-labelledby="chat-title" className="scroll-mt-6 py-12 sm:py-16">
+    <section id="intro" aria-labelledby="intro-title" className="scroll-mt-6 py-12 sm:py-16">
+      {/* Older links (#chat) still land here. */}
+      <span id="chat" className="block scroll-mt-6" aria-hidden />
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="rounded-[28px] border border-rule bg-white/70 p-5 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <div className="flex items-center gap-4">
-              <div className="relative w-14 shrink-0">
+              <div className="w-14 shrink-0">
                 <div className={avatarMotion}>
                   <div className="avatar-in">
                     <Avatar shape="circle" />
                   </div>
                 </div>
-                <span
-                  aria-hidden
-                  className={`absolute right-0 bottom-0.5 size-3.5 rounded-full border-2 border-white bg-sage transition-opacity duration-200 ${typing ? "opacity-100" : "opacity-50"}`}
-                />
               </div>
               <div>
-                <h2 id="chat-title" className="font-serif text-2xl leading-tight text-ink sm:text-[1.75rem]">
+                <h2 id="intro-title" className="font-serif text-2xl leading-tight text-ink sm:text-[1.75rem]">
                   {conversation.title}
                 </h2>
-                <p className="text-sm text-ink-faint" aria-hidden>
-                  {typing ? `${first} is typing…` : thread.length ? "Ask another, or skip anytime." : "Pick a question. Skip anytime."}
-                </p>
+                <p className="text-sm text-ink-soft">{conversation.subtitle}</p>
               </div>
             </div>
             <p className="flex flex-wrap items-center gap-x-5 text-sm">
               {thread.length > 0 && (
                 <button type="button" onClick={restart} className="inline-flex min-h-11 items-center text-ink-soft hover:text-ink">
-                  ↺ Restart
+                  ← Back to topics
                 </button>
               )}
               <button type="button" onClick={() => scrollToSection("projects")} className="group inline-flex min-h-11 items-center font-medium text-accent hover:text-accent-deep">
-                Skip the chat <span className="ml-1 inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+                {conversation.browseAll.label} <span className="ml-1 inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
               </button>
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+          <div className={`mt-6 grid grid-cols-1 gap-8 ${thread.length ? "lg:grid-cols-[1.15fr_1fr] lg:gap-10" : ""}`}>
             <div className="flex min-w-0 flex-col">
-              <div ref={scroller} aria-live="polite" className="flex flex-col gap-3 lg:max-h-[28rem] lg:overflow-y-auto lg:pr-2">
+              <div ref={scroller} aria-live="polite" className="flex flex-col gap-2.5 lg:max-h-[30rem] lg:overflow-y-auto lg:pr-2">
                 <p className="sr-only">{conversation.opening}</p>
                 {/* The welcome keeps its space from the start, so nothing below jumps. */}
-                <div className="relative max-w-[30rem]" aria-hidden>
+                <div className="relative max-w-[40rem]" aria-hidden>
                   <p className={`${KATHERINE} ${opened ? "msg-in" : "invisible"}`}>{conversation.opening}</p>
                   {!opened && typing && (
                     <div className="absolute top-0 left-0">
@@ -415,52 +466,67 @@ export function CoffeeChat({ onRecommend }: { onRecommend: (slug: string | null)
                   const parts = q.reply;
                   const count = isLatest ? Math.min(shown, parts.length) : parts.length;
                   const old = !isLatest || thread === restored;
+                  const done = count === parts.length && !(isLatest && typing);
                   return (
                     <div key={x.n} className="flex flex-col gap-2">
-                      <p className={`${old ? "" : "msg-in"} mb-1 max-w-[24rem] self-end ${YOU}`}>{q.question}</p>
+                      <p className={`${old ? "" : "msg-in"} mt-2 mb-1 max-w-[24rem] self-end ${YOU}`}>{q.question}</p>
                       {parts.slice(0, count).map((m, j) => (
-                        <p key={j} className={`${old ? "" : "msg-in"} w-fit max-w-[30rem] ${KATHERINE} ${j > 0 ? "rounded-tl-[20px]" : ""}`}>
+                        <p key={j} className={`${old ? "" : "msg-in"} w-fit max-w-[34rem] ${KATHERINE} ${j > 0 ? "rounded-tl-[20px]" : ""}`}>
                           {m}
                         </p>
                       ))}
                       {isLatest && (typing || (count > 0 && count < parts.length)) && <Typing />}
+                      {done && q.skills && q.skills.length > 0 && (
+                        <p className={`${old ? "" : "msg-in"} flex flex-wrap items-center gap-1.5 pl-1 text-[12px] text-ink-faint`}>
+                          <span className="mr-0.5 uppercase tracking-[0.12em]">Skills</span>
+                          {q.skills.map((k) => (
+                            <span key={k} className="rounded-full border border-sage-line bg-sage-soft/60 px-2.5 py-0.5 text-ink-soft">
+                              {k}
+                            </span>
+                          ))}
+                        </p>
+                      )}
                     </div>
                   );
                 })}
               </div>
 
-              <div ref={firstOption} className="mt-5 border-t border-rule pt-4">
-                <p className="text-eyebrow uppercase tracking-[0.16em] text-ink-faint">{latest ? (answering ? "Up next" : "You could ask") : "Start with"}</p>
-                <div key={latestN} role="group" aria-label="Questions to ask Katherine" className="mt-2.5 flex flex-wrap gap-2">
-                  {next.map((q, i) => (
-                    <button key={q.id} type="button" onClick={() => ask(q)} style={{ animationDelay: `${(latest ? 500 : 150) + i * 80}ms` }} className={chip}>
-                      {q.question}
-                    </button>
-                  ))}
-                  {showAll &&
-                    rest.map((q, i) => (
-                      <button key={q.id} type="button" onClick={() => ask(q)} style={{ animationDelay: `${i * 50}ms` }} className={chip}>
-                        {q.question}
+              <div ref={firstOption} className={thread.length ? "mt-5 border-t border-rule pt-4" : "mt-6"}>
+                {!latest ? (
+                  topicGrid(false)
+                ) : (
+                  <>
+                    {next.length > 0 && (
+                      <>
+                        <p className="text-eyebrow uppercase tracking-[0.16em] text-ink-faint">{answering ? "Up next" : "You could also ask"}</p>
+                        <div key={latestN} role="group" aria-label="Follow-up questions" className="mt-2.5 flex flex-wrap gap-2">
+                          {next.map((q, i) => (
+                            <button key={q.id} type="button" onClick={() => ask(q)} style={{ animationDelay: `${500 + i * 80}ms` }} className={chip}>
+                              {q.title ?? q.question}
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                    <p className="mt-2 flex flex-wrap items-center gap-x-5">
+                      <button type="button" onClick={() => setAreas((x) => !x)} className={textLink} aria-expanded={areas}>
+                        Explore another area {areas ? "↑" : "↓"}
                       </button>
-                    ))}
-                </div>
-                <p className="mt-2 flex flex-wrap items-center gap-x-5">
-                  {!showAll && rest.length > 0 && (
-                    <button type="button" onClick={() => setShowAll(true)} className={textLink} aria-expanded={false}>
-                      {latest ? "Ask something else" : `More questions (${rest.length})`}
-                    </button>
-                  )}
-                  {latest && unasked.length === 0 && <span className="text-sm text-ink-faint">That's everything I'd ask too.</span>}
-                  <button type="button" onClick={browseAll} className={textLink}>
-                    {conversation.browseAll.label} ↓
-                  </button>
-                </p>
+                      <button type="button" onClick={browseAll} className={textLink}>
+                        {conversation.browseAll.label} ↓
+                      </button>
+                    </p>
+                    {areas && <div className="mt-3">{topicGrid(true)}</div>}
+                  </>
+                )}
               </div>
             </div>
 
-            <div className="min-w-0 lg:border-l lg:border-rule lg:pl-10">
-              <Spotlight q={spot ? byId(spot.id)! : null} n={spot?.n ?? 0} />
-            </div>
+            {thread.length > 0 && (
+              <div className="min-w-0 lg:border-l lg:border-rule lg:pl-10">
+                <Spotlight q={spot ? byId(spot.id)! : null} n={spot?.n ?? 0} />
+              </div>
+            )}
           </div>
         </div>
       </div>

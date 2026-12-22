@@ -1,130 +1,147 @@
 {
-  "title": "Coffee chat with Katherine",
-  "welcome": "Let's have a coffee chat.",
-  "opening": "Hey, thanks for stopping by! If we were having a coffee chat, what would you ask me?",
-  "starters": [
-    "strategy",
-    "customers",
-    "built",
-    "story"
+  "title": "Get to Know Me",
+  "subtitle": "Explore my background, skills, and the work behind my résumé.",
+  "welcome": "Get to know me",
+  "opening": "Thanks for taking the time to explore my portfolio! I'd love to help you learn more about my experience, how I approach challenges, and what I could bring to your team.",
+  "topics": [
+    "marketing",
+    "data",
+    "ai",
+    "background",
+    "achievements",
+    "resume"
   ],
   "questions": [
     {
-      "id": "strategy",
-      "question": "How do you turn data into strategy?",
-      "category": "Data & BI",
-      "project": "towerguard",
-      "reply": [
-        "I start with the decision someone has to make, then work back to the data.",
-        "In TowerGuard, that decision was how fast to act on the air-traffic-controller shortage, so our team modeled five policy paths side by side.",
-        "My part was the data integration and the dashboard that lets people compare them.",
-        "Want to see what the do-nothing path looks like?"
-      ],
-      "followUps": [
-        "tg-limits",
-        "customers",
-        "resume"
-      ]
-    },
-    {
-      "id": "customers",
-      "question": "How do you understand customers?",
+      "id": "marketing",
+      "title": "Marketing & Customer Insights",
+      "description": "Explore my marketing analytics experience.",
+      "icon": "target",
+      "question": "Tell me about your marketing analytics experience.",
       "category": "Marketing Analytics",
       "project": "ga4-funnel",
       "reply": [
-        "I look at what people actually do, step by step.",
-        "On Google's merchandise store, I followed 360,129 sessions from landing to purchase.",
-        "I wrote the SQL that rebuilds each session and built the dashboard myself.",
-        "The interesting part is where buyers drop off. It's in the project."
+        "In my marketing analytics internship at YumBrew LLC, I built a Python, BigQuery and dbt pipeline feeding a Looker Studio KPI dashboard, and turned short-form video performance into weekly recommendations.",
+        "My approach is to follow what customers actually do, step by step. For my GA4 project, I rebuilt every session on Google's merchandise store from raw events in SQL and built the dashboard myself.",
+        "The case study shows where buyers drop off and what I'd test first."
+      ],
+      "skills": [
+        "SQL",
+        "BigQuery",
+        "Google Analytics",
+        "Looker Studio",
+        "Python"
       ],
       "followUps": [
         "ga4-next",
         "stories",
-        "built"
+        "data"
       ]
     },
     {
-      "id": "stories",
-      "question": "What stories can you tell with data?",
-      "category": "Marketing Analytics",
-      "project": "timori-photo",
+      "id": "data",
+      "title": "Data & Business Analytics",
+      "description": "Discover how I solve business problems.",
+      "icon": "chart",
+      "question": "How do you solve business problems with data?",
+      "category": "Data & BI",
+      "project": "towerguard",
       "reply": [
-        "A good data story ends in something someone can say yes to.",
-        "Timori Photo, a new photo booth, needed a pitch for venue operators at the IAAPA Expo 2026.",
-        "I sized the market, then turned the research into three partnership deals and built the pitch page.",
-        "You can compare the three deals in the case study."
+        "As a marketing data analyst, I owned weekly KPI reporting (SQL on point-of-sale data, visualized in Tableau) and led a 12-week regression analysis of hourly sales and foot traffic.",
+        "I start from the decision someone has to make. In TowerGuard, our team modeled five policy scenarios for the air-traffic-controller shortage; my part was the data integration and the dashboard.",
+        "The case study keeps my part, the team's method and the model's projections apart."
+      ],
+      "skills": [
+        "SQL",
+        "Tableau",
+        "Regression",
+        "Python",
+        "Dashboards"
       ],
       "followUps": [
-        "timori-how",
-        "customers",
+        "tg-limits",
+        "marketing",
+        "achievements"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI & Digital Products",
+      "description": "See the digital products I've worked on.",
+      "icon": "spark",
+      "question": "What digital products have you built?",
+      "category": "AI Products",
+      "project": "dearuni",
+      "reply": [
+        "I like building the tool, not just the report about it, and my products are live, so you can open them now.",
+        "DearUni recommends a student's five best-fit universities from U.S. Department of Education data. I designed its 0–10 fit score and built the app.",
+        "Try it, or look at Waymate, a guide for students arriving in the U.S."
+      ],
+      "skills": [
+        "Product design",
+        "Weighted scoring",
+        "LLM integration",
+        "React"
+      ],
+      "followUps": [
+        "dearuni-score",
+        "data",
         "resume"
       ]
     },
     {
-      "id": "built",
-      "question": "What have you built?",
-      "category": "AI Products",
-      "project": "dearuni",
+      "id": "background",
+      "title": "Professional Background",
+      "description": "Learn more about my experience.",
+      "icon": "path",
+      "question": "What's your professional background?",
+      "target": "story",
       "reply": [
-        "I like building the tool, not just the report about it.",
-        "DearUni helps students find universities that fit them, using U.S. Department of Education data.",
-        "I designed the fit score and built the app, and it's live, so you can try it now.",
-        "There's also Waymate, a guide for students arriving in the U.S."
+        "I studied Political Science at National Cheng Kung University in Taiwan, then came to Boston for an M.S. in Business Analytics at BU Questrom (December 2026).",
+        "Before that, I worked in data analysis and consulting in education in Taiwan (2021–2024). In 2026 I held marketing analytics and marketing roles in Boston and New Jersey.",
+        "The profile and timeline below have the details."
       ],
       "followUps": [
-        "dearuni-score",
-        "strategy",
-        "story"
+        "achievements",
+        "marketing",
+        "resume"
       ]
     },
     {
-      "id": "story",
-      "question": "What's your story?",
-      "target": "story",
+      "id": "achievements",
+      "title": "Achievements",
+      "description": "Explore my accomplishments.",
+      "icon": "award",
+      "question": "What have you achieved so far?",
+      "project": "towerguard",
       "reply": [
-        "I came to data from political science.",
-        "I studied it at National Cheng Kung University in Taiwan, then moved to Boston for an MS in Business Analytics at BU Questrom.",
-        "I graduate in December 2026, with two hackathon awards along the way.",
-        "The timeline below has the short version."
+        "Two hackathon awards: 1st place at the Questrom GenAI Hackathon, and 1st Runners-Up (Graduate) at the USAII Global AI Hackathon 2026 with TowerGuard.",
+        "I also finished Top 5 in the Zerve Datathon with a predictive model (0.712 ROC-AUC), and I'm certified as a Google Data Analytics Professional and Microsoft Power BI Data Analyst.",
+        "TowerGuard's case study shows the award-winning work and which part was mine."
       ],
       "followUps": [
-        "built",
-        "customers",
+        "tg-limits",
+        "background",
         "resume"
       ]
     },
     {
       "id": "resume",
-      "question": "Can I see your résumé?",
+      "title": "Résumé & Contact",
+      "description": "Find my résumé and contact information.",
+      "icon": "doc",
+      "question": "Can I see your résumé and contact details?",
       "links": [
         "resume",
         "linkedin",
         "email"
       ],
       "reply": [
-        "Of course!",
-        "Here's my résumé, plus LinkedIn and my email if you'd like to talk."
+        "Of course. Here's my résumé, plus LinkedIn and email."
       ],
       "followUps": [
-        "story",
-        "built"
-      ]
-    },
-    {
-      "id": "tg-limits",
-      "question": "How sure is the model?",
-      "project": "towerguard",
-      "category": "Data & BI",
-      "deep": true,
-      "reply": [
-        "Sure enough to compare paths, not to predict exact numbers.",
-        "Some coefficients are low-confidence, so the dollar figures are order of magnitude, and every scenario carries a P10–P90 band.",
-        "It's decision support: people still decide."
-      ],
-      "followUps": [
-        "customers",
-        "built",
-        "resume"
+        "background",
+        "achievements"
       ]
     },
     {
@@ -140,7 +157,29 @@
       ],
       "followUps": [
         "stories",
-        "strategy",
+        "data",
+        "resume"
+      ]
+    },
+    {
+      "id": "stories",
+      "question": "How do you turn market research into a plan?",
+      "project": "timori-photo",
+      "category": "Marketing Analytics",
+      "deep": true,
+      "reply": [
+        "For Timori Photo, a new photo booth heading to the IAAPA Expo 2026, I sized the market and benchmarked demand.",
+        "Then I turned the research into three partnership deals with different risk for venues, and built the pitch page.",
+        "The case study lets you compare the three deals."
+      ],
+      "skills": [
+        "Market sizing",
+        "Pricing strategy",
+        "Competitive analysis"
+      ],
+      "followUps": [
+        "timori-how",
+        "ai",
         "resume"
       ]
     },
@@ -156,8 +195,24 @@
         "Partner sits in between: 70/30 until payback, then 50/50."
       ],
       "followUps": [
-        "built",
-        "strategy",
+        "marketing",
+        "resume"
+      ]
+    },
+    {
+      "id": "tg-limits",
+      "question": "How sure is the model?",
+      "project": "towerguard",
+      "category": "Data & BI",
+      "deep": true,
+      "reply": [
+        "Sure enough to compare paths, not to predict exact numbers.",
+        "Some coefficients are low-confidence, so the dollar figures are order of magnitude, and every scenario carries a P10–P90 band.",
+        "It's decision support: people still decide."
+      ],
+      "followUps": [
+        "marketing",
+        "ai",
         "resume"
       ]
     },
@@ -173,8 +228,8 @@
         "In the app's words: it's not a ranking; it's how well this school fits you."
       ],
       "followUps": [
-        "story",
-        "strategy",
+        "background",
+        "data",
         "resume"
       ]
     }

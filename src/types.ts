@@ -96,6 +96,20 @@ export interface Project {
   targets?: { label: string; y: number }[];
   /** Timori preview: the partnership tiers as published. Empty strings hide a field. */
   tiers?: { name: string; upfront: string; terms: string }[];
+  /** Heading of the interactive preview, e.g. "Explore the scenario model". */
+  previewTitle?: string;
+  /** Her own work in detail. Only facts from the project; empty parts hide. */
+  myWork?: {
+    deliverables?: string[];
+    methods?: string[];
+    challenges?: string[];
+    /** A choice she made and the reason for it. */
+    decisions?: { what: string; why: string }[];
+    /** How the work served the project's goal. */
+    supports?: string;
+  };
+  /** Business recommendations drawn from the analysis. Shown as recommendations, never as results. */
+  implications?: { matters?: string[]; actions?: string[]; tradeoffs?: string[]; measure?: string[] };
   /** Numbers for the scenario cover, all from the model's published results. */
   scenario?: {
     label: string;
@@ -128,6 +142,12 @@ export interface TimelineStop {
   cta?: string;
 }
 
+export interface GlanceItem {
+  title: string;
+  place: string;
+  when: string;
+}
+
 export interface HighlightStat {
   /** Headline number; numeric part counts up, e.g. "$365.4B", "360,129". */
   value: string;
@@ -151,7 +171,7 @@ export interface Profile {
   focus?: string[];
   /** A few core skills as tags in the hero; the full list stays in About. */
   coreSkills?: string[];
-  /** Katherine's speech bubble beside the portrait; it opens the coffee chat. Emoji allowed (her own words). */
+  /** Katherine's speech bubble beside the portrait; it opens Get to Know Me. Emoji allowed (her own words). */
   hello?: string;
   /** Footer invitation, e.g. "Good conversations. Better possibilities." */
   invite?: string;
@@ -167,6 +187,15 @@ export interface Profile {
   avatar?: string;
   /** Handwritten notes beside the portrait: a greeting, or facts. 2 at most. */
   notes?: string[];
+  /** "At a glance": the professional profile a recruiter scans. Experience is anonymized (no employer names). */
+  glance?: {
+    education?: GlanceItem[];
+    experience?: GlanceItem[];
+    expertise?: string[];
+    domains?: string[];
+    achievements?: string[];
+    certifications?: string[];
+  };
   /** Headline numbers in the hero strip. 3–4 recommended. */
   highlights?: HighlightStat[];
   /** "How I got here" stops, oldest first. */
@@ -234,16 +263,25 @@ export interface Ga4FunnelData {
   categories: { label: string; revenue: number; units: number; orders: number | null }[];
 }
 
-/* ---------- Coffee chat (src/data/conversation.json) ---------- */
+/* ---------- Get to Know Me (src/data/conversation.json) ---------- */
 
 export type ChatLink = "resume" | "linkedin" | "email";
 
+export type TopicIcon = "target" | "chart" | "spark" | "path" | "award" | "doc";
+
 export interface ChatQuestion {
   id: string;
+  /** Topic card title, e.g. "Marketing & Customer Insights". Topics only. */
+  title?: string;
+  /** Topic card line, e.g. "Explore my marketing analytics experience." */
+  description?: string;
+  icon?: TopicIcon;
+  /** Skills the answer shows, as tags under it. */
+  skills?: string[];
   /** What the visitor asks. */
   question: string;
-  /** Katherine's answer as short messages, shown one after another: her thinking, a real example,
-   *  her own part, an invitation to the project. Facts only. */
+  /** Katherine's answer, at most three short messages: relevant experience and approach,
+   *  a real project and her part in it, an invitation to the evidence. Facts only. */
   reply: string[];
   /** Offered only as a follow-up, never in the full question list. */
   deep?: boolean;
@@ -261,12 +299,13 @@ export interface ChatQuestion {
 
 export interface Conversation {
   title: string;
-  /** Label of the hero's chat invitation. */
+  subtitle: string;
+  /** Label of the hero's entry point, e.g. "Get to know me". */
   welcome: string;
   /** Katherine's first message. */
   opening: string;
-  /** Question ids offered first (in the hero and before anything is asked). */
-  starters: string[];
+  /** Topic ids, shown as cards before anything is asked and under "Explore another area". */
+  topics: string[];
   questions: ChatQuestion[];
   /** Quick link that clears the filter and jumps to every project. */
   browseAll: { label: string };

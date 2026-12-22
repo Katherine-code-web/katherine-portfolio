@@ -1,6 +1,6 @@
 /**
  * Keeps the visitor's place across a visit to a case study: the homepage filter (?category=)
- * and whether a coffee chat is under way. Stored for the session only.
+ * and whether the visitor has opened a Get to Know Me topic. Stored for the session only.
  */
 const SEARCH_KEY = "home-search";
 const THREAD_KEY = "chat-thread";
@@ -27,7 +27,7 @@ export function homeHref(section: string) {
   return `/${search.startsWith("?") ? search : ""}#${section}`;
 }
 
-/** True when the visitor has asked Katherine something this session. */
+/** True when the visitor has opened a Get to Know Me topic this session. */
 export function chatInProgress() {
   try {
     const ids = JSON.parse(read(THREAD_KEY) ?? "[]");
